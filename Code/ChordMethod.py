@@ -37,9 +37,7 @@ def cleanDegenerates(points):
     del_index = []
     for checkpoint in points:
         i += 1
-        print(i)
         if i in del_index:
-            print("SKIP")
             continue
         j = 0
         for point in points:
@@ -60,7 +58,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 5# Number of points to draw
+n_points = 8 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -111,12 +109,14 @@ line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
 gauss_kernel = Gaussian2DKernel(2)
 smoothed_data = convolve(data,gauss_kernel)
 
+"""
 for line in lines:
     points, values = lineToPoints(smoothed_data, line, 100)
     n_pix = range(len(points))
     
     fig, ax = plt.subplots()
     ax.plot(n_pix, values, c='k', linewidth=1)
+"""
 
 fig = plt.figure()
 ax = fig.add_subplot(projection=wcs)
