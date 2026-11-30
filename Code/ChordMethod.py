@@ -68,7 +68,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 2 # Number of points to draw
+n_points = 10 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -112,18 +112,17 @@ se_sc_filt = cleanDuplicates(se_sc_filt)
 
 lines = [LineSkyRegion(start, end) for (start,end) in se_sc_filt]
 
-gauss_kernel = Gaussian2DKernel(3)
+gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
 
 line_index = 0
 
 for line in lines:
-    points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=2, 
-                                           max_thresh=8)
+    points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5, 
+                                           max_thresh=10)
     
     if clean == True:
         if quality != 0:
-            print("Line Cleaned!")
             lines = np.delete(lines, line_index)
         else:
             n_pix = range(len(points))
