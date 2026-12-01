@@ -6,6 +6,7 @@ from astropy.wcs import WCS
 from astropy.wcs.utils import pixel_to_skycoord
 from astropy.convolution import Gaussian2DKernel, convolve
 from regions import LineSkyRegion
+from scipy.signal import find_peaks
 
 clean = True
 
@@ -116,7 +117,7 @@ gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
 
 line_index = 0
-
+prom = 1
 for line in lines:
     points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5, 
                                            max_thresh=10)
@@ -125,18 +126,34 @@ for line in lines:
         if quality != 0:
             lines = np.delete(lines, line_index)
         else:
-            n_pix = range(len(points))
+            peak_indices, _ = find_peaks(x=values, prominence=prom)
+            print(peak_indices)
+            if len(peak_indices) != 2:
+                lines = np.delete(lines, line_index)
+            else:
+                n_pix = range(len(points))
+                bsct_index = int(np.sum(peak_indices)/2)
+                
+                
+                fig, ax = plt.subplots()
+                ax.plot(n_pix, values, c='r', linewidth=0.5)
+                ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
+                                alpha=0.1)
+                ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
+                             + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
+                ax.set_xlabel("Pixel Number")
+                ax.set_ylabel("Counts per pixel")
+                line_index += 1
+                
+                ax.scatter(peak_indices, [values[p] for p in peak_indices], 
+                           marker='^', c='k', zorder=10, linewidth=1,
+                           label='Location of Bubble Shell')
             
-            fig, ax = plt.subplots()
-            ax.plot(n_pix, values, c='r', linewidth=0.5)
-            ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
-                            alpha=0.1)
-            ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
-                         + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
-            ax.set_xlabel("Pixel Number")
-            ax.set_ylabel("Counts per pixel")
-            line_index += 1
-
+                ax.scatter(bsct_index, values[bsct_index], 
+                           marker='v', facecolor='white', edgecolor='k', zorder=10,
+                           linewidth=1, label='Location of Bisector')
+                ax.legend()
+            
 line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
 
 fig = plt.figure()
@@ -151,6 +168,7 @@ cbar = fig.colorbar(mappable=im, label="Counts")
 
 for line in line_pixels:
     line.plot(ax=ax, linewidth=1, color='w', alpha=0.25)
+    
     
 
     
