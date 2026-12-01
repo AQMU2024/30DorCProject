@@ -3,7 +3,7 @@ import matplotlib.colors as clrs
 import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
-from astropy.wcs.utils import pixel_to_skycoord
+from astropy.wcs.utils import pixel_to_skycoord, skycoord_to_pixel
 from astropy.convolution import Gaussian2DKernel, convolve
 from regions import LineSkyRegion
 from scipy.signal import find_peaks
@@ -69,7 +69,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 10 # Number of points to draw
+n_points = 80 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -117,24 +117,28 @@ gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
 
 line_index = 0
-prom = 1
+prom = 1.25
+dist = 30
+bsct_indices = []
+bsct_pixels= []
+line_points=  []
 for line in lines:
     points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5, 
                                            max_thresh=10)
-    
+    line_points.append(points)
     if clean == True:
         if quality != 0:
             lines = np.delete(lines, line_index)
         else:
-            peak_indices, _ = find_peaks(x=values, prominence=prom)
-            print(peak_indices)
+            peak_indices, _ = find_peaks(x=values, prominence=prom, distance=dist)
             if len(peak_indices) != 2:
                 lines = np.delete(lines, line_index)
             else:
                 n_pix = range(len(points))
                 bsct_index = int(np.sum(peak_indices)/2)
-                
-                
+                bsct_indices.append(bsct_index)
+                bsct_pixels.append(points[bsct_index])
+                """
                 fig, ax = plt.subplots()
                 ax.plot(n_pix, values, c='r', linewidth=0.5)
                 ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
@@ -153,7 +157,7 @@ for line in lines:
                            marker='v', facecolor='white', edgecolor='k', zorder=10,
                            linewidth=1, label='Location of Bisector')
                 ax.legend()
-            
+                """
 line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
 
 fig = plt.figure()
@@ -166,9 +170,25 @@ im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
 ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
 cbar = fig.colorbar(mappable=im, label="Counts")
 
+
+line_index = 0
 for line in line_pixels:
-    line.plot(ax=ax, linewidth=1, color='w', alpha=0.25)
+    line.plot(ax=ax, linewidth=0.5, color='w', alpha=0.25)
     
+#ax.scatter(np.array(bsct_pixels).T[0], np.array(bsct_pixels).T[1], c='lime',
+#           zorder=10, s=10, marker='x', linewidth=0.5)
+
+
+se_rmn = np.array([[skycoord_to_pixel(coords=line.start,wcs=wcs), 
+           skycoord_to_pixel(coords=line.end,wcs=wcs)] for line in lines])
+
+slopes = np.array([(se[1][1] - se[0][1])/(se[1][0] - se[0][0]) for se in se_rmn])
+bsct_slopes = -1/slopes
+
+for i in range(len(lines)):
+    ax.axline(bsct_pixels[i], slope=bsct_slopes[i], c='fuchsia', linewidth=0.5,
+              zorder=0, alpha=0.25)
+print(bsct_slopes)
     
 
     
