@@ -2410,9 +2410,9 @@ EMITTING SUPERBUBBLE"
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.35355339"
-     inkscape:cx="221.13818"
-     inkscape:cy="1488.8208"
+     inkscape:zoom="0.25"
+     inkscape:cx="508.49016"
+     inkscape:cy="1664.1513"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      inkscape:document-rotation="0"
@@ -2425,7 +2425,7 @@ EMITTING SUPERBUBBLE"
      inkscape:object-paths="true"
      inkscape:snap-bbox="true"
      inkscape:bbox-nodes="true"
-     inkscape:snap-grids="true"
+     inkscape:snap-grids="false"
      inkscape:snap-bbox-edge-midpoints="true"
      inkscape:snap-global="true"
      inkscape:window-width="2560"
@@ -2445,8 +2445,8 @@ EMITTING SUPERBUBBLE"
        id="grid12"
        spacingx="2.6458333"
        spacingy="2.6458333"
-       visible="true"
-       enabled="false" />
+       visible="false"
+       enabled="true" />
   </sodipodi:namedview>
   <metadata
      id="metadata5">
@@ -2464,6 +2464,162 @@ EMITTING SUPERBUBBLE"
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1">
+    <g
+       id="g36613"
+       transform="matrix(0.96364574,0,0,0.96364574,22.085774,24.248115)">
+      <image
+         width="40"
+         height="40"
+         preserveAspectRatio="xMidYMid"
+         xlink:href="data:image/png;base64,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
+AICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACA
+mhIDAACoKTEAAIDa7fQE3tha6/QU3lW2dXvvZiCH4bLsGXGZFxb4DebddRlbd5lvYgAAADUlBgAA
+UFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBT
+YgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IA
+AAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAA
+NSUGAABQW3vv03N4srXW6Sk82bxnxOvL3qPseFsRgzl1l837Czvvrss43vR8EwMAAKgpMQAAgJoS
+AwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMA
+AKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACo
+KTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkx
+AACA2tp7n57Dk621Tk8BeDnZXecKuszfIx68sPBG5t3eGd/EAAAAakoMAACgpsQAAABqSgwAAKCm
+xAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQA
+AABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAA
+akoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKB2Oz2B59t7
+n54CvL21VjNQ9sJa0eubtyKHgQc/Ti6bd7wdBh58EwMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACo
+KTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkx
+AACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAA
+gJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACA2u30BJ5vrXV6CvC/
+svc+PYUn88LykB3veafOzcBDtnXzTh30fBMDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACA
+mhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoS
+AwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMA
+AKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgNrt9AQARllrnZ4C39h7n57C
+k2Wnbt7WzeMZXTZv6+b9PZr3jJTYj3x8fNzv99Oz4KTPz8+vr6/TswAA4M0osR+53+9///49PQtO
++vPnz79//07PAgCAN+P/xAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAA
+oKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCm
+xAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQA
+AABqSgwAAKCmxAAAAGpKDAAAoHY7PQG+t9Y6PYV3tfc+PQV+nXmnbt4VNG9F2ambt3UZW/f6smc0
+78/EvBVlfBMDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgp
+MQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEA
+AICaEgMAAKgpMQAAgJoSAwAAqCkxAACAmhIDAACoKTEAAICaEgMAAKgpMQAAgJoSAwAAqCkxAACA
+mhIDAACoKTEAAICaEgMAAKgpMQAAgNrt9ASAX23v3Qy01ho2ULZ1857RvBVlsq2bZ97x5vXNu+vm
+HW/fxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACg
+psQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbE
+AAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAA
+AGpKDAAAoKbEAAAAakoMAACgdjs9AeAV7b2bgdZazUDwMO/UzVuRK+j1zds6p46eb2IAAAA1JQYA
+AFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQ
+U2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNi
+AAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAA
+ADUlBgAAULudngDf23ufngK8vew9WmsNG2jeFTTvMMx7Rpl5W5edusy8FzZj616fb2IAAAA1JQYA
+AFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQ
+U2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNi
+AAAANSUGAABQU2IAAAA1JQYAAFBTYgAAADUlBgAAUFNiAAAANSUGAABQU2IAAAA1JQYAAFBbe+/T
+c3iytVY21sfHx/1+z4bjBX1+fn59fWXDeWEvy7auvIIa87bOihjMFXSZrbvMXXeZEoN34oW9bN4f
+pMy8rbMiBnMFXWbrLnPXXXY7PQHgFblVL5u3onm/TuatKGPrLpt3M/iVz4Otu8z/iQEAANSUGAAA
+QE2JAQAA1JQYAABATYkBAADUlBgAAEBNiQEAANSUGAAAQE2JAQAA1JQYAABATYkBAADUlBgAAEBN
+iQEAANSUGAAAQE2JAQAA1JQYAABATYkBAADUlBgAAEBNiQEAANSUGAAAQE2JAQAA1JQYAABATYkB
+AADUlBgAAEBNiQEAANSUGAAAQE2JAQAA1JQYAABATYkBAADUlBgAAEBNiQEAANSUGAAAQE2JAQAA
+1JQYAABAbe29T88BAADgd/FNDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbE
+AAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAA
+AGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABq
+SgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoM
+AACgpsQAAABqSgwAAKCmxAAAAGpKDAAAoKbEAAAAakoMAACgpsQAAABqSgwAAKCmxAAAAGpKDAAA
+oKbEAP7bfh0LAAAAAAzyt57FrrIIAOBmYgAAADcTAwAAuJkYAADAzcQAAABuJgYAAHAzMQAAgJuJ
+AQAA3EwMAADgZmIAAAA3EwMAALiZGAAAwM3EAAAAbiYGAABwMzEAAICbiQEAANxMDAAA4GZiAAAA
+NxMDAAC4mRgAAMAtTmHAiWuX9G0AAAAASUVORK5CYII=
+"
+         id="image36569"
+         x="577.7807"
+         y="855.59302"
+         style="stroke:#000000;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <rect
+         style="fill:none;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect17834-18"
+         width="38.073307"
+         height="38.073307"
+         x="578.74402"
+         y="856.55634"
+         rx="0.00068970711"
+         ry="0.00068970711" />
+    </g>
     <g
        id="g26197-1-3-2-2-3"
        transform="matrix(-0.09244464,-0.05171901,-0.03360091,0.0581518,989.6102,674.15148)"
@@ -549734,7 +549890,7 @@ k/8AKcFr/wCJvk6fsf64/9k=
          x="26.210285"
          y="305.96372"><tspan
            style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:'Calibri Bold'">synchrotron emission</tspan><tspan
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:65%;font-family:Calibri;-inkscape-font-specification:'Calibri Bold';baseline-shift:super">[2]</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:65%;font-family:Calibri;-inkscape-font-specification:'Calibri Bold';baseline-shift:super">[1]</tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;font-family:Calibri;-inkscape-font-specification:Calibri">. For this type of emission to take place, </tspan></tspan><tspan
          x="26.210285"
          y="317.25262"><tspan
@@ -549752,7 +549908,7 @@ k/8AKcFr/wCJvk6fsf64/9k=
          x="26.210285"
          y="351.11935"><tspan
            style="font-weight:bold">source of this acceleartion</tspan><tspan
-           style="font-size:65%;baseline-shift:super">[3]</tspan><tspan
+           style="font-size:65%;baseline-shift:super">[2]</tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;font-family:Calibri;-inkscape-font-specification:Calibri"> </tspan><tspan
            style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Bell MT';-inkscape-font-specification:'Bell MT'">(fig. C)</tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;font-family:Calibri;-inkscape-font-specification:Calibri">. As the relativistic particles </tspan></tspan><tspan
@@ -553703,8 +553859,8 @@ IiIiIiKiFuj/AQhKiLh8ijmeAAAAAElFTkSuQmCC
          y="770.75885"
          style="font-weight:bold;font-size:8.81944px;stroke-width:0.264583">fig. G: </tspan></text>
     <image
-       width="100"
-       height="42.258789"
+       width="109.01213"
+       height="46.067207"
        preserveAspectRatio="none"
        xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABTkAAAI1CAYAAAAdEv6VAAAABHNCSVQICAgIfAhkiAAAIABJREFU
 eJzs3d1vHFeaJvgnv6iUsrlMaoqkLKrokGaKBixrTKtatrEjQekuwahuu0c0jL3ZAkZUYW+2L9bS
@@ -554724,8 +554880,8 @@ QMhZlbT48tXL5WhGBgAAAAAAED5CTmCAbTcqctfuLHiP3x9yOjXJqtBICAAAAAAAZBUhJzAk8i+8
 NGU5mpVU3Ao5bUln2/fGKjQSAgAAAAAAWfb/Aa8W3tXitpKdAAAAAElFTkSuQmCC
 "
        id="image24153"
-       x="37.102531"
-       y="843.44702" />
+       x="23.8125"
+       y="844.09534" />
     <text
        xml:space="preserve"
        style="font-style:italic;font-size:17.6389px;line-height:1.25;font-family:Perpetua;-inkscape-font-specification:'Perpetua Italic';letter-spacing:0px;word-spacing:0px;white-space:pre;inline-size:711.013;stroke-width:0.264583"
@@ -554745,11 +554901,70 @@ NGU5mpVU3Ao5bUln2/fGKjQSAgAAAAAAWfb/Aa8W3tXitpKdAAAAAElFTkSuQmCC
        transform="matrix(0.99999879,0,0,0.99999879,-489.47759,378.13401)"><tspan
          x="767.29169"
          y="277.8125"><tspan
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">Put information about chord method here.
-</tspan></tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">It has been known since antiquity that if a chord is drawn across a circle, </tspan></tspan><tspan
          x="767.29169"
          y="289.10141"><tspan
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"> </tspan></tspan></text>
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">that a perpendicular bisector to that chord will go through the centre of </tspan></tspan><tspan
+         x="767.29169"
+         y="300.39032"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">the circle</tspan><tspan
+           style="font-weight:bold;font-size:65%;baseline-shift:super">[4]</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">. </tspan><tspan
+           style="font-weight:bold">If many chords are plotted, their intersections should </tspan></tspan><tspan
+         x="767.29169"
+         y="311.67923"><tspan
+           style="font-weight:bold">therefore cluster about the centre of the SNR</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"> (assuming it's spherical).
+</tspan></tspan><tspan
+         x="767.29169"
+         y="322.96814"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">
+</tspan></tspan><tspan
+         x="767.29169"
+         y="334.25705"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">In order to detect where a chord crosses the bubble, the number of </tspan></tspan><tspan
+         x="767.29169"
+         y="345.56723"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">counts per pixel is plotted along each chord, and SciPy's </tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:11.2889px;font-family:'Courier New';-inkscape-font-specification:'Courier New Bold'">find_peaks</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:monospace;-inkscape-font-specification:'monospace Bold'">
+</tspan></tspan><tspan
+         x="767.29169"
+         y="356.85614"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">function was used to locate the bubble's shell </tspan><tspan
+           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Bell MT';-inkscape-font-specification:'Bell MT Italic'">(fig. H)</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">. A perpendicular </tspan></tspan><tspan
+         x="767.29169"
+         y="368.53391"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">line can then be drawn through the point halfway between the two </tspan></tspan><tspan
+         x="767.29169"
+         y="379.82282"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">peaks of the shell </tspan><tspan
+           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Bell MT';-inkscape-font-specification:'Bell MT Italic'">(fig. G)</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">. 
+</tspan></tspan><tspan
+         x="767.29169"
+         y="391.50058"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">
+</tspan></tspan><tspan
+         x="767.29169"
+         y="402.78949"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">Some filters were created to throw out evidendltly unsuitable chords. </tspan></tspan><tspan
+         x="767.29169"
+         y="414.0784"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">For example, those &quot;chords&quot; which only pass through the shell once.
+</tspan></tspan><tspan
+         x="767.29169"
+         y="425.36731"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">
+</tspan></tspan><tspan
+         x="767.29169"
+         y="436.65622"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">The next step for this method is plotting the denisty of intersections </tspan></tspan><tspan
+         x="767.29169"
+         y="447.94513"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">between bisectors, </tspan><tspan
+           style="font-weight:bold">which will give a heatmap of likely centre locations.</tspan></tspan></text>
     <path
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-variant-east-asian:normal;font-feature-settings:normal;font-variation-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;shape-margin:0;inline-size:0;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#e5c600;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.738719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
        d="m 828.61997,577.12274 c 0.57487,0.019 0.57574,0.50155 -0.0698,0.48443 -0.64561,-0.0171 -3.15241,-0.0498 -3.84714,-0.1183 -0.69473,-0.0685 -0.50548,-0.53966 0.0512,-0.50275 1.24313,0.0878 2.58866,0.0954 3.86577,0.13662 z"
@@ -555457,39 +555672,49 @@ NGU5mpVU3Ao5bUln2/fGKjQSAgAAAAAAWfb/Aa8W3tXitpKdAAAAAElFTkSuQmCC
        x="-54.176121"
        y="168.06238"
        id="text10903-2-5-8-4-0"
-       transform="matrix(0.99999879,0,0,0.99999879,204.38102,681.63014)"><tspan
+       transform="matrix(1.09012,0,0,1.09012,206.16634,667.69532)"><tspan
          x="-54.176121"
          y="168.06238"><tspan
            style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.81946px;font-family:Calibri;-inkscape-font-specification:'Calibri Bold'">REFERENCES:</tspan></tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-size:22.5778px;line-height:0;font-family:Perpetua;-inkscape-font-specification:'Perpetua Italic';letter-spacing:0px;word-spacing:0px;stroke-width:0.264583"
-       x="150.71404"
-       y="843.08331"
+       style="font-style:italic;font-size:24.6125px;line-height:0;font-family:Perpetua;-inkscape-font-specification:'Perpetua Italic';letter-spacing:0px;word-spacing:0px;stroke-width:0.288428"
+       x="147.66278"
+       y="843.69885"
        id="text34290"><tspan
          id="tspan34288"
-         x="150.71404"
-         y="843.08331"
-         style="line-height:1.25;stroke-width:0.264583"
+         x="147.66278"
+         y="843.69885"
+         style="line-height:1.25;stroke-width:0.288428"
          sodipodi:role="line" /><tspan
-         x="150.71404"
-         y="859.87244"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
+         x="147.66278"
+         y="862.00098"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.61426px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428"
          sodipodi:role="line"
-         id="tspan34312">[1]: Kavanagh et al,  Astronomy &amp; Astrophysics, 2018.</tspan><tspan
-         x="150.71404"
-         y="868.69183"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
+         id="tspan34324">[1]: Bamba et al, The Astrophysics Journal, Vol. 602, 2004.</tspan><tspan
+         x="147.66278"
+         y="871.61523"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.61426px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428"
          sodipodi:role="line"
-         id="tspan34324">[2]: Bamba et al, The Astrophysics Journal, Vol. 602, 2004.</tspan><tspan
-         x="150.71404"
-         y="877.51129"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
+         id="tspan34326">[2]: Yamaguchi et al., Publ. Astron. Soc. Japan (PASJ), Vol.61, 2009.</tspan><tspan
+         x="147.66278"
+         y="881.22949"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.61426px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428"
          sodipodi:role="line"
-         id="tspan34326">[3]: Yamaguchi et al., Publ. Astron. Soc. Japan (PASJ), Vol.61, 2009.</tspan><tspan
-         x="150.71404"
-         y="883.65277"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
+         id="tspan36548">[5]: Collischon et al., Astronomy &amp; Astrophysics, 2021.</tspan><tspan
+         x="147.66278"
+         y="890.84375"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.61426px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428"
+         sodipodi:role="line"
+         id="tspan36555">[6]: Euclid, The Elements, Book III, Proposition I, circa 300 BC.</tspan><tspan
+         x="147.66278"
+         y="900.45801"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.61426px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428"
+         sodipodi:role="line"
+         id="tspan36557" /><tspan
+         x="147.66278"
+         y="907.15295"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.61426px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428"
          sodipodi:role="line"
          id="tspan34292" /></text>
     <text
@@ -555568,35 +555793,23 @@ NGU5mpVU3Ao5bUln2/fGKjQSAgAAAAAAWfb/Aa8W3tXitpKdAAAAAElFTkSuQmCC
        x="395.0535"
        y="843.08331"
        id="text34290-4"><tspan
-         id="tspan34288-2"
          x="395.0535"
          y="843.08331"
-         style="line-height:1.25;stroke-width:0.264583"
-         sodipodi:role="line" /><tspan
-         x="395.0535"
-         y="859.87244"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
          sodipodi:role="line"
-         id="tspan34312-7">[4]: Wang et al., Proceedings IAU Symposium No.296, 2013.</tspan><tspan
+         id="tspan34312-7" /><tspan
          x="395.0535"
-         y="868.69183"
+         y="851.90277"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
          sodipodi:role="line"
-         id="tspan34426">[5]: Collischon et al., Astronomy &amp; Astrophysics, 2021.</tspan><tspan
+         id="tspan34426" /><tspan
          x="395.0535"
-         y="877.51129"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
-         sodipodi:role="line"
-         id="tspan34662">[6]: Euclid, <tspan
-   style="font-style:italic"
-   id="tspan34664">The Elements</tspan>, Book III, Proposition I, circa 300 BC.</tspan><tspan
-         x="395.0535"
-         y="886.33075"
+         y="860.72217"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
          sodipodi:role="line"
          id="tspan34326-5" /><tspan
          x="395.0535"
-         y="892.47217"
+         y="866.86365"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583"
          sodipodi:role="line"
          id="tspan34292-9" /></text>
@@ -557651,23 +557864,20 @@ pOv+/3hhBZ/V5dyzAAAAAElFTkSuQmCC
            y="464.65424"
            style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';fill:#ffffff;fill-opacity:0.124551;stroke-width:0.428227">DRAFT</tspan></text>
     </g>
-    <g
-       id="g36264"
-       transform="matrix(0.97054837,0,0,0.97054837,16.382386,3.8962048)">
-      <rect
-         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.70921;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         id="rect17834"
-         width="223.96677"
-         height="223.96677"
-         x="377.92862"
-         y="133.64627"
-         rx="0.00068480184"
-         ry="0.00068480184" />
-      <image
-         width="221.85316"
-         height="221.85316"
-         preserveAspectRatio="none"
-         xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmsAAAJrCAIAAAAwLkOzAAAAA3NCSVQICAjb4U/gAAAAG3RFWHRT
+    <rect
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.62942;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect17834"
+       width="217.37057"
+       height="217.37057"
+       x="383.18039"
+       y="133.60637"
+       rx="0.00066463329"
+       ry="0.00066463329" />
+    <image
+       width="215.31923"
+       height="215.31923"
+       preserveAspectRatio="none"
+       xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmsAAAJrCAIAAAAwLkOzAAAAA3NCSVQICAjb4U/gAAAAG3RFWHRT
 b2Z0d2FyZQBUayBUb29sa2l0IHY4LjYuMTVDspoDAAfcHklEQVR4nOx9BZxkd5X1Kfdql5npcZ9J
 Ju6eAEkIIYEEh8UWWdwWhyUssrCL27LI4gRIWIIkJCHuPklGMm7tXu5V3z339eup7pKutplhv72/
 JvRUV7168v9fOffec+3/9h4EHXDYkLYgkkFvAqEksmlY5ScDbxa2JAZS6E8hlkYowxc9FnjzcNpg
@@ -566707,10 +566917,9 @@ b8pSLZaXF5/s5i4RZRk/E/7xLPe7z2U5+/g23NGFb30Ip1Zh/Di2Inc2YZNGLUhK/KQdd4nhct4k
 vHc+GvcxmwQlpH7SjC/tUj/bpy6mi5nKK7NKwOOD2hqSde+6pPyCGTzUgXyfhpdKnkIXmcxOP9Jk
 pTVzbCQdw+Vhzv6WZSYm4coleHcNNjNhDf4X4/WU23Mf0EYAAAAASUVORK5CYII=
 "
-         id="image34710"
-         x="378.98541"
-         y="134.70306" />
-    </g>
+       id="image34710"
+       x="384.20605"
+       y="134.63205" />
     <text
        xml:space="preserve"
        id="text34718"
@@ -566828,12 +567037,12 @@ pTVzbCQdw+Vhzv6WZSYm4coleHcNNjNhDf4X4/WU23Mf0EYAAAAASUVORK5CYII=
          y="322.96814"><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">X-ray data was obtained from </tspan><tspan
            style="font-style:italic">Chandra</tspan><tspan
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">, and multiple observations were </tspan></tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">, multiple observations were </tspan></tspan><tspan
          x="767.29169"
          y="334.25705"><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">reprojected using the </tspan><tspan
            style="font-style:italic">CIAO</tspan><tspan
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">  and SHERPA data analysis packages. H</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri"> and SHERPA data analysis packages. H</tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">α </tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">and </tspan></tspan><tspan
          x="767.29169"
@@ -566856,11 +567065,11 @@ pTVzbCQdw+Vhzv6WZSYm4coleHcNNjNhDf4X4/WU23Mf0EYAAAAASUVORK5CYII=
 </tspan></tspan><tspan
          x="767.29169"
          y="379.80154"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">Observations of the Bubble Nebula using the T80 telescope at OHP were </tspan></tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">Observations of the Bubble Nebula using the T80 telescope at OHP </tspan></tspan><tspan
          x="767.29169"
          y="391.09045"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">planned, but </tspan><tspan
-           style="font-weight:bold">poor weather conditions prevented these measurements.</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">were planned, but </tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:'Calibri Bold'">poor weather conditions prevented this.</tspan><tspan
            style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.2889px;line-height:1;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.264583">
 </tspan></tspan><tspan
          x="767.29169"
@@ -566874,12 +567083,12 @@ pTVzbCQdw+Vhzv6WZSYm4coleHcNNjNhDf4X4/WU23Mf0EYAAAAASUVORK5CYII=
          x="767.29169"
          y="424.95718"><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">morphology of superbubbles was used</tspan><tspan
-           style="font-size:65%;baseline-shift:super">[5]</tspan><tspan
+           style="font-weight:bold;font-size:65%;baseline-shift:super">[3]</tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri">, but </tspan><tspan
            style="font-weight:bold">the disjointed nature of </tspan></tspan><tspan
          x="767.29169"
          y="436.24609"><tspan
-           style="font-weight:bold">the SNR proved too great for this method to suceed</tspan><tspan
+           style="font-weight:bold">the SNR proved too great for this method to succeed</tspan><tspan
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri"> at finding the </tspan></tspan><tspan
          x="767.29169"
          y="447.535"><tspan
@@ -594606,17 +594815,17 @@ AAAAAAAAAAAAAABA7glYAAAAAAAAAAAAAAAAAAAAACLv/j8RitELtArW/wAAAABJRU5ErkJggg==
        transform="matrix(1.6937638,0,0,1.6937638,-140.40456,-511.23536)" />
     <text
        xml:space="preserve"
-       style="font-style:italic;font-size:8.81944px;line-height:1.25;font-family:Perpetua;-inkscape-font-specification:'Perpetua Italic';letter-spacing:0px;word-spacing:0px;white-space:pre;inline-size:177.081;stroke-width:0.264583"
+       style="font-style:italic;font-size:8.81944px;line-height:1.25;font-family:Perpetua;-inkscape-font-specification:'Perpetua Italic';letter-spacing:0px;word-spacing:0px;white-space:pre;inline-size:172.591;stroke-width:0.264583"
        x="405.46762"
        y="342.19559"
        id="text24159-9"
        transform="translate(-320.08565,34.542166)"><tspan
          x="405.46762"
          y="342.19559"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri;stroke-width:0.264583">X-ray image of 30 Dor C with random chords in </tspan></tspan><tspan
+           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri;stroke-width:0.264583">Smoothed X-ray image of 30 Dor C with random </tspan></tspan><tspan
          x="405.46762"
          y="353.88702"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri;stroke-width:0.264583">white and perpendicular bisectors in green.
+           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Calibri;-inkscape-font-specification:Calibri;stroke-width:0.264583">chords in white and bisectors in green.
 </tspan></tspan></text>
     <text
        xml:space="preserve"
@@ -594665,5 +594874,16 @@ AAAAAAAAAAAAAABA7glYAAAAAAAAAAAAAAAAAAAAACLv/j8RitELtArW/wAAAABJRU5ErkJggg==
        style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.353552px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        d="m 66.145833,770.52084 -2.5,4.99998 h 5 z"
        id="path19479-0-2-5" />
+    <text
+       xml:space="preserve"
+       style="font-style:italic;font-size:24.6125px;line-height:1.25;font-family:Perpetua;-inkscape-font-specification:'Perpetua Italic';letter-spacing:0px;word-spacing:0px;stroke-width:0.288428"
+       x="575.32483"
+       y="894.1933"
+       id="text36617"><tspan
+         sodipodi:role="line"
+         id="tspan36615"
+         x="575.32483"
+         y="894.1933"
+         style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.15312px;font-family:Calibri;-inkscape-font-specification:'Calibri Italic';stroke-width:0.288428">GitHub Repository</tspan></text>
   </g>
 </svg>
