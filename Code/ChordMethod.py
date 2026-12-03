@@ -117,7 +117,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 100 # Number of points to draw
+n_points = 30 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -147,6 +147,9 @@ for c in range(n_points):
     x_arr.append(x)
     y_arr.append(y)
 
+t_points = time.time()
+print(f"Points Generated ({t_points - t_start:.2f} seconds)")
+
 point_arr = np.array([x_arr, y_arr]).T # Point array as pixels
 sc_arr = [pixel_to_skycoord(x_pix, y_pix, wcs=wcs) for (x_pix, y_pix) in point_arr]
 
@@ -154,12 +157,25 @@ start_end = np.array([(start, end) for start in point_arr for end in point_arr])
 start_end_sc = np.array([(start, end) for start in sc_arr for end in sc_arr])
 
 dist_start_end = [taxicab(start, end) for start in point_arr for end in point_arr]
+
 taxicab_filter = dist_start_end > np.max(shape)*0.75
+t_taxicab = time.time()
+print(f"Taxicab Filter Created ({t_taxicab - t_points:.2f} seconds).")
 
 se_sc_filt = np.array(start_end_sc)[taxicab_filter]
+
 se_sc_filt = cleanDuplicates(se_sc_filt)
 
-lines = [LineSkyRegion(start, end) for (start,end) in se_sc_filt]
+t_duplicates = time.time()
+print(f"Duplicates Cleaned ({t_duplicates-t_taxicab:.2f} seconds)")
+
+lines = []
+sky_lines_index = 0
+lines = [LineSkyRegion(start,end) for (start,end) in se_sc_filt]
+
+
+t_lines = time.time()
+print(f"Chords Created ({t_lines-t_duplicates:.2f} seconds)")
 
 gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
@@ -172,6 +188,8 @@ bsct_indices = []
 bsct_pixels= []
 line_points=  []
 for line in lines:
+    if line_index % 10:
+        line_time = time.time()
     points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
     line_points.append(points)
     if clean == True:
@@ -262,7 +280,6 @@ im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8)
 bins=100
 hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=bins,
            range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
-
 
 cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
 hax.set_facecolor('k')
