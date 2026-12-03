@@ -83,6 +83,7 @@ def intercept(p1, m1, p2, m2):
     
     W = np.array([[W11, W12],[W21, W22]])
     
+    
     A11 = det(np.array([[x1, y1],[x1+k, y1+m1*k]]))
     A12 = det(np.array([[x1, 1],[x1+k, 1]]))
     A21 = det(np.array([[x3, y3],[x3+k, y3+m2*k]]))
@@ -116,7 +117,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 50 # Number of points to draw
+n_points = 100 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -186,6 +187,7 @@ for line in lines:
                 bsct_index = int(np.sum(peak_indices)/2)
                 bsct_indices.append(bsct_index)
                 bsct_pixels.append(points[bsct_index])
+                
                 """
                 fig, ax = plt.subplots()
                 ax.plot(n_pix, values, c='r', linewidth=0.5)
@@ -195,7 +197,6 @@ for line in lines:
                              + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
                 ax.set_xlabel("Pixel Number")
                 ax.set_ylabel("Counts per pixel")
-                line_index += 1
                 
                 ax.scatter(peak_indices, [values[p] for p in peak_indices], 
                            marker='^', c='k', zorder=10, linewidth=1,
@@ -206,6 +207,9 @@ for line in lines:
                            linewidth=1, label='Location of Bisector')
                 ax.legend()
                 """
+                
+                line_index += 1
+                
 
 line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
 
@@ -245,7 +249,7 @@ bsct_points = []
 for (i,j) in pair_indices:
     bsct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
     ax.scatter(bsct_point[0], bsct_point[1], color='fuchsia', marker='x', s=10,
-               linewidth=0.8, zorder=10, alpha=0.5)
+               linewidth=0.8, zorder=10, alpha=0.1)
     bsct_points.append(bsct_point)
 bsct_points = np.array(bsct_points)
 
@@ -254,7 +258,7 @@ hax = hfig.add_subplot(projection=wcs)
 
 im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
                 cmap='Greys_r')
-hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=50,
+hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=100,
            range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
 
 cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
