@@ -117,7 +117,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 30 # Number of points to draw
+n_points = 40 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -175,7 +175,6 @@ lines = [LineSkyRegion(start,end) for (start,end) in se_sc_filt]
 
 
 t_lines = time.time()
-print(f"Chords Created ({t_lines-t_duplicates:.2f} seconds)")
 
 gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
@@ -228,6 +227,8 @@ for line in lines:
                 
                 line_index += 1
                 
+t_bsct = time.time()
+print(f"Bisectors Generated ({t_bsct-t_duplicates:.2f} seconds)")
 
 line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
 
@@ -292,7 +293,6 @@ t_end = time.time()
 max_pixel = np.array([int(np.argmax(hist[0])%(hist[0].shape[1])), 
              int((np.argmax(hist[0]))/hist[0].shape[0])])
 
-print(max_pixel)
 sfactx = data.shape[0]/bins
 sfacty = data.shape[1]/bins
 hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
