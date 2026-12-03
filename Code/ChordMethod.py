@@ -203,7 +203,7 @@ for line in lines:
                            label='Location of Bubble Shell')
             
                 ax.scatter(bsct_index, values[bsct_index], 
-                           marker='v', facecolor='white', edgecolor='k', zorder=10,
+                           marker='v', facecolor='none', edgecolor='k', zorder=10,
                            linewidth=1, label='Location of Bisector')
                 ax.legend()
                 """
@@ -258,8 +258,11 @@ hax = hfig.add_subplot(projection=wcs)
 
 im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
                 cmap='Greys_r')
-hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=100,
+
+bins=100
+hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=bins,
            range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
+
 
 cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
 hax.set_facecolor('k')
@@ -269,8 +272,19 @@ hax.set_xlabel('RA (J2000)')
 
 t_end = time.time()
 
-print(f"Run Time: {t_end - t_start:.2f} seconds.")
+max_pixel = np.array([int(np.argmax(hist[0])%(hist[0].shape[1])), 
+             int((np.argmax(hist[0]))/hist[0].shape[0])])
 
+print(max_pixel)
+sfactx = data.shape[0]/bins
+sfacty = data.shape[1]/bins
+hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+            alpha=1, facecolor='none', edgecolor='r')
+
+print(f"Run Time: {t_end - t_start:.2f} seconds.")
+centre_sc = pixel_to_skycoord((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, wcs=wcs)
+print("Predicted Centre of SNR: " +
+      f"{centre_sc.to_string('hmsdms',fields=3, precision=1)}")
 
 
     
