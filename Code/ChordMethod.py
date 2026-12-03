@@ -117,7 +117,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 40 # Number of points to draw
+n_points = 100 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -153,10 +153,12 @@ print(f"Points Generated ({t_points - t_start:.2f} seconds)")
 point_arr = np.array([x_arr, y_arr]).T # Point array as pixels
 sc_arr = [pixel_to_skycoord(x_pix, y_pix, wcs=wcs) for (x_pix, y_pix) in point_arr]
 
-start_end = np.array([(start, end) for start in point_arr for end in point_arr])
-start_end_sc = np.array([(start, end) for start in sc_arr for end in sc_arr])
+se_indices = [(i,j) for i in range(len(sc_arr)) for j in range(i+1,len(sc_arr))]
 
-dist_start_end = [taxicab(start, end) for start in point_arr for end in point_arr]
+start_end = np.array([(point_arr[i], point_arr[j]) for (i,j) in se_indices])
+start_end_sc = np.array([(sc_arr[i], sc_arr[j]) for (i,j) in se_indices])
+
+dist_start_end = [taxicab(point_arr[i], point_arr[j]) for (i,j) in se_indices]
 
 taxicab_filter = dist_start_end > np.max(shape)*0.75
 t_taxicab = time.time()
@@ -164,7 +166,7 @@ print(f"Taxicab Filter Created ({t_taxicab - t_points:.2f} seconds).")
 
 se_sc_filt = np.array(start_end_sc)[taxicab_filter]
 
-se_sc_filt = cleanDuplicates(se_sc_filt)
+#se_sc_filt = cleanDuplicates(se_sc_filt)
 
 t_duplicates = time.time()
 print(f"Duplicates Cleaned ({t_duplicates-t_taxicab:.2f} seconds)")
@@ -262,7 +264,6 @@ for i in range(len(lines)):
               zorder=0, alpha=0.5)
 
 pm_lines =tuple(zip(bsct_pixels, bsct_slopes))
-
 pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
 bsct_points = []
 for (i,j) in pair_indices:
@@ -272,6 +273,7 @@ for (i,j) in pair_indices:
     bsct_points.append(bsct_point)
 bsct_points = np.array(bsct_points)
 
+print("Plotting...")
 hfig = plt.figure(dpi=800)
 hax = hfig.add_subplot(projection=wcs)
 
