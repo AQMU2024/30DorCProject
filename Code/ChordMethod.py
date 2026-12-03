@@ -164,8 +164,8 @@ gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
 
 line_index = 0
-prom = 1.25
-dist = 50
+prom = 1
+dist = 25
 height= 1.5
 bsct_indices = []
 bsct_pixels= []
@@ -186,7 +186,7 @@ for line in lines:
                 bsct_index = int(np.sum(peak_indices)/2)
                 bsct_indices.append(bsct_index)
                 bsct_pixels.append(points[bsct_index])
-                
+                """
                 fig, ax = plt.subplots()
                 ax.plot(n_pix, values, c='r', linewidth=0.5)
                 ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
@@ -205,7 +205,7 @@ for line in lines:
                            marker='v', facecolor='white', edgecolor='k', zorder=10,
                            linewidth=1, label='Location of Bisector')
                 ax.legend()
-
+                """
 
 line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
 
