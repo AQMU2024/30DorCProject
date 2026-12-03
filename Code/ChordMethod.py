@@ -25,7 +25,7 @@ fading_plasma = clrs.ListedColormap(fading_plasma)
 def taxicab(a,b):
     return np.sum(np.abs(a - b))
 
-def lineToPoints(data, line, n, min_thresh, max_thresh):
+def lineToPoints(data, line, n, min_thresh):
     x0= line.start.to_pixel(wcs)[0]
     y0= line.start.to_pixel(wcs)[1]
     
@@ -48,8 +48,6 @@ def lineToPoints(data, line, n, min_thresh, max_thresh):
     
     if np.amax(values) < min_thresh:
         q_flag = 1
-    elif np.amax(values) > max_thresh:
-        q_flag = 2
     else:
         q_flag = 0
     
@@ -118,7 +116,7 @@ wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
 data = hdu.data[0][0][40:330,40:330]
 
 shape = data.shape # Find the shape of the data table.
-n_points = 40 # Number of points to draw
+n_points = 50 # Number of points to draw
 
 x_arr = []
 y_arr = []
@@ -155,7 +153,7 @@ start_end = np.array([(start, end) for start in point_arr for end in point_arr])
 start_end_sc = np.array([(start, end) for start in sc_arr for end in sc_arr])
 
 dist_start_end = [taxicab(start, end) for start in point_arr for end in point_arr]
-taxicab_filter = dist_start_end > np.max(shape)*0.9
+taxicab_filter = dist_start_end > np.max(shape)*0.75
 
 se_sc_filt = np.array(start_end_sc)[taxicab_filter]
 se_sc_filt = cleanDuplicates(se_sc_filt)
@@ -173,15 +171,14 @@ bsct_indices = []
 bsct_pixels= []
 line_points=  []
 for line in lines:
-    points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5, 
-                                           max_thresh=10)
+    points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
     line_points.append(points)
     if clean == True:
         if quality != 0:
             lines = np.delete(lines, line_index)
         else:
             peak_indices, _ = find_peaks(x=values, prominence=prom,
-                                         distance=dist, height=height)
+                                         distance=dist)
             if len(peak_indices) != 2:
                 lines = np.delete(lines, line_index)
             else:
@@ -189,7 +186,7 @@ for line in lines:
                 bsct_index = int(np.sum(peak_indices)/2)
                 bsct_indices.append(bsct_index)
                 bsct_pixels.append(points[bsct_index])
-                """
+                
                 fig, ax = plt.subplots()
                 ax.plot(n_pix, values, c='r', linewidth=0.5)
                 ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
@@ -208,7 +205,6 @@ for line in lines:
                            marker='v', facecolor='white', edgecolor='k', zorder=10,
                            linewidth=1, label='Location of Bisector')
                 ax.legend()
-                """
 
 
 line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
