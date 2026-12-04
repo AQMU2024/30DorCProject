@@ -12,7 +12,7 @@ from scipy.signal import find_peaks
 import csv
 import time
 import os
-import mpi4py
+#import mpi4py # Uncomment for parallel processing (use on laptop or uni Computer).
 import warnings
 
 warnings.filterwarnings("ignore")
