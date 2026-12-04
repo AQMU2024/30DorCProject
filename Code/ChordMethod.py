@@ -9,18 +9,14 @@ from astropy.wcs.utils import pixel_to_skycoord, skycoord_to_pixel
 from astropy.convolution import Gaussian2DKernel, convolve
 from regions import LineSkyRegion
 from scipy.signal import find_peaks
+import csv
 import time
+import os
+import mpi4py
+import warnings
 
-t_start = time.time()
-
-
-clean = True
-
-plasma = pl.cm.plasma
-fading_plasma = plasma(np.arange(plasma.N))
-fading_plasma[:,-1] = np.linspace(0, 1, plasma.N)
-fading_plasma = clrs.ListedColormap(fading_plasma)
-
+warnings.filterwarnings("ignore")
+plots = False
 
 def taxicab(a,b):
     return np.sum(np.abs(a - b))
@@ -52,22 +48,6 @@ def lineToPoints(data, line, n, min_thresh):
         q_flag = 0
     
     return points, values, q_flag
-
-def cleanDuplicates(points):
-    i = -1
-    del_index = []
-    for checkpoint in points:
-        i += 1
-        if i in del_index:
-            continue
-        j = 0
-        for point in points:
-            if np.all([point[1], point[0]] == checkpoint):
-                del_index.append(j)
-            else:
-                j += 1
-
-    return np.delete(points, del_index, 0)
 
 def intercept(p1, m1, p2, m2):
     k = 1
@@ -107,209 +87,270 @@ def intercept(p1, m1, p2, m2):
     else:
         return [px, py]
 
-# Import and open the fits file.
-file = '../Data/Visible/subtracted.fits' 
-file = '../Data/reproj_obs/merged_im.fits'
-hdu = fits.open(file)[0]
-
-wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
-
-data = hdu.data[0][0][40:330,40:330]
-
-shape = data.shape # Find the shape of the data table.
-n_points = 100 # Number of points to draw
-
-x_arr = []
-y_arr = []
-x = 0
-y = 0
-
-# Generate random points along the edge of the image
-for c in range(n_points):
-    side = np.random.randint(0,3) # Use (0,3) for no points on bottom edge.
+def mergeTrials(path):
+    hists = []
+    n_trials = len([file for file in os.listdir(path)])
+    for file in os.listdir(path):
+        with open(f"{path}/{file}","r") as h:
+            h_data = csv.reader(h)
+            hist = np.array([row for row in h_data]).astype(np.float16)
+            hists.append(hist)
     
-    offset = 5
-    # If a certain side is picked, pick a random coordinae along that side.
-    match side:
-        case 0:
-            x = shape[1] - offset
-            y = np.random.randint(offset, shape[0] - offset)
-        case 1:
-            y = shape[0] - offset
-            x = np.random.randint(offset, shape[1] - offset)
-        case 2:
-            x = offset
-            y = np.random.randint(offset, shape[0] - offset)
-        case 3:
-            y = offset
-            x = np.random.randint(offset, shape[1] - offset)
+    sum_hist = np.sum(hists, axis=0)
+    
+    tfig = plt.figure(dpi=800)
+    tax = tfig.add_subplot(projection=wcs)
+    
+    tax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
+                    cmap='Greys_r')
+    
+    hist = tax.imshow(sum_hist.T, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(),
+                      extent=[0,smoothed_data.shape[1],0,smoothed_data.shape[0]])
+    
+    
+    tfig.colorbar(mappable=hist, ax=tax, label="Number of Intersections")
+    tax.set_facecolor('k')
+    tax.set_title('Bisector Intersection Heatmap')
+    tax.set_ylabel('Dec (J2000)')
+    tax.set_xlabel('RA (J2000)')
+    
+    t_max_pixel = np.array([int(np.argmax(sum_hist)%(sum_hist.shape[1])), 
+                 int((np.argmax(sum_hist))/sum_hist.shape[0])])
+    
+    sfacty = smoothed_data.shape[0]/sum_hist.shape[0]
+    sfactx = smoothed_data.shape[1]/sum_hist.shape[1]
+    tax.scatter((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+                alpha=1, facecolor='none', edgecolor='r')
+    
+    t_centre_sc = pixel_to_skycoord((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, wcs=wcs)
+    print(f"Predicted Centre of SNR (Sum of {n_trials} Trials): " +
+          f"{t_centre_sc.to_string('hmsdms',fields=3, precision=3)}")
+    
+N_trials = 0
+for a in range(N_trials):
+    t_start = time.time()
+    
+    clean = True
+    
+    plasma = pl.cm.plasma
+    fading_plasma = plasma(np.arange(plasma.N))
+    fading_plasma[:,-1] = np.linspace(0, 1, plasma.N)
+    fading_plasma = clrs.ListedColormap(fading_plasma)
+    
+    
+
         
-    x_arr.append(x)
-    y_arr.append(y)
-
-t_points = time.time()
-print(f"Points Generated ({t_points - t_start:.2f} seconds)")
-
-point_arr = np.array([x_arr, y_arr]).T # Point array as pixels
-sc_arr = [pixel_to_skycoord(x_pix, y_pix, wcs=wcs) for (x_pix, y_pix) in point_arr]
-
-se_indices = [(i,j) for i in range(len(sc_arr)) for j in range(i+1,len(sc_arr))]
-
-start_end = np.array([(point_arr[i], point_arr[j]) for (i,j) in se_indices])
-start_end_sc = np.array([(sc_arr[i], sc_arr[j]) for (i,j) in se_indices])
-
-dist_start_end = [taxicab(point_arr[i], point_arr[j]) for (i,j) in se_indices]
-
-taxicab_filter = dist_start_end > np.max(shape)*0.75
-t_taxicab = time.time()
-print(f"Taxicab Filter Created ({t_taxicab - t_points:.2f} seconds).")
-
-se_sc_filt = np.array(start_end_sc)[taxicab_filter]
-
-#se_sc_filt = cleanDuplicates(se_sc_filt)
-
-t_duplicates = time.time()
-print(f"Duplicates Cleaned ({t_duplicates-t_taxicab:.2f} seconds)")
-
-lines = []
-sky_lines_index = 0
-lines = [LineSkyRegion(start,end) for (start,end) in se_sc_filt]
-
-
-t_lines = time.time()
-
-gauss_kernel = Gaussian2DKernel(5)
-smoothed_data = convolve(data,gauss_kernel)
-
-line_index = 0
-prom = 1
-dist = 25
-height= 1.5
-bsct_indices = []
-bsct_pixels= []
-line_points=  []
-for line in lines:
-    if line_index % 10:
-        line_time = time.time()
-    points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
-    line_points.append(points)
-    if clean == True:
-        if quality != 0:
-            lines = np.delete(lines, line_index)
-        else:
-            peak_indices, _ = find_peaks(x=values, prominence=prom,
-                                         distance=dist)
-            if len(peak_indices) != 2:
+        
+    # Import and open the fits file.
+    file = '../Data/Visible/subtracted.fits' 
+    file = '../Data/reproj_obs/merged_im.fits'
+    hdu = fits.open(file)[0]
+    
+    wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
+    
+    data = hdu.data[0][0][40:330,40:330]
+    
+    shape = data.shape # Find the shape of the data table.
+    n_points = 50 # Number of points to draw
+    
+    x_arr = []
+    y_arr = []
+    x = 0
+    y = 0
+    
+    # Generate random points along the edge of the image
+    for c in range(n_points):
+        side = np.random.randint(0,3) # Use (0,3) for no points on bottom edge.
+        
+        offset = 5
+        # If a certain side is picked, pick a random coordinae along that side.
+        match side:
+            case 0:
+                x = shape[1] - offset
+                y = np.random.randint(offset, shape[0] - offset)
+            case 1:
+                y = shape[0] - offset
+                x = np.random.randint(offset, shape[1] - offset)
+            case 2:
+                x = offset
+                y = np.random.randint(offset, shape[0] - offset)
+            case 3:
+                y = offset
+                x = np.random.randint(offset, shape[1] - offset)
+            
+        x_arr.append(x)
+        y_arr.append(y)
+    
+    t_points = time.time()
+    print(f"Points Generated ({t_points - t_start:.2f} seconds)")
+    
+    point_arr = np.array([x_arr, y_arr]).T # Point array as pixels
+    sc_arr = [pixel_to_skycoord(x_pix, y_pix, wcs=wcs) for (x_pix, y_pix) in point_arr]
+    
+    se_indices = [(i,j) for i in range(len(sc_arr)) for j in range(i+1,len(sc_arr))]
+    
+    start_end = np.array([(point_arr[i], point_arr[j]) for (i,j) in se_indices])
+    start_end_sc = np.array([(sc_arr[i], sc_arr[j]) for (i,j) in se_indices])
+    
+    dist_start_end = [taxicab(point_arr[i], point_arr[j]) for (i,j) in se_indices]
+    
+    taxicab_filter = dist_start_end > np.max(shape)*0.75
+    t_taxicab = time.time()
+    print(f"Taxicab Filter Created ({t_taxicab - t_points:.2f} seconds).")
+    
+    se_sc_filt = np.array(start_end_sc)[taxicab_filter]
+    
+    lines = []
+    sky_lines_index = 0
+    lines = [LineSkyRegion(start,end) for (start,end) in se_sc_filt]
+    
+    
+    t_lines = time.time()
+    
+    gauss_kernel = Gaussian2DKernel(5)
+    smoothed_data = convolve(data,gauss_kernel)
+    
+    line_index = 0
+    prom = 1
+    dist = 25
+    height= 1.5
+    bsct_indices = []
+    bsct_pixels= []
+    line_points=  []
+    for line in lines:
+        if line_index % 10:
+            line_time = time.time()
+        points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
+        line_points.append(points)
+        if clean == True:
+            if quality != 0:
                 lines = np.delete(lines, line_index)
             else:
-                n_pix = range(len(points))
-                bsct_index = int(np.sum(peak_indices)/2)
-                bsct_indices.append(bsct_index)
-                bsct_pixels.append(points[bsct_index])
-                
-                """
-                fig, ax = plt.subplots()
-                ax.plot(n_pix, values, c='r', linewidth=0.5)
-                ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
-                                alpha=0.1)
-                ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
-                             + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
-                ax.set_xlabel("Pixel Number")
-                ax.set_ylabel("Counts per pixel")
-                
-                ax.scatter(peak_indices, [values[p] for p in peak_indices], 
-                           marker='^', c='k', zorder=10, linewidth=1,
-                           label='Location of Bubble Shell')
-            
-                ax.scatter(bsct_index, values[bsct_index], 
-                           marker='v', facecolor='none', edgecolor='k', zorder=10,
-                           linewidth=1, label='Location of Bisector')
-                ax.legend()
-                """
-                
-                line_index += 1
-                
-t_bsct = time.time()
-print(f"Bisectors Generated ({t_bsct-t_duplicates:.2f} seconds)")
-
-line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
-
-fig = plt.figure(dpi=800)
-ax = fig.add_subplot(projection=wcs)
-ax.set_facecolor('black')
-ax.set_ylabel('Dec (J2000)')
-ax.set_xlabel('RA (J2000)')
-ax.set_title("Random Chords on 30 Dor C SNR")
-im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
-ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
-cbar = fig.colorbar(mappable=im, label="Counts")
-
-
-line_index = 0
-for line in line_pixels:
-    line.plot(ax=ax, linewidth=0.5, color='w', alpha=0.25)
+                peak_indices, _ = find_peaks(x=values, prominence=prom,
+                                             distance=dist)
+                if len(peak_indices) != 2:
+                    lines = np.delete(lines, line_index)
+                else:
+                    n_pix = range(len(points))
+                    bsct_index = int(np.sum(peak_indices)/2)
+                    bsct_indices.append(bsct_index)
+                    bsct_pixels.append(points[bsct_index])
+                    
+                    """
+                    if plots == True:
+                        fig, ax = plt.subplots()
+                        ax.plot(n_pix, values, c='r', linewidth=0.5)
+                        ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
+                                        alpha=0.1)
+                        ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
+                                     + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
+                        ax.set_xlabel("Pixel Number"print(sum_hist))
+                        ax.set_ylabel("Counts per pixel")
+                        
+                        ax.scatter(peak_indices, [values[p] for p in peak_indices], 
+                                   marker='^', c='k', zorder=10, linewidth=1,
+                                   label='Location of Bubble Shell')
+                    
+                        ax.scatter(bsct_index, values[bsct_index], 
+                                   marker='v', facecolor='none', edgecolor='k', zorder=10,
+                                   linewidth=1, label='Location of Bisector')
+                        ax.legend()
+                    """
+                    
+                    line_index += 1
+                    
+    t_bsct = time.time()
+    print(f"Bisectors Generated ({t_bsct-t_taxicab:.2f} seconds)")
     
-#ax.scatter(np.array(bsct_pixels).T[0], np.array(bsct_pixels).T[1], c='lime',
-#           zorder=10, s=10, marker='x', linewidth=0.5)
-
-
-se_rmn = np.array([[skycoord_to_pixel(coords=line.start,wcs=wcs), 
-           skycoord_to_pixel(coords=line.end,wcs=wcs)] for line in lines])
-
-slopes = np.array([(se[1][1] - se[0][1])/(se[1][0] - se[0][0]) for se in se_rmn])
-bsct_slopes = -1/slopes
-
-for i in range(len(lines)):
-    ax.axline(bsct_pixels[i], slope=bsct_slopes[i], c='lime', linewidth=0.5,
-              zorder=0, alpha=0.5)
-
-pm_lines =tuple(zip(bsct_pixels, bsct_slopes))
-pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
-bsct_points = []
-for (i,j) in pair_indices:
-    bsct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
-    ax.scatter(bsct_point[0], bsct_point[1], color='fuchsia', marker='x', s=10,
-               linewidth=0.8, zorder=10, alpha=0.1)
-    bsct_points.append(bsct_point)
-bsct_points = np.array(bsct_points)
-
-print("Plotting...")
-hfig = plt.figure(dpi=800)
-hax = hfig.add_subplot(projection=wcs)
-
-im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-                cmap='Greys_r')
-
-bins=100
-hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=bins,
-           range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
-
-cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
-hax.set_facecolor('k')
-hax.set_title('Bisector Intersection Heatmap')
-hax.set_ylabel('Dec (J2000)')
-hax.set_xlabel('RA (J2000)')
-
-t_end = time.time()
-
-max_pixel = np.array([int(np.argmax(hist[0])%(hist[0].shape[1])), 
-             int((np.argmax(hist[0]))/hist[0].shape[0])])
-
-sfactx = data.shape[0]/bins
-sfacty = data.shape[1]/bins
-hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
-            alpha=1, facecolor='none', edgecolor='r')
-
-print(f"Run Time: {t_end - t_start:.2f} seconds.")
-centre_sc = pixel_to_skycoord((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, wcs=wcs)
-print("Predicted Centre of SNR: " +
-      f"{centre_sc.to_string('hmsdms',fields=3, precision=1)}")
-
-
+    line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
+    
+    if plots == True:
+        fig = plt.figure(dpi=800)
+        ax = fig.add_subplot(projection=wcs)
+        ax.set_facecolor('black')
+        ax.set_ylabel('Dec (J2000)')
+        ax.set_xlabel('RA (J2000)')
+        ax.set_title("Random Chords on 30 Dor C SNR")
+        im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
+        ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
+        cbar = fig.colorbar(mappable=im, label="Counts")
+        
+    
+        line_index = 0
+        for line in line_pixels:
+            line.plot(ax=ax, linewidth=0.5, color='w', alpha=0.25)
+        
+    #ax.scatter(np.array(bsct_pixels).T[0], np.array(bsct_pixels).T[1], c='lime',
+    #           zorder=10, s=10, marker='x', linewidth=0.5)
     
     
-
+    se_rmn = np.array([[skycoord_to_pixel(coords=line.start,wcs=wcs), 
+               skycoord_to_pixel(coords=line.end,wcs=wcs)] for line in lines])
     
+    slopes = np.array([(se[1][1] - se[0][1])/(se[1][0] - se[0][0]) for se in se_rmn])
+    bsct_slopes = -1/slopes
+    
+    if plots == True:
+        for i in range(len(lines)):
+            ax.axline(bsct_pixels[i], slope=bsct_slopes[i], c='lime', linewidth=0.5,
+                      zorder=0, alpha=0.5)
+    
+    pm_lines =tuple(zip(bsct_pixels, bsct_slopes))
+    pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
+    bsct_points = []
+    for (i,j) in pair_indices:
+        bsct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
+        if plots == True:
+            ax.scatter(bsct_point[0], bsct_point[1], color='fuchsia', marker='x', s=10,
+                       linewidth=0.8, zorder=10, alpha=0.1)
+        bsct_points.append(bsct_point)
+    bsct_points = np.array(bsct_points)
 
+    bins=500
+    if plots == True:
+        print("Plotting...")
+        hfig = plt.figure(dpi=800)
+        hax = hfig.add_subplot(projection=wcs)
+        
+        im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
+                        cmap='Greys_r')
+        
 
+        hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=bins,
+                   range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
+        
+        cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
+        hax.set_facecolor('k')
+        hax.set_title('Bisector Intersection Heatmap')
+        hax.set_ylabel('Dec (J2000)')
+        hax.set_xlabel('RA (J2000)')
+    else:
+        hist = np.histogram2d(bsct_points.T[0], bsct_points.T[1], bins=bins, range=((0, data.shape[0]),(0, data.shape[1])))
+        
+    t_end = time.time()
+    
+    max_pixel = np.array([int(np.argmax(hist[0])%(hist[0].shape[1])), 
+                 int((np.argmax(hist[0]))/hist[0].shape[0])])
+    
+    sfactx = data.shape[0]/bins
+    sfacty = data.shape[1]/bins
+    
+    if plots == True:
+        hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+                    alpha=1, facecolor='none', edgecolor='r')
+    
+    print(f"Run Time: {t_end - t_start:.2f} seconds.")
+    centre_sc = pixel_to_skycoord((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, wcs=wcs)
+    print("Predicted Centre of SNR: " +
+          f"{centre_sc.to_string('hmsdms',fields=3, precision=3)}")
+    
+    np.savetxt(f'../Data/Intersections/{int(time.time())}_{n_points}.csv', hist[0], delimiter=',', newline='\n')
 
+if N_trials == 0:    
+    mergeTrials("../Data/Intersections")
+        
+    
+        
+    
+    
+    
