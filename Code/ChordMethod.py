@@ -27,7 +27,7 @@ plots = False
 
 # Import and open the fits file.
 
-vfile = '../Data/Visible/30DorC_Ha_C.fits' 
+vfile = '../Data/Visible/30DorC_673_C.fits' 
 vhdu = fits.open(vfile)[0]
 vwcs = WCS(vhdu.header)
 vdata = vhdu.data
@@ -35,7 +35,7 @@ vdata = vhdu.data
 file = '../Data/reproj_obs/merged_im.fits'
 hdu = fits.open(file)[0]
 wcs = WCS(hdu.header).dropaxis(2).dropaxis(2)
-data = hdu.data[0][0]
+data = hdu.data[0][0] 
 
 shape = data.shape # Find the shape of the data table.
 
@@ -51,6 +51,12 @@ fading_plasma = clrs.ListedColormap(fading_plasma)
 
 bins=500
 
+
+def fmt(x):
+    s = f"{x:.1f}"
+    if s.endswith("0"):
+        s = f"{x:.0f}"
+    return rf"{s} \%" if plt.rcParams["text.usetex"] else f"{s} %"
 
 def taxicab(a,b):
     return np.sum(np.abs(a - b))
@@ -173,7 +179,6 @@ def mergeTrials(path):
                 alpha=1, facecolor='none', edgecolor='r')
     
     t_centre_sc = pixel_to_skycoord((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, wcs=wcs)
-    print(t_centre_sc)
     print(f"Predicted Centre of SNR (Sum of {n_trials} Trials): " +
           f"{t_centre_sc.to_string('hmsdms',fields=3, precision=3)}")
     
@@ -220,7 +225,7 @@ def gaussianFit(c_path):
     gauss = gauss/np.amax(gauss)
     
     
-    gfig = plt.figure(dpi=800, figsize=(5,5))
+    gfig = plt.figure(dpi=800, figsize=(7.5,7.5))
     gax = gfig.add_subplot(projection=vwcs)
     
     z = [mahalanobis(avg_px, point, covar) for point in points_ravel]
@@ -229,16 +234,14 @@ def gaussianFit(c_path):
     cp_perc = cp*100
     
 
-    contours = gax.contour(x,y,cp_perc,colors='w',levels=[25,50,75,95,99], zorder=10,
+    contours = gax.contour(x,y,cp_perc, colors='lime', levels=[25,50,75,95,99], zorder=10,
                            transform=gax.get_transform(wcs))
-    gax.clabel(contours, fontsize=7.5,zorder=10)
-    gax.scatter(avg_px[1], avg_px[0], marker='o', linewidth=1, transform=gax.get_transform(wcs),
-                alpha=1, facecolor='none', edgecolor='r')
+    #gax.clabel(contours, contours.levels, fmt=fmt, fontsize=8, colors='cyan')
     
-    im = gax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-                    cmap='Greys_r', zorder=1)
-    hist = gax.imshow(vdata, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm())
-    
+
+    hist = gax.imshow(vdata, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(vmin=1e1,vmax=4e3))
+    #gfig.colorbar(mappable=hist, ax=gax)
+
     gax.set_xlim(900,1100)
     gax.set_ylim(850,1050)
     gax.set_facecolor('k')
@@ -251,8 +254,8 @@ def gaussianFit(c_path):
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[1]*3600:.2f}\" ±{std_sc[0]*3600:.2f}\"")
     
-N_trials = 0
-M_trials = 0
+N_trials = 50
+M_trials = 20
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time()
