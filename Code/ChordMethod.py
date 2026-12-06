@@ -49,7 +49,7 @@ fading_plasma = plasma(np.arange(plasma.N))
 fading_plasma[:,-1] = np.linspace(0, 1, plasma.N)
 fading_plasma = clrs.ListedColormap(fading_plasma)
 
-bins=500
+bins=1000
 
 
 def fmt(x):
@@ -250,12 +250,11 @@ def gaussianFit(c_path):
     gax.set_xlabel('RA (J2000)')
     gax.set_title("Position of the SNR Centre")
     
-    
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[1]*3600:.2f}\" ±{std_sc[0]*3600:.2f}\"")
     
-N_trials = 50
-M_trials = 20
+N_trials = 0
+M_trials = 0
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time()
