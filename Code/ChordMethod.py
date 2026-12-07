@@ -18,7 +18,7 @@ import csv
 import time
 import sys
 import os
-#import mpi4py # Uncomment for parallel processing (use on laptop or uni Computer).
+import mpi4py # Uncomment for parallel processing (use on laptop or uni Computer).
 import warnings
 
 
@@ -228,36 +228,35 @@ def mergeTrials(path):
     
     sum_hist = np.sum(hists, axis=0) # Sum of all histograms.
     
-    
-    tfig = plt.figure(dpi=800)
-    tax = tfig.add_subplot(projection=wcs)
-    # Plot X-ray data.
-    tax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-                    cmap='Greys_r')
-    
-    # Plot sum of intersection heatmaps.
-    hist = tax.imshow(sum_hist.T, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(),
-                      extent=[0,smoothed_data.shape[1],0,smoothed_data.shape[0]])
-    
-    # Set some plotting parameters.
-    tfig.colorbar(mappable=hist, ax=tax, label="Number of Intersections")
-    tax.set_facecolor('k')
-    tax.set_title('Bisector Intersection Heatmap')
-    tax.set_ylabel('Dec (J2000)')
-    tax.set_xlabel('RA (J2000)')
-    
     # The position of the pixel with maximum value.
     t_max_pixel = np.array([int(np.argmax(sum_hist)%(sum_hist.shape[1])),
                  int((np.argmax(sum_hist))/sum_hist.shape[0])])
     
-    # Stretch the heatmap to match the size of the X-ray image.
-    sfacty = smoothed_data.shape[0]/sum_hist.shape[0]
-    sfactx = smoothed_data.shape[1]/sum_hist.shape[1]
-    
-    # Plot a circle around the pixel of largest value.
-    tax.scatter((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
-                alpha=1, facecolor='none', edgecolor='r')
-    
+    if plots:
+        tfig = plt.figure(dpi=800)
+        tax = tfig.add_subplot(projection=wcs)
+        # Plot X-ray data.
+        tax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
+                        cmap='Greys_r')
+        
+        # Plot sum of intersection heatmaps.
+        hist = tax.imshow(sum_hist.T, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(),
+                          extent=[0,smoothed_data.shape[1],0,smoothed_data.shape[0]])
+        
+        # Set some plotting parameters.
+        tfig.colorbar(mappable=hist, ax=tax, label="Number of Intersections")
+        tax.set_facecolor('k')
+        tax.set_title('Bisector Intersection Heatmap')
+        tax.set_ylabel('Dec (J2000)')
+        tax.set_xlabel('RA (J2000)')
+        
+        # Stretch the heatmap to match the size of the X-ray image.
+        sfacty = smoothed_data.shape[0]/sum_hist.shape[0]
+        sfactx = smoothed_data.shape[1]/sum_hist.shape[1]
+        
+        # Plot a circle around the pixel of largest value.
+        tax.scatter((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+                    alpha=1, facecolor='none', edgecolor='r')
     
     # Skycoord position of the pixel of largest value.
     t_centre_sc = pixel_to_skycoord((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, wcs=wcs)
@@ -285,45 +284,51 @@ def gaussianFit(c_path):
         for row in centres:
             ctr_sc = SkyCoord(ra=row[0], dec=row[1], unit='deg', frame='icrs')
             ctrs_sc.append(ctr_sc)
-            ctrs_px.append(ctr_sc.to_pixel(wcs=wcs))
+            ctrs_px.append(ctr_sc.to_pixel(wcs=wcs)) # Convertt pixel centres to Skycoords
             
+    # Calculate the average centre position and its standard deviation,
+    # in both pixel coordinates and Skycoords.
     avg_px = np.mean(ctrs_px, axis=0) + [0.5,0.5]
     std_px = np.std(ctrs_px, axis=0)
     avg_sc = pixel_to_skycoord(avg_px[1], avg_px[0], wcs=wcs)
     std_sc = std_px*proj_plane_pixel_scales(wcs)
     
-    slope, _ = np.polyfit(ctrs_px[0], ctrs_px[1], 1)
-    theta = np.atan(slope)
+    margin = 100 # How far around the centre of the SNR should statistics be evaluated?
     
-    margin = 100
-    
+    # Calculate the covariance matrix of the SNR centre distribution.
     covar = np.cov(m=np.array(ctrs_px)[:,1], y=np.array(ctrs_px)[:,0])
-    inv_covar = np.linalg.inv(covar)
+    print(covar)
+    inv_covar = np.linalg.inv(covar) # Find the inverse covariance matrix.
     print(inv_covar)
     
-    x= np.linspace(avg_px[1] - margin, avg_px[1] + margin,bins+1)
+    # Create a coordinate system to plot confidence intervals on.
+    x = np.linspace(avg_px[1] - margin, avg_px[1] + margin,bins+1)
     y = np.linspace(avg_px[0] - margin, avg_px[0] + margin,bins+1)
     
     xx,yy = np.meshgrid(x,y)
     points_ravel = list(zip(yy.ravel(), xx.ravel()))
     
+    # Plot the uncertainties
     gfig = plt.figure(dpi=800, figsize=(7.5,7.5))
     gax = gfig.add_subplot(projection=vwcs)
     
+    # Calculate the mahalanobis distance up to a certain euclidean distance
+    # around the predicted centre (see margin variable).
     z = [mahalanobis(avg_px, point, inv_covar) for point in points_ravel]
     z = np.reshape(z, [bins+1, bins+1])
-    cp = 2*stat.norm.cdf(z) - 1
-    cp_perc = cp*100
+    cp = 2*stat.norm.cdf(z) - 1 # Cumulative probability
+    cp_perc = cp*100 # Cumulative probability as a percentage.
     
-
+    # Plot contours of equal cumulative probability.
     contours = gax.contour(x, y, cp_perc, colors='lime', levels=[25,50,75,95,99], zorder=10,
                            transform=gax.get_transform(wcs))
     gax.clabel(contours, contours.levels, fontsize=8, colors='cyan')
     
-
+    # Overlay an image of the centre of the SNR in visible
     gax.imshow(vdata, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(vmin=1e1,vmax=4e3))
     #gfig.colorbar(mappable=hist, ax=gax)
 
+    # Set some plotting parameters
     gax.set_xlim(900,1100)
     gax.set_ylim(850,1050)
     gax.set_facecolor('k')
@@ -332,11 +337,12 @@ def gaussianFit(c_path):
     gax.set_xlabel('RA (J2000)')
     gax.set_title("Position of the SNR Centre")
     
+    # Print out the location of the predicted centre in ICRS coordinates.
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[1]*3600:.2f}\" ±{std_sc[0]*3600:.2f}\"")
     
 N_trials = 10
-M_trials = 4
+M_trials = 3
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time()
