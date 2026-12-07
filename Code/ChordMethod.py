@@ -209,9 +209,18 @@ def gaussianFit(c_path):
     slope, _ = np.polyfit(ctrs_px[0], ctrs_px[1], 1)
     theta = np.atan(slope)
     
-    covar = np.array([[std_px[0]**2,(std_px[0]**2)*np.sin(theta)],[-(std_px[1]**2)*np.sin(theta),std_px[1]**2]])
+    print(std_px)
     
-    margin = 20
+    a = (np.cos(theta)**2)/(2*std_px[1]**2) + (np.sin(theta)**2)/(2*std_px[0]**2)
+    b = -(np.sin(theta)*np.cos(theta))/(2*std_px[1]**2) + (np.sin(theta)*np.cos(theta))/(2*std_px[0]**2)
+    c = (np.sin(theta)**2)/(2*std_px[1]**2) + (np.cos(theta)**2)/(2*std_px[0]**2)
+    
+    inv_covar= np.array([[a,b],[b,c]])
+    print(inv_covar)
+    covar = np.linalg.inv(inv_covar)
+    print(covar)
+    
+    margin = 30
 
     x = np.linspace(avg_px[1]-margin,avg_px[1]+margin+1,bins+1)
     y = np.linspace(avg_px[0]-margin,avg_px[0]+margin+1,bins+1)
