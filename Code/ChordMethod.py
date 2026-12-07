@@ -339,7 +339,7 @@ def gaussianFit(c_path):
     
     # Print out the location of the predicted centre in ICRS coordinates.
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
-    print(f"Uncertainty: ±{std_sc[1]*3600:.2f}\" ±{std_sc[0]*3600:.2f}\"")
+    print(f"Uncertainty: ±{std_sc[0]*3600:.2f}\" ±{std_sc[1]*3600:.2f}\"")
     
 N_trials = 10
 M_trials = 3
