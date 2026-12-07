@@ -21,13 +21,16 @@ import os
 #import mpi4py # Uncomment for parallel processing (use on laptop or uni Computer).
 import warnings
 
+
+# Supress warnings 
+# (this program produces division by zero warnings but automatically takes care of them)
 warnings.filterwarnings("ignore")
 plots = False
 
 
 # Import and open the fits file.
 
-vfile = '../Data/Visible/30DorC_673_C.fits' 
+vfile = '../Data/Visible/30DorC_SII_c.fits' 
 vhdu = fits.open(vfile)[0]
 vwcs = WCS(vhdu.header)
 vdata = vhdu.data
@@ -39,18 +42,19 @@ data = hdu.data[0][0]
 
 shape = data.shape # Find the shape of the data table.
 
+# Smooth the data with a gaussian kernel.
 gauss_kernel = Gaussian2DKernel(5)
 smoothed_data = convolve(data,gauss_kernel)
 
 clean = True
 
+# Define a fading colormap for heatmap overlaying.
 plasma = pl.cm.plasma
 fading_plasma = plasma(np.arange(plasma.N))
 fading_plasma[:,-1] = np.linspace(0, 1, plasma.N)
 fading_plasma = clrs.ListedColormap(fading_plasma)
 
 bins=1000
-
 
 def fmt(x):
     s = f"{x:.1f}"
@@ -59,141 +63,223 @@ def fmt(x):
     return rf"{s} \%" if plt.rcParams["text.usetex"] else f"{s} %"
 
 def taxicab(a,b):
+    """
+    Compute the taxicab metric between two pixels a and b.
+
+    Parameters
+    ----------
+    a : n x 1 array
+        one pixel
+    b : n x 1 array
+        the other pixel
+
+    Returns
+    -------
+    float
+        The taxicab distance between a and b.
+    """
     return np.sum(np.abs(a - b))
 
 def lineToPoints(data, line, n, min_thresh):
-    x0= line.start.to_pixel(wcs)[0]
-    y0= line.start.to_pixel(wcs)[1]
+     """
+     Translates a line on the image in skycoords into a set of pixels.
     
-    x1 = line.end.to_pixel(wcs)[0]
-    y1 = line.end.to_pixel(wcs)[1]
+     Parameters
+     ----------
+     data : n x n array
+         An array of pixel values.
+     line : LineSkyRegion
+         The line which will be converted.
+     n : int (> 0)
+         The number of points to evaluate along the line.
+     min_thresh : float
+         The minimum pixel value at which a quality flag of 0 will be granted
     
-    d = np.sqrt((x1-x0)**2  + (y1-y0)**2)
-    t_arr = np.linspace(0, d, n)
+     Returns
+     -------
+     points : n x 2 array
+         pixel postitions at which the image was evaluated
+     values : n x 1 array
+         pixel values corresponding the positions in the points array.
+     q_flag : {0,1}
+         A flag which gives information about the corresponding point.
+     """
+     # Convert the start and end points of the line into pixel coordinates.
+     x0= line.start.to_pixel(wcs)[0]
+     y0= line.start.to_pixel(wcs)[1]
+     x1 = line.end.to_pixel(wcs)[0]
+     y1 = line.end.to_pixel(wcs)[1]
+     
+     d = np.sqrt((x1-x0)**2  + (y1-y0)**2) # The length of the line.
+     t_arr = np.linspace(0, d, n) # Quantised parametrised argument of the line.
+     
+     # If we try to evaluate more points than are on the line, throw a warning
+     # and set the number of points to the maximum possible.
+     if n > taxicab(np.array([x0,y0]), np.array([x1, y1])):
+         print("\nWARNING: Number of evaluations is larger than the number of pixels along the line. \n" +
+               "\t\t The number of evaluations will be decreased to the maximum possible instead \n"
+               +f"\t\t (n = {abs(int(np.min([np.round(x1 - x0), np.round(y1 - y0)])))}).")
+         n = abs(int(taxicab(np.array([x0,y0]), np.array([x1, y1]))))
     
-    if n > taxicab(np.array([x0,y0]), np.array([x1, y1])):
-        print("\nWARNING: Number of evaluations is larger than the number of pixels along the line. \n" +
-              "\t\t The number of evaluations will be decreased to the maximum possible instead \n"
-              +f"\t\t (n = {abs(int(np.min([np.round(x1 - x0), np.round(y1 - y0)])))}).")
-        n = abs(int(taxicab(np.array([x0,y0]), np.array([x1, y1]))))
-
-    theta = np.atan2(y1-y0, x1-x0)
-    
-    points = [(int(x0 + t*np.cos(theta)), int(y0 + t*np.sin(theta))) for t in t_arr]
-    values = [data[y][x] for (x,y) in points]
-    
-    if np.amax(values) < min_thresh:
-        q_flag = 1
-    else:
-        q_flag = 0
-    
-    return points, values, q_flag
+     theta = np.atan2(y1-y0, x1-x0) # Find the angle of the line w.r.t the RA axis.
+     
+     # Create an array of the points being evaluated
+     points = [(int(x0 + t*np.cos(theta)), int(y0 + t*np.sin(theta))) for t in t_arr]
+     values = [data[y][x] for (x,y) in points] # Array of pixel values at points.
+     
+     # If the largest pixel value is below a threshold, assign a quality flag of 1.
+     if np.amax(values) < min_thresh:
+         q_flag = 1
+     else:
+         q_flag = 0 # If the maximum value is above that threshold, the quality flag is 0.
+     
+     # Return the points, their values and their quality flags.
+     return points, values, q_flag 
 
 def intercept(p1, m1, p2, m2):
-    k = 1
+    """
+    Find the interception points of two lines, given a point on each line and 
+    the slope of each line.
+
+    Parameters
+    ----------
+    p1 : 2 x 1 array.
+        A point on line 1.
+    m1 : float
+        Slope of line 1.
+    p2 : 2 x 1 array.
+        A point on line 2.
+    m2 : float
+        The slope of line 2.
+
+    Returns
+    -------
+    2 x 1 array
+        The intersection point between line 1 and line 2.
+    """
+    
+    # Line 1 goes through (x1,y1) and line 2 goes through (x3, y3).
     x1 = p1[0]
     y1 = p1[1]
     x3 = p2[0]
     y3 = p2[1]
+    
+    # For information on this technique, see
+    # https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection
+    # Where the notation px = det(A)/det(W), py = det(B)/det(W)
+    # Has been adopted for convenience in this section.
 
-    W11 = det(np.array([[x1, 1],[x1+k, 1]]))
-    W12 = det(np.array([[y1, 1],[y1+m1*k, 1]]))
-    W21 = det(np.array([[x3, 1],[x3+k, 1]]))
-    W22 = det(np.array([[y3, 1],[y3+m2*k, 1]]))
+    W11 = det(np.array([[x1, 1],[x1+1, 1]]))
+    W12 = det(np.array([[y1, 1],[y1+m1, 1]]))
+    W21 = det(np.array([[x3, 1],[x3+1, 1]]))
+    W22 = det(np.array([[y3, 1],[y3+m2, 1]]))
     
     W = np.array([[W11, W12],[W21, W22]])
     
-    
-    A11 = det(np.array([[x1, y1],[x1+k, y1+m1*k]]))
-    A12 = det(np.array([[x1, 1],[x1+k, 1]]))
-    A21 = det(np.array([[x3, y3],[x3+k, y3+m2*k]]))
-    A22 = det(np.array([[x3, 1],[x3+k, 1]]))
+    A11 = det(np.array([[x1, y1],[x1+1, y1+m1]]))
+    A12 = det(np.array([[x1, 1],[x1+1, 1]]))
+    A21 = det(np.array([[x3, y3],[x3+1, y3+m2]]))
+    A22 = det(np.array([[x3, 1],[x3+1, 1]]))
     
     A = np.array([[A11, A12],[A21, A22]])
     
-    B11 = det(np.array([[x1, y1],[x1+k, y1+m1*k]]))
-    B12 = det(np.array([[y1, 1],[y1+m1*k, 1]]))
-    B21 = det(np.array([[x3, y3],[x3+k, y3+m2*k]]))
-    B22 = det(np.array([[y3, 1],[y3+m2*k, 1]]))
+    B11 = det(np.array([[x1, y1],[x1+1, y1+m1]]))
+    B12 = det(np.array([[y1, 1],[y1+m1, 1]]))
+    B21 = det(np.array([[x3, y3],[x3+1, y3+m2]]))
+    B22 = det(np.array([[y3, 1],[y3+m2, 1]]))
     
     B = np.array([[B11, B12],[B21, B22]])
 
     px = det(A)/det(W)
     py = det(B)/det(W)
     
+    # If the intersection is outside of the image, then return a NaN value.
     if px < 0 or px > data.shape[0] or py < 0 or py > data.shape[1]:
-        #print("ERROR: Intersection is outside of bubble.")
         return [np.nan, np.nan]
     else:
-        return [px, py]
-
-def twoDGaussian(point, A, x_mu, y_mu, sigma_x, sigma_y, theta):
-    x, y = point
-    
-    a = (np.cos(theta)**2)/(2*sigma_x**2) + (np.sin(theta)**2)/(2*sigma_y**2)
-    b = -(np.sin(theta)*np.cos(theta))/(2*sigma_x**2) + (np.sin(theta)*np.cos(theta))/(2*sigma_y**2)
-    c = (np.sin(theta)**2)/(2*sigma_x**2) + (np.cos(theta)**2)/(2*sigma_y**2)
-    
-    
-    gauss = A*np.exp(-a*(x-x_mu)**2 - 2*b*(x-x_mu)*(y-y_mu) - c*(y-y_mu)**2)
-    
-    return gauss
+        return np.array([px, py])
 
 def mergeTrials(path):
-    global sfacty
-    global sfactx
-    global sum_hist
-    hists = []
-    n_trials = len([file for file in os.listdir(path)])
+    """
+    Sum the intersection heatmaps from multiple trials. This increases the number
+    of intersections while preventing that increase from producing more contaminators.
+
+    Parameters
+    ----------
+    path : string
+        The directory in which the csv files containing intersection points are stored.
+
+    Returns
+    -------
+        None. This function also plots the heatmap.
+    """
+
+    global sfacty # y dimension of image / y dimension of heatmap.
+    global sfactx # x dimension of image / y dimension of heatmap.
+    global sum_hist # sum of intersection heatmaps.
+    hists = [] # Array to store heatmaps
+    n_trials = len([file for file in os.listdir(path)]) # Number of trials in path
     for file in os.listdir(path):
         if os.path.isfile(f"{path}/{file}"):
             with open(f"{path}/{file}","r") as h:
                 h_data = csv.reader(h)
                 hist = np.array([row for row in h_data]).astype(np.float16)
-                hists.append(hist)
+                hists.append(hist) # Append all histograms into one list.
     
-    sum_hist = np.sum(hists, axis=0)
+    sum_hist = np.sum(hists, axis=0) # Sum of all histograms.
+    
     
     tfig = plt.figure(dpi=800)
     tax = tfig.add_subplot(projection=wcs)
-    
+    # Plot X-ray data.
     tax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
                     cmap='Greys_r')
     
+    # Plot sum of intersection heatmaps.
     hist = tax.imshow(sum_hist.T, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(),
                       extent=[0,smoothed_data.shape[1],0,smoothed_data.shape[0]])
     
-    
+    # Set some plotting parameters.
     tfig.colorbar(mappable=hist, ax=tax, label="Number of Intersections")
     tax.set_facecolor('k')
     tax.set_title('Bisector Intersection Heatmap')
     tax.set_ylabel('Dec (J2000)')
     tax.set_xlabel('RA (J2000)')
     
+    # The position of the pixel with maximum value.
     t_max_pixel = np.array([int(np.argmax(sum_hist)%(sum_hist.shape[1])),
                  int((np.argmax(sum_hist))/sum_hist.shape[0])])
     
+    # Stretch the heatmap to match the size of the X-ray image.
     sfacty = smoothed_data.shape[0]/sum_hist.shape[0]
     sfactx = smoothed_data.shape[1]/sum_hist.shape[1]
+    
+    # Plot a circle around the pixel of largest value.
     tax.scatter((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
                 alpha=1, facecolor='none', edgecolor='r')
     
+    
+    # Skycoord position of the pixel of largest value.
     t_centre_sc = pixel_to_skycoord((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, wcs=wcs)
     print(f"Predicted Centre of SNR (Sum of {n_trials} Trials): " +
           f"{t_centre_sc.to_string('hmsdms',fields=3, precision=3)}")
     
-    with open('../Data/Intersections/merged/merged_intersections.csv', 'ab') as merging_file:
+    # Save the position of the maximal pixel in a csv file.
+    with open('../Data/Intersections/Merged/merged_intersections.csv', 'ab') as merging_file:
         np.savetxt(merging_file, [[t_centre_sc.ra.value, t_centre_sc.dec.value]], delimiter=',', newline='\n')
     
+    # Delete all of the trials and start anew.
     for file in os.listdir(path):
         if os.path.isfile(f"{path}/{file}"):
             os.remove(f"{path}/{file}")
     
+    
+    
 def gaussianFit(c_path):
-    ctrs_sc = []
-    ctrs_px = []
+    ctrs_sc = [] # Skycoord centre positions
+    ctrs_px = [] # Pixel centre positions
     
-    
+    # Read in centres from the file containing them.
     with open(c_path, 'r') as file:
         centres = csv.reader(file)
         for row in centres:
@@ -209,46 +295,33 @@ def gaussianFit(c_path):
     slope, _ = np.polyfit(ctrs_px[0], ctrs_px[1], 1)
     theta = np.atan(slope)
     
-    print(std_px)
+    margin = 100
     
-    a = (np.cos(theta)**2)/(2*std_px[1]**2) + (np.sin(theta)**2)/(2*std_px[0]**2)
-    b = -(np.sin(theta)*np.cos(theta))/(2*std_px[1]**2) + (np.sin(theta)*np.cos(theta))/(2*std_px[0]**2)
-    c = (np.sin(theta)**2)/(2*std_px[1]**2) + (np.cos(theta)**2)/(2*std_px[0]**2)
-    
-    inv_covar= np.array([[a,b],[b,c]])
+    covar = np.cov(m=np.array(ctrs_px)[:,1], y=np.array(ctrs_px)[:,0])
+    inv_covar = np.linalg.inv(covar)
     print(inv_covar)
-    covar = np.linalg.inv(inv_covar)
-    print(covar)
     
-    margin = 30
-
-    x = np.linspace(avg_px[1]-margin,avg_px[1]+margin+1,bins+1)
-    y = np.linspace(avg_px[0]-margin,avg_px[0]+margin+1,bins+1)
+    x= np.linspace(avg_px[1] - margin, avg_px[1] + margin,bins+1)
+    y = np.linspace(avg_px[0] - margin, avg_px[0] + margin,bins+1)
     
     xx,yy = np.meshgrid(x,y)
     points_ravel = list(zip(yy.ravel(), xx.ravel()))
     
-    points = [xx,yy]
-    
-    gauss = twoDGaussian(points, 1, avg_px[1], avg_px[0], std_px[1], std_px[0], theta)
-    gauss = gauss/np.amax(gauss)
-    
-    
     gfig = plt.figure(dpi=800, figsize=(7.5,7.5))
     gax = gfig.add_subplot(projection=vwcs)
     
-    z = [mahalanobis(avg_px, point, covar) for point in points_ravel]
+    z = [mahalanobis(avg_px, point, inv_covar) for point in points_ravel]
     z = np.reshape(z, [bins+1, bins+1])
     cp = 2*stat.norm.cdf(z) - 1
     cp_perc = cp*100
     
 
-    contours = gax.contour(x,y,cp_perc, colors='lime', levels=[25,50,75,95,99], zorder=10,
+    contours = gax.contour(x, y, cp_perc, colors='lime', levels=[25,50,75,95,99], zorder=10,
                            transform=gax.get_transform(wcs))
-    #gax.clabel(contours, contours.levels, fmt=fmt, fontsize=8, colors='cyan')
+    gax.clabel(contours, contours.levels, fontsize=8, colors='cyan')
     
 
-    hist = gax.imshow(vdata, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(vmin=1e1,vmax=4e3))
+    gax.imshow(vdata, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(vmin=1e1,vmax=4e3))
     #gfig.colorbar(mappable=hist, ax=gax)
 
     gax.set_xlim(900,1100)
@@ -262,8 +335,8 @@ def gaussianFit(c_path):
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[1]*3600:.2f}\" ±{std_sc[0]*3600:.2f}\"")
     
-N_trials = 0
-M_trials = 0
+N_trials = 10
+M_trials = 4
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time()
@@ -427,7 +500,6 @@ for b in range(M_trials):
             
             im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
                             cmap='Greys_r')
-            
     
             hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=bins,
                        range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
@@ -461,7 +533,7 @@ for b in range(M_trials):
 
   
     mergeTrials("../Data/Intersections")
-gaussianFit("../Data/Intersections/merged/merged_intersections.csv")
+gaussianFit("../Data/Intersections/Merged/merged_intersections.csv")
         
     
         
