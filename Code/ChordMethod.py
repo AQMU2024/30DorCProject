@@ -341,25 +341,23 @@ def gaussianFit(c_path):
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[0]*3600:.2f}\" ±{std_sc[1]*3600:.2f}\"")
     
-N_trials = 10
-M_trials = 3
+N_trials = 10 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 3 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
-        t_start = time.time()
+        t_start = time.time() # Get the start time
         
-        n_points = 50 # Number of points to draw
+        n_points = 50 # Number of points to draw chords between
         
-        x_arr = []
-        y_arr = []
-        x = 0
-        y = 0
+        x_arr = [] # Array to store x-coordinates of points.
+        y_arr = [] # Array to store y-coordiantes of points.
         
         # Generate random points along the edge of the image
         for c in range(n_points):
             side = np.random.randint(0,3) # Use (0,3) for no points on bottom edge.
             
             offset = 5
-            # If a certain side is picked, pick a random coordinae along that side.
+            # If a certain side is picked, pick a random coordinate along that side.
             match side:
                 case 0:
                     x = shape[1] - offset
@@ -378,30 +376,37 @@ for b in range(M_trials):
             y_arr.append(y)
         
         t_points = time.time()
+        # Print how long it took to generate the points
         print(f"Points Generated ({t_points - t_start:.2f} seconds)")
         
         point_arr = np.array([x_arr, y_arr]).T # Point array as pixels
+        # Point array as Skycoords.
         sc_arr = [pixel_to_skycoord(x_pix, y_pix, wcs=wcs) for (x_pix, y_pix) in point_arr]
         
+        # Indices which describe the start and end point of each coord.
+        # Notably, if (i,j) is an index, the index (j,i) is equivalent and thus forbidden.
         se_indices = [(i,j) for i in range(len(sc_arr)) for j in range(i+1,len(sc_arr))]
         
+        # Start and end points of the chords in pixel-coordinates and Skycoords.
         start_end = np.array([(point_arr[i], point_arr[j]) for (i,j) in se_indices])
         start_end_sc = np.array([(sc_arr[i], sc_arr[j]) for (i,j) in se_indices])
         
+        # Get the taxicab distance between the start and end of the chord.
         dist_start_end = [taxicab(point_arr[i], point_arr[j]) for (i,j) in se_indices]
         
+        # Throw out any points which close enough to be on the same side
+        # for their chord to miss the bubble.
         taxicab_filter = dist_start_end > np.max(shape)*0.75
         t_taxicab = time.time()
+        # Print how long it took to create the taxicab filter.
         print(f"Taxicab Filter Created ({t_taxicab - t_points:.2f} seconds).")
         
-        se_sc_filt = np.array(start_end_sc)[taxicab_filter]
+        se_sc_filt = np.array(start_end_sc)[taxicab_filter] # Filtered points.
         
         lines = []
         sky_lines_index = 0
+        # Generate LineSkyRegions from the chords.
         lines = [LineSkyRegion(start,end) for (start,end) in se_sc_filt]
-        
-        
-        t_lines = time.time()
         
         line_index = 0
         prom = 1
@@ -410,53 +415,57 @@ for b in range(M_trials):
         bsct_indices = []
         bsct_pixels= []
         line_points=  []
-        for line in lines:
-            if line_index % 10:
-                line_time = time.time()
+        for line in lines: # For every chord...
+            # evaluate a number of pixels along that chord and get its quality.
             points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
-            line_points.append(points)
-            if clean == True:
-                if quality != 0:
-                    lines = np.delete(lines, line_index)
-                else:
-                    peak_indices, _ = find_peaks(x=values, prominence=prom,
-                                                 distance=dist)
-                    if len(peak_indices) != 2:
-                        lines = np.delete(lines, line_index)
-                    else:
-                        n_pix = range(len(points))
-                        bsct_index = int(np.sum(peak_indices)/2)
-                        bsct_indices.append(bsct_index)
-                        bsct_pixels.append(points[bsct_index])
+            line_points.append(points) # Save the line as a set of points.
+
+            if quality != 0: # Delete low-quality chords.
+                lines = np.delete(lines, line_index)
+            else: # Find the indices of high-quality chords.
+                peak_indices, _ = find_peaks(x=values, prominence=prom,
+                                             distance=dist)
+                if len(peak_indices) != 2: # If there is more than one peak...
+                    lines = np.delete(lines, line_index) # delete that chord.
+                else: # Find the bisection point of the chord.
+                    n_pix = range(len(points))
+                    bsct_index = int(np.sum(peak_indices)/2)
+                    bsct_indices.append(bsct_index)
+                    bsct_pixels.append(points[bsct_index])
+                    
+                    """
+                    # Plot the pixel values along the chord and display both
+                    # the peaks of the bubble's shell and the bisection between them.
+                    if plots == True:
+                        fig, ax = plt.subplots()
+                        ax.plot(n_pix, values, c='r', linewidth=0.5)
+                        ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
+                                        alpha=0.1)
+                        ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
+                                     + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
+                        ax.set_xlabel("Pixel Number"print(sum_hist))
+                        ax.set_ylabel("Counts per pixel")
                         
-                        """
-                        if plots == True:
-                            fig, ax = plt.subplots()
-                            ax.plot(n_pix, values, c='r', linewidth=0.5)
-                            ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
-                                            alpha=0.1)
-                            ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
-                                         + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
-                            ax.set_xlabel("Pixel Number"print(sum_hist))
-                            ax.set_ylabel("Counts per pixel")
-                            
-                            ax.scatter(peak_indices, [values[p] for p in peak_indices], 
-                                       marker='^', c='k', zorder=10, linewidth=1,
-                                       label='Location of Bubble Shell')
-                        
-                            ax.scatter(bsct_index, values[bsct_index], 
-                                       marker='v', facecolor='none', edgecolor='k', zorder=10,
-                                       linewidth=1, label='Location of Bisector')
-                            ax.legend()
-                        """
-                        
-                        line_index += 1
+                        ax.scatter(peak_indices, [values[p] for p in peak_indices], 
+                                   marker='^', c='k', zorder=10, linewidth=1,
+                                   label='Location of Bubble Shell')
+                    
+                        ax.scatter(bsct_index, values[bsct_index], 
+                                   marker='v', facecolor='none', edgecolor='k', zorder=10,
+                                   linewidth=1, label='Location of Bisector')
+                        ax.legend()
+                    """
+                    
+                    line_index += 1 # Move on to the next chord.
                         
         t_bsct = time.time()
+        # Print how long it took to generate bisectors.
         print(f"Bisectors Generated ({t_bsct-t_taxicab:.2f} seconds)")
         
+        # The pixel positons of each line.
         line_pixels = [line.to_pixel(wcs=wcs) for line in lines]
         
+        # Plot the chords onto an image of the X-ray data.
         if plots == True:
             fig = plt.figure(dpi=800)
             ax = fig.add_subplot(projection=wcs)
@@ -476,29 +485,36 @@ for b in range(M_trials):
         #ax.scatter(np.array(bsct_pixels).T[0], np.array(bsct_pixels).T[1], c='lime',
         #           zorder=10, s=10, marker='x', linewidth=0.5)
         
-        
+        # Get the remaining start and end points.
         se_rmn = np.array([[skycoord_to_pixel(coords=line.start,wcs=wcs), 
                    skycoord_to_pixel(coords=line.end,wcs=wcs)] for line in lines])
         
+        # Calculate the slope of each chord.
         slopes = np.array([(se[1][1] - se[0][1])/(se[1][0] - se[0][0]) for se in se_rmn])
+        # Calculate the slope of the bisector of each chord.
         bsct_slopes = -1/slopes
         
+        # Plot the bisectors onto the image of the X-ray data.
         if plots == True:
             for i in range(len(lines)):
                 ax.axline(bsct_pixels[i], slope=bsct_slopes[i], c='lime', linewidth=0.5,
                           zorder=0, alpha=0.5)
         
+        # A list describing each bisector in the form (point, slope).
         pm_lines =tuple(zip(bsct_pixels, bsct_slopes))
+        # An index describing each bisector, (i,j) is equivalent to (j,i) and is thus forbidden.
         pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
-        bsct_points = []
-        for (i,j) in pair_indices:
-            bsct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
+        isct_points = []
+        for (i,j) in pair_indices: # Find the intersection points of every chord.
+            isct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
+            # Plot these intersection points onto the X-ray data.
             if plots == True:
-                ax.scatter(bsct_point[0], bsct_point[1], color='fuchsia', marker='x', s=10,
+                ax.scatter(isct_point[0], isct_point[1], color='fuchsia', marker='x', s=10,
                            linewidth=0.8, zorder=10, alpha=0.1)
-            bsct_points.append(bsct_point)
-        bsct_points = np.array(bsct_points)
+            isct_points.append(isct_point)
+        isct_points = np.array(isct_points) # Array of the intersection points.
     
+        # Plot a heatmap of the intersection density.
         if plots == True:
             print("Plotting...")
             hfig = plt.figure(dpi=800)
@@ -507,7 +523,7 @@ for b in range(M_trials):
             im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
                             cmap='Greys_r')
     
-            hist = hax.hist2d(bsct_points.T[0], bsct_points.T[1], cmap=fading_plasma, bins=bins,
+            hist = hax.hist2d(isct_points.T[0], isct_points.T[1], cmap=fading_plasma, bins=bins,
                        range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
             
             cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
@@ -516,7 +532,8 @@ for b in range(M_trials):
             hax.set_ylabel('Dec (J2000)')
             hax.set_xlabel('RA (J2000)')
         else:
-            hist = np.histogram2d(bsct_points.T[0], bsct_points.T[1], bins=bins, range=((0, data.shape[0]),(0, data.shape[1])))
+            # If we don't want to plot the histogram, we still at least need the hsitogram array.
+            hist = np.histogram2d(isct_points.T[0], isct_points.T[1], bins=bins, range=((0, data.shape[0]),(0, data.shape[1])))
             
         t_end = time.time()
         
@@ -527,18 +544,22 @@ for b in range(M_trials):
         sfacty = data.shape[1]/bins
         
         if plots == True:
+            # Plot the predicted centre of the SNR onto the X-ray data.
             hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
                         alpha=1, facecolor='none', edgecolor='r')
         
+        # Print the run time of the trial and the centre it predicts.
         print(f"Run Time: {t_end - t_start:.2f} seconds.")
         centre_sc = pixel_to_skycoord((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, wcs=wcs)
         print("Predicted Centre of SNR: " +
               f"{centre_sc.to_string('hmsdms',fields=3, precision=3)}")
         
+        # Save the predicted centre of the SNR into a csv file.
         np.savetxt(f'../Data/Intersections/{int(time.time())}_{n_points}.csv', hist[0], delimiter=',', newline='\n')
 
-  
-    mergeTrials("../Data/Intersections")
+    # Add many heatmaps together and find the predicted centre.
+    mergeTrials("../Data/Intersections") 
+# Find the average predicted centre and calculate uncertainty statistics.
 gaussianFit("../Data/Intersections/Merged/merged_intersections.csv")
         
     
