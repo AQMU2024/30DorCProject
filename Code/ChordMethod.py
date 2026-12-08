@@ -214,8 +214,8 @@ def mergeTrials(path):
         None. This function also plots the heatmap.
     """
 
-    global sfacty # y dimension of image / y dimension of heatmap.
-    global sfactx # x dimension of image / y dimension of heatmap.
+    global sfacty # (y dimension of image) / (y dimension of heatmap).
+    global sfactx # (x dimension of image) / (y dimension of heatmap).
     global sum_hist # sum of intersection heatmaps.
     hists = [] # Array to store heatmaps
     n_trials = len([file for file in os.listdir(path)]) # Number of trials in path
