@@ -5,20 +5,17 @@ import numpy as np
 from numpy.linalg import det
 from astropy.io import fits
 from astropy.wcs import WCS
-from astropy.coordinates import SkyCoord, Angle
+from astropy.coordinates import SkyCoord
 from astropy.wcs.utils import pixel_to_skycoord, skycoord_to_pixel, proj_plane_pixel_scales
 from astropy.convolution import Gaussian2DKernel, convolve
-from astropy.units import pixel_scale, deg
+from astropy.stats import sigma_clipped_stats
 from regions import LineSkyRegion
 from scipy.signal import find_peaks
 import scipy.stats as stat
-from scipy.optimize import curve_fit
 from scipy.spatial.distance import mahalanobis
 import csv
 import time
-import sys
 import os
-import mpi4py # Uncomment for parallel processing (use on laptop or uni Computer).
 import warnings
 
 
@@ -275,6 +272,17 @@ def mergeTrials(path):
     
     
 def gaussianFit(c_path):
+    """
+    Get uncertainty statistics on the centre location of the SNR.
+    Parameters
+    ----------
+    c_path : String
+        Path of the csv file containing predicted locations of centres.
+    Returns
+    -------
+    Nothing, this function plots confidence intervals.
+    """
+    
     ctrs_sc = [] # Skycoord centre positions
     ctrs_px = [] # Pixel centre positions
     
@@ -297,9 +305,8 @@ def gaussianFit(c_path):
     
     # Calculate the covariance matrix of the SNR centre distribution.
     covar = np.cov(m=np.array(ctrs_px)[:,1], y=np.array(ctrs_px)[:,0])
-    print(covar)
     inv_covar = np.linalg.inv(covar) # Find the inverse covariance matrix.
-    print(inv_covar)
+
     
     # Create a coordinate system to plot confidence intervals on.
     x = np.linspace(avg_px[1] - margin, avg_px[1] + margin,bins+1)
@@ -341,8 +348,49 @@ def gaussianFit(c_path):
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[0]*3600:.2f}\" ±{std_sc[1]*3600:.2f}\"")
     
-N_trials = 10 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 3 # Number of centre estimates to find.
+def findBubbleEdge(peak_indices, values):
+    """
+    SUMMARY.
+
+    Parameters
+    ----------
+    peak_indices : 2 x 1 array.
+        The indices of the two peaks along some chord.
+    values : 2 x 1 array.
+        The pixel values along the same chord.
+
+    Returns
+    -------
+    2 x 1 array
+        Index at which the bubble edges break above the noise floor.
+    noise_med : float
+        Pixel value of the noise floor.
+    """
+    
+    # The index of the "left" peak and "right" peak.
+    peak0_idx = np.amin(peak_indices)
+    peak1_idx = np.amax(peak_indices)
+    
+    # Sigma clipped statistics (i.e. statistics of the noise).
+    noise_mu, noise_med, noise_std = sigma_clipped_stats(values, sigma_lower=0, sigma_upper=3)
+    
+    # Begin by assuming the edge and peak indices are the same
+    edge0_idx = peak0_idx
+    edge1_idx = peak1_idx
+    
+    # Walk down the peak until the point breaks through the noise floor.
+    while values[edge0_idx] > noise_med + np.sqrt(noise_med):
+        edge0_idx -= 1
+    while values[edge1_idx] > noise_med + np.sqrt(noise_med):
+        edge1_idx += 1
+    
+    # The index at which it breaks above the noise floor is one before it breaks
+    # below the floor. Return this along with the value of the floor used.
+    return np.array([edge0_idx+1, edge1_idx-1]), noise_med
+    
+    
+N_trials = 20 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 10 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
@@ -425,15 +473,15 @@ for b in range(M_trials):
             else: # Find the indices of high-quality chords.
                 peak_indices, _ = find_peaks(x=values, prominence=prom,
                                              distance=dist)
+                edge_indices, noise_med = findBubbleEdge(peak_indices, values)
                 if len(peak_indices) != 2: # If there is more than one peak...
                     lines = np.delete(lines, line_index) # delete that chord.
                 else: # Find the bisection point of the chord.
                     n_pix = range(len(points))
-                    bsct_index = int(np.sum(peak_indices)/2)
+                    bsct_index = int(np.sum(edge_indices)/2)
                     bsct_indices.append(bsct_index)
                     bsct_pixels.append(points[bsct_index])
                     
-                    """
                     # Plot the pixel values along the chord and display both
                     # the peaks of the bubble's shell and the bisection between them.
                     if plots == True:
@@ -443,10 +491,10 @@ for b in range(M_trials):
                                         alpha=0.1)
                         ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
                                      + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
-                        ax.set_xlabel("Pixel Number"print(sum_hist))
+                        ax.set_xlabel("Pixel Number")
                         ax.set_ylabel("Counts per pixel")
                         
-                        ax.scatter(peak_indices, [values[p] for p in peak_indices], 
+                        ax.scatter(edge_indices, [values[p] for p in edge_indices], 
                                    marker='^', c='k', zorder=10, linewidth=1,
                                    label='Location of Bubble Shell')
                     
@@ -454,7 +502,6 @@ for b in range(M_trials):
                                    marker='v', facecolor='none', edgecolor='k', zorder=10,
                                    linewidth=1, label='Location of Bisector')
                         ax.legend()
-                    """
                     
                     line_index += 1 # Move on to the next chord.
                         
