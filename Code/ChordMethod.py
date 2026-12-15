@@ -248,13 +248,12 @@ def mergeTrials(path):
     t_max_pixel = np.array([int(np.argmax(sum_hist)%(sum_hist.shape[1])),
                  int((np.argmax(sum_hist))/sum_hist.shape[0])])
     
-    radius_px = np.median([euclidean(t_max_pixel*sfactx, np.array(edge_px)*sfactx) for edge_px in edge_points])
+    radius_px = np.median([euclidean(t_max_pixel*sfactx, np.array(edge_px)) for edge_px in edge_points])
     
     radius_sc = proj_plane_pixel_scales(wcs)[0]*radius_px
-    print(f"{radius_sc:.2f}")
     
     with open("../Data/Radii/radii.csv", 'a') as csvFile:
-        csvFile.write(f"{radius_sc:.2f}\n")
+        csvFile.write(f"{radius_sc}\n")
     
     # Skycoord position of the pixel of largest value.
     t_centre_sc = pixel_to_skycoord((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, wcs=wcs)
@@ -285,6 +284,7 @@ def gaussianFit(c_path):
     """
     
     global avg_sc
+    global avg_px
     
     ctrs_sc = [] # Skycoord centre positions
     ctrs_px = [] # Pixel centre positions
@@ -390,13 +390,13 @@ def findBubbleEdge(peak_indices, values):
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 20 # Number of heatmaps to sum to find a centre estimate.
+N_trials = 5 # Number of heatmaps to sum to find a centre estimate.
 M_trials = 5 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
         
-        n_points = 50 #Number of points to draw chords between
+        n_points = 75 #Number of points to draw chords between
         
         x_arr = [] # Array to store x-coordinates of points.
         y_arr = [] # Array to store y-coordiantes of points.
@@ -632,7 +632,7 @@ bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radius_sc, unit='de
 bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
 ).plot(ax=bax, color='white', lw=1)
 
-bax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+bax.scatter(avg_px[1], avg_px[0], marker='o', linewidth=1,
             alpha=1, facecolor='none', edgecolor='r')
 
 bax.set_ylabel('Dec (J2000)')
