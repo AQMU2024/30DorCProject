@@ -5,11 +5,11 @@ import numpy as np
 from numpy.linalg import det
 from astropy.io import fits
 from astropy.wcs import WCS
-from astropy.coordinates import SkyCoord
+from astropy.coordinates import SkyCoord, Angle
 from astropy.wcs.utils import pixel_to_skycoord, skycoord_to_pixel, proj_plane_pixel_scales
 from astropy.convolution import Gaussian2DKernel, convolve
 from astropy.stats import sigma_clipped_stats
-from regions import LineSkyRegion
+from regions import LineSkyRegion, CircleSphericalSkyRegion
 from scipy.signal import find_peaks
 import scipy.stats as stat
 from scipy.spatial.distance import mahalanobis
@@ -23,6 +23,7 @@ import warnings
 # (this program produces division by zero warnings but automatically takes care of them)
 warnings.filterwarnings("ignore")
 plots = False
+flux_plots = False
 
 
 # Import and open the fits file.
@@ -76,6 +77,23 @@ def taxicab(a,b):
         The taxicab distance between a and b.
     """
     return np.sum(np.abs(a - b))
+
+def euclidean(a, b):
+    """
+    Compute the Euclidean metric between two pixels a and b.
+
+    Parameters
+    ----------
+    a : n x 1 array
+        one pixel
+    b : n x 1 array
+        the other pixel
+    Returns
+    -------
+    float
+        The Euclidean distance between a and b.
+    """
+    return np.sqrt(np.sum((a - b)**2))
 
 def lineToPoints(data, line, n, min_thresh):
      """
@@ -214,6 +232,7 @@ def mergeTrials(path):
     global sfacty # (y dimension of image) / (y dimension of heatmap).
     global sfactx # (x dimension of image) / (y dimension of heatmap).
     global sum_hist # sum of intersection heatmaps.
+    global radius_sc # Estimated radius of the bubble in pixels for a given N-trial.
     hists = [] # Array to store heatmaps
     n_trials = len([file for file in os.listdir(path)]) # Number of trials in path
     for file in os.listdir(path):
@@ -229,31 +248,13 @@ def mergeTrials(path):
     t_max_pixel = np.array([int(np.argmax(sum_hist)%(sum_hist.shape[1])),
                  int((np.argmax(sum_hist))/sum_hist.shape[0])])
     
-    if plots:
-        tfig = plt.figure(dpi=800)
-        tax = tfig.add_subplot(projection=wcs)
-        # Plot X-ray data.
-        tax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-                        cmap='Greys_r')
-        
-        # Plot sum of intersection heatmaps.
-        hist = tax.imshow(sum_hist.T, origin='lower', cmap=fading_plasma,norm=clrs.LogNorm(),
-                          extent=[0,smoothed_data.shape[1],0,smoothed_data.shape[0]])
-        
-        # Set some plotting parameters.
-        tfig.colorbar(mappable=hist, ax=tax, label="Number of Intersections")
-        tax.set_facecolor('k')
-        tax.set_title('Bisector Intersection Heatmap')
-        tax.set_ylabel('Dec (J2000)')
-        tax.set_xlabel('RA (J2000)')
-        
-        # Stretch the heatmap to match the size of the X-ray image.
-        sfacty = smoothed_data.shape[0]/sum_hist.shape[0]
-        sfactx = smoothed_data.shape[1]/sum_hist.shape[1]
-        
-        # Plot a circle around the pixel of largest value.
-        tax.scatter((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
-                    alpha=1, facecolor='none', edgecolor='r')
+    radius_px = np.median([euclidean(t_max_pixel*sfactx, np.array(edge_px)*sfactx) for edge_px in edge_points])
+    
+    radius_sc = proj_plane_pixel_scales(wcs)[0]*radius_px
+    print(f"{radius_sc:.2f}")
+    
+    with open("../Data/Radii/radii.csv", 'a') as csvFile:
+        csvFile.write(f"{radius_sc:.2f}\n")
     
     # Skycoord position of the pixel of largest value.
     t_centre_sc = pixel_to_skycoord((t_max_pixel[1]+0.5)*sfactx, (t_max_pixel[0]+0.5)*sfacty, wcs=wcs)
@@ -282,6 +283,8 @@ def gaussianFit(c_path):
     -------
     Nothing, this function plots confidence intervals.
     """
+    
+    global avg_sc
     
     ctrs_sc = [] # Skycoord centre positions
     ctrs_px = [] # Pixel centre positions
@@ -318,7 +321,6 @@ def gaussianFit(c_path):
     # Plot the uncertainties
     gfig = plt.figure(dpi=800, figsize=(7.5,7.5))
     gax = gfig.add_subplot(projection=vwcs)
-    
     # Calculate the mahalanobis distance up to a certain euclidean distance
     # around the predicted centre (see margin variable).
     z = [mahalanobis(avg_px, point, inv_covar) for point in points_ravel]
@@ -383,14 +385,13 @@ def findBubbleEdge(peak_indices, values):
         edge0_idx -= 1
     while values[edge1_idx] > noise_med + np.sqrt(noise_med):
         edge1_idx += 1
-    
     # The index at which it breaks above the noise floor is one before it breaks
     # below the floor. Return this along with the value of the floor used.
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 40 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 30 # Number of centre estimates to find.
+N_trials = 20 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 5 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
@@ -461,8 +462,9 @@ for b in range(M_trials):
         dist = 25
         height= 1.5
         bsct_indices = []
-        bsct_pixels= []
-        line_points=  []
+        bsct_pixels = []
+        line_points =  []
+        edge_points = []
         for line in lines: # For every chord...
             # evaluate a number of pixels along that chord and get its quality.
             points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
@@ -473,10 +475,17 @@ for b in range(M_trials):
             else: # Find the indices of high-quality chords.
                 peak_indices, _ = find_peaks(x=values, prominence=prom,
                                              distance=dist)
-                edge_indices, noise_med = findBubbleEdge(peak_indices, values)
                 if len(peak_indices) != 2: # If there is more than one peak...
                     lines = np.delete(lines, line_index) # delete that chord.
                 else: # Find the bisection point of the chord.
+                
+                    # Find the position of the bleeding edge of the bubble.
+                    edge_indices, noise_med = findBubbleEdge(peak_indices, values)
+                    # Save edge location in an array.
+                    edge_points.append(np.array(points[int(edge_indices[0])]))
+                    edge_points.append(np.array(points[int(edge_indices[1])]))
+                    
+                    
                     n_pix = range(len(points))
                     bsct_index = int(np.sum(edge_indices)/2)
                     bsct_indices.append(bsct_index)
@@ -484,7 +493,7 @@ for b in range(M_trials):
                     
                     # Plot the pixel values along the chord and display both
                     # the peaks of the bubble's shell and the bisection between them.
-                    if plots == True:
+                    if flux_plots == True:
                         fig, ax = plt.subplots()
                         ax.plot(n_pix, values, c='r', linewidth=0.5)
                         ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
@@ -504,7 +513,7 @@ for b in range(M_trials):
                         ax.legend()
                     
                     line_index += 1 # Move on to the next chord.
-                        
+                    
         t_bsct = time.time()
         # Print how long it took to generate bisectors.
         print(f"Bisectors Generated ({t_bsct-t_taxicab:.2f} seconds)")
@@ -523,6 +532,9 @@ for b in range(M_trials):
             im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
             ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
             cbar = fig.colorbar(mappable=im, label="Counts")
+            
+            edge_points = np.array(edge_points)
+            ax.scatter(edge_points[:,0], edge_points[:,1], s=5, facecolor='None', edgecolor='w')
             
         
             line_index = 0
@@ -548,7 +560,7 @@ for b in range(M_trials):
                           zorder=0, alpha=0.5)
         
         # A list describing each bisector in the form (point, slope).
-        pm_lines =tuple(zip(bsct_pixels, bsct_slopes))
+        pm_lines = tuple(zip(bsct_pixels, bsct_slopes))
         # An index describing each bisector, (i,j) is equivalent to (j,i) and is thus forbidden.
         pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
         isct_points = []
@@ -557,10 +569,9 @@ for b in range(M_trials):
             # Plot these intersection points onto the X-ray data.
             if plots == True:
                 ax.scatter(isct_point[0], isct_point[1], color='fuchsia', marker='x', s=10,
-                           linewidth=0.8, zorder=10, alpha=0.1)
+                           linewidth=0.8, zorder=10, alpha=0.5)
             isct_points.append(isct_point)
         isct_points = np.array(isct_points) # Array of the intersection points.
-    
         # Plot a heatmap of the intersection density.
         if plots == True:
             print("Plotting...")
@@ -606,11 +617,24 @@ for b in range(M_trials):
 
     # Add many heatmaps together and find the predicted centre.
     mergeTrials("../Data/Intersections") 
+    
 # Find the average predicted centre and calculate uncertainty statistics.
 gaussianFit("../Data/Intersections/Merged/merged_intersections.csv")
-        
-    
-        
-    
-    
+
+
+bfig = plt.figure(dpi=800)
+bax = bfig.add_subplot(projection=wcs)
+bim = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
+                cmap='hot')
+
+bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radius_sc, unit='deg'))
+
+bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
+).plot(ax=bax, color='white', lw=1)
+
+bax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+            alpha=1, facecolor='none', edgecolor='r')
+
+bax.set_ylabel('Dec (J2000)')
+bax.set_xlabel('RA (J2000)')
     
