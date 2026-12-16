@@ -391,8 +391,8 @@ def findBubbleEdge(peak_indices, values):
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 0 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 0 # Number of centre estimates to find.
+N_trials = 10 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 10 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
@@ -633,29 +633,42 @@ radii_std = np.std(radii)
 
 bfig = plt.figure(dpi=800)
 bax = bfig.add_subplot(projection=wcs)
-bim = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-                cmap='hot')
+#bim = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
+#                cmap='hot')
 
 bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radii_mu, unit='deg'))
 
 bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
-).plot(ax=bax, color='white', lw=1, linestyle='dashed')
+).plot(ax=bax, color='k', lw=0.5)
 
 bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=1,
-            alpha=1, color='white')
+            alpha=1, color='k')
 
 bax.set_ylabel('Dec (J2000)', size=8)
 bax.set_xlabel('RA (J2000)', size=8)
 
-bax.tick_params(color='white', direction='in', axis='both', labelsize=7)
+bax.tick_params(color='k', direction='in', axis='both', labelsize=7, width=0.5)
 
 pad = 10
 bax.arrow(avg_px[1]-pad, avg_px[0]-pad, -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[1])+1.5*pad, 
-          -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])+1.5*pad, color='white', linewidth = 0.75,
+          -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])+1.5*pad, color='k', linewidth = 0.5,
           head_width=2, head_length=4, length_includes_head=True, label=f"{radii_mu*60:.2f}'")
 
 bax.text(s=f"{radii_mu*60:.2f}'", x=avg_px[1]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 + pad,
-             y=avg_px[0]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 - pad, size=5, color='white')
+             y=avg_px[0]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 - pad, size=7, color='k',
+             fontfamily="serif")
+
+bax.scatter(np.array(edge_points)[:,0], np.array(edge_points)[:,1], s=2.5,
+            facecolor='None', edgecolor='fuchsia', alpha=0.25)
+
+X = range(smoothed_data.shape[1])
+Y = range(smoothed_data.shape[0])
+
+bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=20,
+            linewidths=0.3, levels=250)
+bax.set_aspect('equal')
+
+bax.text(s="SN 1987A", x=284, y=30, color='r', size=7, fontfamily='serif')
 
 print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.")
     
