@@ -630,17 +630,18 @@ with open("../Data/Radii/radii.csv", 'r') as rFile:
 radii_mu = np.mean(radii)
 radii_std = np.std(radii)
         
-
+# Plot the circle which we predict is the projection of the SNR.
 bfig = plt.figure(dpi=800)
 bax = bfig.add_subplot(projection=wcs)
-#bim = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-#                cmap='hot')
 
+# Create a circular region with the radius and centre which we predict.
 bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radii_mu, unit='deg'))
 
+# Plot this circle in skycoords.
 bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
 ).plot(ax=bax, color='k', lw=0.5)
 
+# Plot all of the edges which were detected, this is act as a quick visual check.
 bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=1,
             alpha=1, color='k')
 
@@ -650,6 +651,8 @@ bax.set_xlabel('RA (J2000)', size=8)
 bax.tick_params(color='k', direction='in', axis='both', labelsize=7, width=0.5)
 
 pad = 10
+
+# Annotate what the angular radius of the SNR is.
 bax.arrow(avg_px[1]-pad, avg_px[0]-pad, -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[1])+1.5*pad, 
           -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])+1.5*pad, color='k', linewidth = 0.5,
           head_width=2, head_length=4, length_includes_head=True, label=f"{radii_mu*60:.2f}'")
@@ -658,16 +661,19 @@ bax.text(s=f"{radii_mu*60:.2f}'", x=avg_px[1]-radii_mu/(np.sqrt(2)*proj_plane_pi
              y=avg_px[0]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 - pad, size=7, color='k',
              fontfamily="serif")
 
+# Denote the centre of the SNR.
 bax.scatter(np.array(edge_points)[:,0], np.array(edge_points)[:,1], s=2.5,
             facecolor='None', edgecolor='fuchsia', alpha=0.25)
 
 X = range(smoothed_data.shape[1])
 Y = range(smoothed_data.shape[0])
 
+# Plot contours around the SNR.
 bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=20,
             linewidths=0.3, levels=250)
 bax.set_aspect('equal')
 
+# SN 1987A has very dense contours, so denote what this is to prevent confusion.
 bax.text(s="SN 1987A", x=284, y=30, color='r', size=7, fontfamily='serif')
 
 print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.")
