@@ -391,8 +391,8 @@ def findBubbleEdge(peak_indices, values):
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 10 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 10 # Number of centre estimates to find.
+N_trials = 30 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 20 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
