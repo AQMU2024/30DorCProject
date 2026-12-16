@@ -232,7 +232,6 @@ def mergeTrials(path):
     global sfacty # (y dimension of image) / (y dimension of heatmap).
     global sfactx # (x dimension of image) / (y dimension of heatmap).
     global sum_hist # sum of intersection heatmaps.
-    global radius_sc # Estimated radius of the bubble in pixels for a given N-trial.
     hists = [] # Array to store heatmaps
     n_trials = len([file for file in os.listdir(path)]) # Number of trials in path
     for file in os.listdir(path):
@@ -249,8 +248,9 @@ def mergeTrials(path):
                  int((np.argmax(sum_hist))/sum_hist.shape[0])])
     
     radius_px = np.median([euclidean(t_max_pixel*sfactx, np.array(edge_px)) for edge_px in edge_points])
-    
+    radius_px_std = np.std([euclidean(t_max_pixel*sfactx, np.array(edge_px)) for edge_px in edge_points])
     radius_sc = proj_plane_pixel_scales(wcs)[0]*radius_px
+    radius_sc_std = proj_plane_pixel_scales(wcs)[0]*radius_px_std
     
     with open("../Data/Radii/radii.csv", 'a') as csvFile:
         csvFile.write(f"{radius_sc}\n")
@@ -347,6 +347,7 @@ def gaussianFit(c_path):
     gax.set_title("Position of the SNR Centre")
     
     # Print out the location of the predicted centre in ICRS coordinates.
+    print("\n")
     print(f"Predicted Centre of SNR (Final) = {avg_sc.to_string('hmsdms',fields=3,precision=1)}")
     print(f"Uncertainty: ±{std_sc[0]*3600:.2f}\" ±{std_sc[1]*3600:.2f}\"")
     
@@ -390,8 +391,8 @@ def findBubbleEdge(peak_indices, values):
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 5 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 5 # Number of centre estimates to find.
+N_trials = 0 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 0 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
@@ -621,20 +622,40 @@ for b in range(M_trials):
 # Find the average predicted centre and calculate uncertainty statistics.
 gaussianFit("../Data/Intersections/Merged/merged_intersections.csv")
 
+radii = np.array([])
+with open("../Data/Radii/radii.csv", 'r') as rFile:
+    for row in rFile:
+        radii = np.append(radii, float(row))
+
+radii_mu = np.mean(radii)
+radii_std = np.std(radii)
+        
 
 bfig = plt.figure(dpi=800)
 bax = bfig.add_subplot(projection=wcs)
 bim = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
                 cmap='hot')
 
-bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radius_sc, unit='deg'))
+bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radii_mu, unit='deg'))
 
 bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
-).plot(ax=bax, color='white', lw=1)
+).plot(ax=bax, color='white', lw=1, linestyle='dashed')
 
-bax.scatter(avg_px[1], avg_px[0], marker='o', linewidth=1,
-            alpha=1, facecolor='none', edgecolor='r')
+bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=1,
+            alpha=1, color='white')
 
-bax.set_ylabel('Dec (J2000)')
-bax.set_xlabel('RA (J2000)')
+bax.set_ylabel('Dec (J2000)', size=8)
+bax.set_xlabel('RA (J2000)', size=8)
+
+bax.tick_params(color='white', direction='in', axis='both', labelsize=7)
+
+pad = 10
+bax.arrow(avg_px[1]-pad, avg_px[0]-pad, -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[1])+1.5*pad, 
+          -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])+1.5*pad, color='white', linewidth = 0.75,
+          head_width=2, head_length=4, length_includes_head=True, label=f"{radii_mu*60:.2f}'")
+
+bax.text(s=f"{radii_mu*60:.2f}'", x=avg_px[1]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 + pad,
+             y=avg_px[0]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 - pad, size=5, color='white')
+
+print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.")
     
