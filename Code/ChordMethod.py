@@ -391,8 +391,8 @@ def findBubbleEdge(peak_indices, values):
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 30 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 20 # Number of centre estimates to find.
+N_trials = 0 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 0 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
@@ -634,6 +634,9 @@ radii_std = np.std(radii)
 bfig = plt.figure(dpi=800)
 bax = bfig.add_subplot(projection=wcs)
 
+ax_ra = bax.coords['ra']
+ax_dec = bax.coords['dec']
+
 # Create a circular region with the radius and centre which we predict.
 bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radii_mu, unit='deg'))
 
@@ -642,12 +645,12 @@ bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
 ).plot(ax=bax, color='k', lw=0.5)
 
 # Plot all of the edges which were detected, this is act as a quick visual check.
-bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=1,
+bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=0.5,
             alpha=1, color='k')
 
-bax.set_ylabel('Dec (J2000)', size=8)
-bax.set_xlabel('RA (J2000)', size=8)
-
+bax.yaxis.set_label_coords(-0.1,0.1)
+ax_dec.set_axislabel('Dec (J2000)', size=8, minpad=-1)
+ax_ra.set_axislabel('RA (J2000)', size=8)
 bax.tick_params(color='k', direction='in', axis='both', labelsize=7, width=0.5)
 
 pad = 10
@@ -669,12 +672,12 @@ X = range(smoothed_data.shape[1])
 Y = range(smoothed_data.shape[0])
 
 # Plot contours around the SNR.
-bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=20,
+bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=10,
             linewidths=0.3, levels=250)
 bax.set_aspect('equal')
 
 # SN 1987A has very dense contours, so denote what this is to prevent confusion.
 bax.text(s="SN 1987A", x=284, y=30, color='r', size=7, fontfamily='serif')
-
-print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.")
+    
+print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.") 
     
