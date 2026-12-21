@@ -11,6 +11,7 @@
 \usepackage{lettrine}
 \usepackage{threeparttable}
 \usepackage{titling}
+\usepackage[title]{appendix}
 % Use this version of hyperref for digital version.
 \usepackage[colorlinks = true, 
             urlcolor = blue,
@@ -53,6 +54,7 @@
 \date{}
 \begin{document}
 
+\setcounter{secnumdepth}{0}
 \renewcommand{\thempfootnote}{\arabic{footnote}}
 \renewcommand{\figureautorefname}{Fig.}
 
@@ -60,16 +62,16 @@
 \onecolumn
 \begin{titlingpage}
     \maketitle
-\begin{figure}[btp]
-    \centering
-    \includegraphics[width=0.3\linewidth]{MU_Emblem.png}
-\end{figure}
+	\begin{figure}[btp]
+	    \centering
+	    \includegraphics[width=0.3\linewidth]{MU_Emblem.png}
+	\end{figure}
 \end{titlingpage}
 \pagebreak
 % Declaration and Acknoledgements
 \pagenumbering{roman}
-\section*{Declaration}
-\section*{Acknowledgements}
+\section{Declaration}
+\section{Acknowledgments}
 \pagebreak
 
 
@@ -85,8 +87,7 @@
 
 \twocolumn
 \pagenumbering{arabic}
-\addcontentsline{toc}{section}{Stellar-Wind Bubbles}
-\section*{Stellar-Wind Bubbles}
+\section{Stellar-Wind Bubbles}
 \lettrine[]{\textbf{O}}{}ut of every star flows a powerful \textit{stellar wind}, a stream of energetic particles consisting of the products of nuclear fusion in the stellar core. The most luminous stars of type O and B produce the strongest winds, which interact strongly with the interstellar medium (ISM). Stellar winds sweep up material as they travel outwards, creating a isotropic and differentiated wind-blown bubble (WBB) around the star. \textit{Weaver et al.} \cite{weaver1977interstellar} classifies WBBs as having three distinct eras in their evolution, and four spatial regions once evolved.
 
 Initially, a wind-blown bubble will expand rapidly enough that radiative losses are negligible and the outward flow of material away from the star can be described adiabatically. This phase is relatively brief, and soon material which has been swept up by the stellar wind (region (c) in \figureautorefname~\ref{fig:bubble-anatomy}) collapses into a thin shell around the bubble due to radiative cooling. Finally, once the bubble has expanded for ${\sim}10^{6} \; \text{yr}$, the bubble settles into its developed state, displayed in \figureautorefname~\ref{fig:bubble-anatomy}.
@@ -109,18 +110,16 @@ O- and B-type stars tend to cluster together into structures called \textit{OB a
 \footnotetext{This figure is adapted from \textit{Weaver et al} \cite{weaver1977interstellar}.}
 
 \vspace{7.5mm}
-\addcontentsline{toc}{section}{30 Doradus C}
-\section*{30 Doradus C}
+\section{30 Doradus C}
 \noindent
 30 Doradus C (30 Dor C, or less often N 157C) is a SB in the Large Magellanic Cloud, approximately $(49 \pm 3) \; \text{kpc}$ from Earth \cite{lebouteiller2008chemical} and ${\sim}15'$ south-east of the centre of the Tarantula Nebula (NGC 2070). The primary driver of 30 Dor C's expansion is an OB association known as Lucke-Hodge 90 (LH 90, NGC 2044), which contains many sub-clusters \cite{1970AJ.....75..171L}\cite{Yamaguchi_2009}. 
 
-Superbubbles will naturally emit X-rays as part of their blackbody spectrum, such X-rays are referred to as being \textit{thermal}. While 30 Dor C is no different, also emitting thermal X-rays, a portion of the SB's spectral energy distribution indicates that a large number of X-rays are being produced by non-thermal means. This is a unique feature of 30 Dor C among the SB population \cite{2019A&A...621A.138K}. The source of these non-thermal X-rays is synchrotron emission from electrons\protect\footnotemark accelerated up to up to hundreds of TeV by one or more supernovae (SNe) which have occurred within 30 Dor C \cite{2004ApJ...602..257B}. \footnotetext{In this context "electrons" refers to both electrons and positrons.}
+Superbubbles will naturally emit X-rays as part of their blackbody spectrum, such X-rays are referred to as being \textit{thermal}. While 30 Dor C is no different, also emitting thermal X-rays, a portion of the SB's spectral energy distribution indicates that a large number of X-rays are being produced by non-thermal means. This is a unique feature of 30 Dor C among the SB population \cite{2019AA...621A.138K}. The source of these non-thermal X-rays is synchrotron emission from electrons\protect\footnotemark accelerated up to up to hundreds of TeV by one or more supernovae (SNe) which have occurred within 30 Dor C \cite{2004ApJ...602..257B}. \footnotetext{In this context "electrons" refers to both electrons and positrons.}
 
 Due to the large magnetic Reynold's number of the plasma within the SB, Alfvén's theorem can be invoked to approximate the magnetic field in the SB as being advected with the flow of plasma. This means that the magnetic field is strengthened in regions where the material composing the superbubble is compressed, \textit{i.e.} the shell of the SB. In the context of 30 Dor C, this region of enhanced magnetic field strength increases the power emitted by electrons via synchrotron emission, causing 30 Dor C's strong emission of hard X-rays. 
 
 \vspace{7.5mm}
-\addcontentsline{toc}{section}{Data and Reduction}
-\section*{Data and Reduction}
+\section{Data and Reduction}
 \noindent
 X-ray data was obtained from the \textit{Chandra X-ray Observatory} (previously named \textit{AXAF}\protect\footnotemark) \cite{1996SPIE.2805....2W}.\footnotetext{\textit{Advanced X-ray Astrophysics Facility}; renamed in honour of Subrahmanyan Chandrasekhar.} These data were accessed from five different observing sessions using the Advanced CCD
 Imaging Spectrometer (ACIS) \cite{2003SPIE.4851...28G} aboard \textit{Chandra}. See \tableautorefname~\ref{tab:x-data source table} for more details on the observations used. 
@@ -167,7 +166,7 @@ Data in the visible was gathered from the Dark Energy Camera Magellanic Clouds E
     \small{
     \begin{threeparttable}
         \setlength\tabcolsep{4.1mm}
-        \begin{tabularx}{\linewidth/2}{cccc}
+        \begin{tabularx}{0.5\linewidth}{cccc}
         \toprule
         Instrument & Obs. Date & Filter & Ref \\ \midrule \midrule
         DECam & 2024-06-12 & N662 & a \\
@@ -197,57 +196,62 @@ The [SII] and H$\alpha$ images were continuum subtracted in Python via the R-ban
     \label{fig:RGB image}
 \end{figure}
 
-\addcontentsline{toc}{section}{Centre and Radius of the SNR}
-\section*{Centre and Radius of the SNR}
+\section{Centre and Radius of the SNR}
 \noindent
-In order to trace the expansion of the SNR over time, the centre and current radius of the remnant are crucial parameters to constrain. \textit{Collischon et al.} \cite{2021A&A...653A..16C} developed a tool based on Minkowski functionals and Minkowski tensors to detect bubble-like structures in optical emission-line images. This method was attempted by \textit{Collischon et al.} but failed for 30 Dor C, likely due to the tool becoming confused by neighbouring filaments and large-scale extended emission \cite{2021A&A...653A..16C}. Even if the tool was successful in discerning the centre of 30 Dor C, there is no reason for the centre of the SB and SNR to be identical. This research applied the tool to the SNR's synchrotron emission, but this too failed due to the disjointed nature of the remnant. The tool could not recognise that the image of the SNR was an arc of a circle, and so could not detect any bubble.
+In order to trace the expansion of the SNR over time, the centre and current radius of the remnant are crucial parameters to constrain. \textit{Collischon et al.} \cite{2021AA...653A..16C} developed a tool based on Minkowski functionals and Minkowski tensors to detect bubble-like structures in optical emission-line images. This method was attempted by \textit{Collischon et al.} but failed for 30 Dor C, likely due to the tool becoming confused by neighbouring filaments and large-scale extended emission \cite{2021AA...653A..16C}. Even if the tool was successful in discerning the centre of 30 Dor C, there is no reason for the centre of the SB and SNR to be identical. This research applied the tool to the SNR's synchrotron emission, but this too failed due to the disjointed nature of the remnant. The tool could not recognise that the image of the SNR was an arc of a circle, and so could not detect any bubble.
 
-A new method, able to find the centre of a incomplete circle was required. This lead to the development of a novel technique which utilises a property of chords across the circumference of a circle.
+A new method, able to find the centre of a incomplete circle was required. This lead to the development of a novel technique which utilises a property of chords drawn between points on the circumference of a circle which was propositioned in Euclid's \textit{Elements} \cite{elements_euclid}. The property is as follows\footnotemark:
+\footnotetext{For the original proposition, see Appendix \ref{app: Elements BIII PI}.}
+\begin{enumerate}
+	\item Draw a chord between two points on the circumference of a circle.
+	\item Bisect this chord.
+	\item Draw a line perpendicular to the chord through the point of bisection\footnotemark. \footnotetext{Such a line is called the \textit{perpendicular bisector} of the chord.}
+	\item This perpendicular bisector will pass through the centre of the circle.
+\end{enumerate}
 
-\vspace{5mm}
 \noindent
-\begin{tabularx}{\linewidth}{c|X}
-	II &
-	\setmainfont[Color=d4d2d2]{Gentium}
-    \textit{Ἐὰν κύκλου ἐπὶ τῆς περιφερείας ληφθῇ δύο τυχόντα σημεῖα, ἡ ἐπὶ τὰ σημεῖα ἐπιζευγνυμένη εὐθεῖα ἐντὸς πεσεῖται τοῦ κύκλου.} 
-    \setmainfont{ETBembo}[
-    NFSSFamily = ETBembo,
-    Path = Fonts/ETBembo/,
-    Extension = .ttf,
-    UprightFont = *-Regular,
-    ItalicFont = *-Italic,
-    BoldFont = *-Bold,
-    SmallCapsFont = *_Times-SmallCaps
-    ]   
-  
-    \vspace{-1.25cm}
-    If on the circumference of a circle two points be taken at random, the straight line joining the points will fall within the circle. \\
-    III &
-	\setmainfont[Color=d4d2d2]{Gentium}
-    \textit{Ἐὰν ἐν κύκλῳ εὐθεῖά τις διὰ τοῦ κέντρου εὐθεῖάν τινα μὴ διὰ τοῦ κέντρου δίχα τέμνῃ, καὶ πρὸς ὀρθὰς αὐτὴν τέμνει: καὶ ἐὰν πρὸς ὀρθὰς αὐτὴν τέμνῃ, καὶ δίχα αὐτὴν τέμνει.}
-    \setmainfont{ETBembo}[
-    NFSSFamily = ETBembo,
-    Path = Fonts/ETBembo/,
-    Extension = .ttf,
-    UprightFont = *-Regular,
-    ItalicFont = *-Italic,
-    BoldFont = *-Bold,
-    SmallCapsFont = *_Times-SmallCaps
-    ] 
-    
-    \vspace{-1.75cm}
-    If in a circle a straight line through the centre bisect a straight line not through the centre, it also cuts it at right angles; and if it cut it at right angles, it also bisects it.
-    
-\end{tabularx} 
-
-\vspace{1mm}
-\noindent
-\textit{"Elements", Prop. II \& III} by Euclid, c. 300 BCE.
+This proposition...
 
 \pagebreak
 \onecolumn
 \printbibliography
 \pagebreak
+\setcounter{secnumdepth}{2}
+\begin{appendices}
+	\section{Elements: Book III, Proposition I}
+	\label{app: Elements BIII PI}
+	In the fourth century AD, Theon of Alexandria produced an edited edition of Euclid's \textit{Elements}. While the original manuscript has been lost to time, the edition has survived through generations of revision --- today being the oldest known edition of the text. The oldest surviving manuscript of the \textit{Elements} is the MS. D'Orville 301 (which derives from Theon's edition). This manuscript was transcribed by Stephanos the Clerk in Alexandria in 888 AD, making it the oldest known manuscript of a classical Greek author to carry an exact year of creation. A fully scanned and transcribed version of this text is made available online by the Clay Mathematics Institute\footnotemark, \footnotetext{See \href{https://www.claymath.org/library/historical/euclid/}{https://www.claymath.org/library/historical/euclid/}} with images and historical information courtesy of the Bodleian Library\footnotemark.\footnotetext{See \href{https://digital.bodleian.ox.ac.uk/objects/d4a23501-0b98-4aff-acd6-fe06fe9b62e3}{https://digital.bodleian.ox.ac.uk/objects/d4a23501-0b98-4aff-acd6-fe06fe9b62e3}}
+	
+	\noindent
+	\begin{tabularx}{\textwidth}{XX}
+		\begin{center}\textsc{Greek}\end{center} & \begin{center}\textsc{English}\end{center} \\
+		\setmainfont{Times New Roman}
+		\fontsize{11pt}{0pt}\selectfont
+		Τοῦ δοθέντος κύκλου τὸ κέντρον εὑρεῖν. Ἔστω ὁ δοθεὶς κύκλος ὁ ΑΒΓ: δεῖ δὴ τοῦ ΑΒΓ κύκλου τὸ κέντρον εὑρεῖν. Διήχθω τις εἰς αὐτόν, ὡς ἔτυχεν, εὐθεῖα ἡ ΑΒ, καὶ τετμήσθω δίχα κατὰ τὸ Δ σημεῖον, καὶ ἀπὸ τοῦ Δ τῇ ΑΒ πρὸς ὀρθὰς ἤχθω ἡ ΔΓ καὶ διήχθω ἐπὶ τὸ Ε, καὶ τετμήσθω ἡ ΓΕ δίχα κατὰ τὸ Ζ: λέγω, ὅτι τὸ Ζ κέντρον ἐστὶ τοῦ ΑΒΓ [ κύκλου ]. Μὴ γάρ, ἀλλ' εἰ δυνατόν, ἔστω τὸ Η, καὶ ἐπεζεύχθωσαν αἱ ΗΑ, ΗΔ, ΗΒ. καὶ ἐπεὶ ἴση ἐστὶν ἡ ΑΔ τῇ ΔΒ, κοινὴ δὲ ἡ ΔΗ, δύο δὴ αἱ ΑΔ, ΔΗ δύο ταῖς ΗΔ, ΔΒ ἴσαι εἰσὶν ἑκατέρα ἑκατέρᾳ: καὶ βάσις ἡ ΗΑ βάσει τῇ ΗΒ ἐστιν ἴση: ἐκ κέντρου γάρ: γωνία ἄρα ἡ ὑπὸ ΑΔΗ γωνίᾳ τῇ ὑπὸ ΗΔΒ ἴση ἐστίν. ὅταν δὲ εὐθεῖα ἐπ' εὐθεῖαν σταθεῖσα τὰς ἐφεξῆς γωνίας ἴσας ἀλλήλαις ποιῇ, ὀρθὴ ἑκατέρα τῶν ἴσων γωνιῶν ἐστιν: ὀρθὴ ἄρα ἐστὶν ἡ ὑπὸ ΗΔΒ. ἐστὶ δὲ καὶ ἡ ὑπὸ ΖΔΒ ὀρθή: ἴση ἄρα ἡ ὑπὸ ΖΔΒ τῇ ὑπὸ ΗΔΒ, ἡ μείζων τῇ ἐλάττονι: ὅπερ ἐστὶν ἀδύνατον. οὐκ ἄρα τὸ Η κέντρον ἐστὶ τοῦ ΑΒΓ κύκλου. ὁμοίως δὴ δείξομεν, ὅτι οὐδ' ἄλλο τι πλὴν τοῦ Ζ. Τὸ Ζ ἄρα σημεῖον κέντρον ἐστὶ τοῦ ΑΒΓ [ κύκλου ]. Πόρισμα Ἐκ δὴ τούτου φανερόν, ὅτι ἐὰν ἐν κύκλῳ εὐθεῖά τις εὐθεῖάν τινα δίχα καὶ πρὸς ὀρθὰς τέμνῃ, ἐπὶ τῆς τεμνούσης ἐστὶ τὸ κέντρον τοῦ κύκλου: ὅπερ ἔδει ποιῆσαι.
+		&
+		\setmainfont{ETBembo}[
+		NFSSFamily = ETBembo,
+		Path = Fonts/ETBembo/,
+		Extension = .ttf,
+		UprightFont = *-Regular,
+		ItalicFont = *-Italic,
+		BoldFont = *-Bold,
+		SmallCapsFont = *_Times-SmallCaps
+		]  
+		\fontsize{11pt}{2.75ex}\selectfont
+		To find the centre of a given circle. Let ABC be the given circle; thus it is required to find the centre of the circle ABC. Let a straight line AB be drawn through it at random, and let it be bisected at the point D; from D let DC be drawn at right angles to AB and let it be drawn through to E; let CE be bisected at F; I say that F is the centre of the circle ABC. For suppose it is not, but, if possible, let G be the centre, and let GA, GD, GB be joined. Then, since AD is equal to DB, and DG is common, the two sides AD, DG are equal to the two sides BD, DG respectively; and the base GA is equal to the base GB, for they are radii; therefore the angle ADG is equal to the angle GDB. [I. 8] But, when a straight line set up on a straight line makes the adjacent angles equal to one another, each of the equal angles is right; [I. Def. 10] therefore the angle GDB is right. But the angle FDB is also right; therefore the angle FDB is equal to the angle GDB, the greater to the less: which is impossible. Therefore G is not the centre of the circle ABC. Similarly we can prove that neither is any other point except F. Therefore the point F is the centre of the circle ABC. PORISM.
+	\end{tabularx}
+	\normalsize
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[width=0.35\linewidth]{ElementsBIIIPI}
+		\caption{The Construction described by Book III, Proposition I of Euclid's \textit{Elements}. In the case of notational inconsistency, the letters corresponding to the original Greek text are in red.}
+		\label{fig:elementsbiiipi}
+	\end{figure}
+\end{appendices}
+
+\pagebreak
+
 \small{
 \noindent
 This research has made use of data obtained from the \textit{Chandra} Data Archive provided by the Chandra X-ray Center (CXC). \\

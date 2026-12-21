@@ -57,8 +57,7 @@
     \field{pages}{377\bibrangedash 395}
     \field{title}{Interstellar bubbles. II-Structure and evolution}
     \field{volume}{218}
-    \field{journaltitle}{Astrophysical Journal, Part 1, vol. 218, Dec. 1, 1977,
-  p. 377-395.}
+    \field{journaltitle}{ApJ}
     \field{year}{1977}
   \endentry
 
@@ -169,7 +168,7 @@
     \field{title}{Chemical composition and mixing in giant H II regions: NGC
   3603, 30 Doradus, and N66}
     \field{volume}{680}
-    \field{journaltitle}{The Astrophysical Journal}
+    \field{journaltitle}{ApJ}
     \field{year}{2008}
   \endentry
 
@@ -199,7 +198,7 @@
     \field{title}{{A catalogue of stellar associations in the Large Magellanic
   Cloud.}}
     \field{volume}{75}
-    \field{journaltitle}{\aj}
+    \field{journaltitle}{ApJ}
     \field{month}{03}
     \field{year}{1970}
   \endentry
@@ -249,7 +248,7 @@
     \field{year}{2009}
   \endentry
 
-  \entry{2019A&A...621A.138K}{article}{}{}
+  \entry{2019AA...621A.138K}{article}{}{}
     \name{author}{9}{}{%
       {{hash=KPJ}{%
          family={{Kavanagh}},
@@ -325,7 +324,7 @@
   rims of the 30 Dor C superbubble and the implications for the nature of 30
   Dor C's TeV emission}}
     \field{volume}{621}
-    \field{journaltitle}{\aap}
+    \field{journaltitle}{AAp}
     \field{eprinttype}{arXiv}
     \field{eprintclass}{astro-ph.HE}
     \field{month}{01}
@@ -376,7 +375,7 @@
     \field{title}{{Thermal and Nonthermal X-Rays from the Large Magellanic
   Cloud Superbubble 30 Doradus C}}
     \field{volume}{602}
-    \field{journaltitle}{\apj}
+    \field{journaltitle}{ApJ}
     \field{eprinttype}{arXiv}
     \field{eprintclass}{astro-ph}
     \field{month}{02}
@@ -776,12 +775,11 @@
     \verb https://doi.org/10.3847/1538-4357/ad6766
     \endverb
     \field{volume}{974}
-    \field{journaltitle}{The Astrophysical Journal}
+    \field{journaltitle}{ApJ}
     \field{year}{2024}
-    \warn{\item Invalid format of field 'month'}
   \endentry
 
-  \entry{2021A&A...653A..16C}{article}{}{}
+  \entry{2021AA...653A..16C}{article}{}{}
     \name{author}{5}{}{%
       {{hash=CC}{%
          family={{Collischon}},
@@ -831,11 +829,28 @@
     \field{title}{{Tracking down the origin of superbubbles and supergiant
   shells in the Magellanic Clouds with Minkowski tensor analysis}}
     \field{volume}{653}
-    \field{journaltitle}{\aap}
+    \field{journaltitle}{AAp}
     \field{eprinttype}{arXiv}
     \field{eprintclass}{astro-ph.GA}
-    \field{month}{09}
     \field{year}{2021}
+  \endentry
+
+  \entry{elements_euclid}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=E}{%
+         family={Euclid},
+         familyi={E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{E1}
+    \strng{fullhash}{E1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{Elements (MS. D'Orville 301)}}
+    \verb{url}
+    \verb https://www.claymath.org/library/historical/euclid
+    \endverb
+    \field{year}{888}
   \endentry
 \enddatalist
 \endinput

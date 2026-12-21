@@ -1,4 +1,0 @@
-\contentsline {section}{Stellar-Wind Bubbles}{1}{figure.caption.1}%
-\contentsline {section}{30 Doradus C}{1}{figure.1}%
-\contentsline {section}{Data and Reduction}{2}{figure.1}%
-\contentsline {section}{Centre and Radius of the SNR}{2}{figure.caption.4}%
