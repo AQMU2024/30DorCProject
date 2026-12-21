@@ -1,0 +1,841 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global/global}
+  \entry{weaver1977interstellar}{article}{}{}
+    \name{author}{5}{}{%
+      {{hash=WR}{%
+         family={Weaver},
+         familyi={W\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=MR}{%
+         family={McCray},
+         familyi={M\bibinitperiod},
+         given={Richard},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=CJ}{%
+         family={Castor},
+         familyi={C\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={Shapiro},
+         familyi={S\bibinitperiod},
+         given={Paul},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=MR}{%
+         family={Moore},
+         familyi={M\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WR+1}
+    \strng{fullhash}{WRMRCJSPMR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{pages}{377\bibrangedash 395}
+    \field{title}{Interstellar bubbles. II-Structure and evolution}
+    \field{volume}{218}
+    \field{journaltitle}{Astrophysical Journal, Part 1, vol. 218, Dec. 1, 1977,
+  p. 377-395.}
+    \field{year}{1977}
+  \endentry
+
+  \entry{2008IAUS..250..341C}{inproceedings}{}{}
+    \name{author}{1}{}{%
+      {{hash=CYH}{%
+         family={{Chu}},
+         familyi={C\bibinitperiod},
+         given={You-Hua},
+         giveni={Y\bibinithyphendelim H\bibinitperiod},
+      }}%
+    }
+    \name{editor}{3}{}{%
+      {{hash=BF}{%
+         family={{Bresolin}},
+         familyi={B\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=CPA}{%
+         family={{Crowther}},
+         familyi={C\bibinitperiod},
+         given={P.\bibnamedelima A.},
+         giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={{Puls}},
+         familyi={P\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \keyw{ISM: bubbles, ISM: structure, circumstellar matter, stars: mass loss,
+  stars: Wolf-Rayet, stars: winds, outflows, supernova remnants}
+    \strng{namehash}{CYH1}
+    \strng{fullhash}{CYH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Massive Stars as Cosmic Engines}
+    \verb{doi}
+    \verb 10.1017/S1743921308020681
+    \endverb
+    \field{pages}{341\bibrangedash 354}
+    \field{series}{IAU Symposium}
+    \field{title}{{Bubbles and Superbubbles: Observations and Theory}}
+    \field{volume}{250}
+    \field{month}{06}
+    \field{year}{2008}
+  \endentry
+
+  \entry{lebouteiller2008chemical}{article}{}{}
+    \name{author}{8}{}{%
+      {{hash=LV}{%
+         family={Lebouteiller},
+         familyi={L\bibinitperiod},
+         given={Vianney},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=BSJ}{%
+         family={Bernard-Salas},
+         familyi={B\bibinithyphendelim S\bibinitperiod},
+         given={J},
+         giveni={J},
+      }}%
+      {{hash=BB}{%
+         family={Brandl},
+         familyi={B\bibinitperiod},
+         given={B},
+         giveni={B},
+      }}%
+      {{hash=WD}{%
+         family={Whelan},
+         familyi={W\bibinitperiod},
+         given={DG},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=WY}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Yanling},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Charmandaris},
+         familyi={C\bibinitperiod},
+         given={V},
+         giveni={V},
+      }}%
+      {{hash=DD}{%
+         family={Devost},
+         familyi={D\bibinitperiod},
+         given={D},
+         giveni={D},
+      }}%
+      {{hash=HJ}{%
+         family={Houck},
+         familyi={H\bibinitperiod},
+         given={JR},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LV+1}
+    \strng{fullhash}{LVBSJBBWDWYCVDDHJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{1}
+    \field{pages}{398\bibrangedash 419}
+    \field{title}{Chemical composition and mixing in giant H II regions: NGC
+  3603, 30 Doradus, and N66}
+    \field{volume}{680}
+    \field{journaltitle}{The Astrophysical Journal}
+    \field{year}{2008}
+  \endentry
+
+  \entry{1970AJ.....75..171L}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=LPB}{%
+         family={{Lucke}},
+         familyi={L\bibinitperiod},
+         given={P.\bibnamedelima B.},
+         giveni={P\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=HPW}{%
+         family={{Hodge}},
+         familyi={H\bibinitperiod},
+         given={P.\bibnamedelima W.},
+         giveni={P\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LPBHPW1}
+    \strng{fullhash}{LPBHPW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1086/110959
+    \endverb
+    \field{pages}{171\bibrangedash 175}
+    \field{title}{{A catalogue of stellar associations in the Large Magellanic
+  Cloud.}}
+    \field{volume}{75}
+    \field{journaltitle}{\aj}
+    \field{month}{03}
+    \field{year}{1970}
+  \endentry
+
+  \entry{Yamaguchi_2009}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=YH}{%
+         family={Yamaguchi},
+         familyi={Y\bibinitperiod},
+         given={Hiroya},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={Bamba},
+         familyi={B\bibinitperiod},
+         given={Aya},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=KK}{%
+         family={Koyama},
+         familyi={K\bibinitperiod},
+         given={Katsuji},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press (OUP)}%
+    }
+    \strng{namehash}{YHBAKK1}
+    \strng{fullhash}{YHBAKK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1093/pasj/61.sp1.s175
+    \endverb
+    \field{issn}{2053-051X}
+    \field{number}{sp1}
+    \field{pages}{S175–S181}
+    \field{title}{Suzaku Observation of 30 Dor C: A Supernova Remnant with the
+  Largest Non-Thermal Shell}
+    \verb{url}
+    \verb http://dx.doi.org/10.1093/pasj/61.sp1.S175
+    \endverb
+    \field{volume}{61}
+    \field{journaltitle}{Publications of the Astronomical Society of Japan}
+    \field{month}{01}
+    \field{year}{2009}
+  \endentry
+
+  \entry{2019A&A...621A.138K}{article}{}{}
+    \name{author}{9}{}{%
+      {{hash=KPJ}{%
+         family={{Kavanagh}},
+         familyi={K\bibinitperiod},
+         given={Patrick\bibnamedelima J.},
+         giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=VJ}{%
+         family={{Vink}},
+         familyi={V\bibinitperiod},
+         given={Jacco},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={{Sasaki}},
+         familyi={S\bibinitperiod},
+         given={Manami},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CYH}{%
+         family={{Chu}},
+         familyi={C\bibinitperiod},
+         given={You-Hua},
+         giveni={Y\bibinithyphendelim H\bibinitperiod},
+      }}%
+      {{hash=FMD}{%
+         family={{Filipovi{\'c}}},
+         familyi={F\bibinitperiod},
+         given={Miroslav\bibnamedelima D.},
+         giveni={M\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=OS}{%
+         family={{Ohm}},
+         familyi={O\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HF}{%
+         family={{Haberl}},
+         familyi={H\bibinitperiod},
+         given={Frank},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=MP}{%
+         family={{Manojlovic}},
+         familyi={M\bibinitperiod},
+         given={Perica},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=MP}{%
+         family={{Maggi}},
+         familyi={M\bibinitperiod},
+         given={Pierre},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \keyw{ISM: supernova remnants, ISM: bubbles, Magellanic Clouds, X-rays:
+  ISM, ISM: magnetic fields, Astrophysics - High Energy Astrophysical
+  Phenomena}
+    \strng{namehash}{KPJ+1}
+    \strng{fullhash}{KPJVJSMCYHFMDOSHFMPMP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1051/0004-6361/201833659
+    \endverb
+    \field{eid}{A138}
+    \verb{eprint}
+    \verb 1809.01095
+    \endverb
+    \field{pages}{A138}
+    \field{title}{{Magnetic field estimates from the X-ray synchrotron emitting
+  rims of the 30 Dor C superbubble and the implications for the nature of 30
+  Dor C's TeV emission}}
+    \field{volume}{621}
+    \field{journaltitle}{\aap}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{astro-ph.HE}
+    \field{month}{01}
+    \field{year}{2019}
+  \endentry
+
+  \entry{2004ApJ...602..257B}{article}{}{}
+    \name{author}{4}{}{%
+      {{hash=BA}{%
+         family={{Bamba}},
+         familyi={B\bibinitperiod},
+         given={Aya},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=UM}{%
+         family={{Ueno}},
+         familyi={U\bibinitperiod},
+         given={Masaru},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=NH}{%
+         family={{Nakajima}},
+         familyi={N\bibinitperiod},
+         given={Hiroshi},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=KK}{%
+         family={{Koyama}},
+         familyi={K\bibinitperiod},
+         given={Katsuji},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \keyw{Acceleration of Particles, ISM: Bubbles, ISM: Individual: Name: 30
+  Doradus C, Galaxies: Magellanic Clouds, X-Rays: ISM, Astrophysics}
+    \strng{namehash}{BA+1}
+    \strng{fullhash}{BAUMNHKK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1086/380957
+    \endverb
+    \verb{eprint}
+    \verb astro-ph/0310713
+    \endverb
+    \field{number}{1}
+    \field{pages}{257\bibrangedash 263}
+    \field{title}{{Thermal and Nonthermal X-Rays from the Large Magellanic
+  Cloud Superbubble 30 Doradus C}}
+    \field{volume}{602}
+    \field{journaltitle}{\apj}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{astro-ph}
+    \field{month}{02}
+    \field{year}{2004}
+  \endentry
+
+  \entry{1996SPIE.2805....2W}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=WMC}{%
+         family={{Weisskopf}},
+         familyi={W\bibinitperiod},
+         given={Martin\bibnamedelima C.},
+         giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=OSL}{%
+         family={{O'Dell}},
+         familyi={O\bibinitperiod},
+         given={Stephen\bibnamedelima L.},
+         giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=vLP}{%
+         family={{van Speybroeck}},
+         familyi={v\bibinitperiod},
+         given={Leon\bibnamedelima P.},
+         giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=HRB}{%
+         family={{Hoover}},
+         familyi={H\bibinitperiod},
+         given={Richard\bibnamedelima B.},
+         giveni={R\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=WAB}{%
+         family={{Walker}},
+         familyi={W\bibinitperiod},
+         given={Arthur\bibnamedelima B.},
+         giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WMCOSLvLP1}
+    \strng{fullhash}{WMCOSLvLP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Multilayer and Grazing Incidence X-Ray/EUV Optics III}
+    \verb{doi}
+    \verb 10.1117/12.245079
+    \endverb
+    \field{pages}{2\bibrangedash 7}
+    \field{series}{Society of Photo-Optical Instrumentation Engineers (SPIE)
+  Conference Series}
+    \field{title}{{Advanced X-Ray Astrophysics Facility (AXAF)}}
+    \field{volume}{2805}
+    \field{month}{07}
+    \field{year}{1996}
+  \endentry
+
+  \entry{2003SPIE.4851...28G}{inproceedings}{}{}
+    \name{author}{5}{}{%
+      {{hash=GGP}{%
+         family={{Garmire}},
+         familyi={G\bibinitperiod},
+         given={Gordon\bibnamedelima P.},
+         giveni={G\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=BMW}{%
+         family={{Bautz}},
+         familyi={B\bibinitperiod},
+         given={Mark\bibnamedelima W.},
+         giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=FPG}{%
+         family={{Ford}},
+         familyi={F\bibinitperiod},
+         given={Peter\bibnamedelima G.},
+         giveni={P\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+      {{hash=NJA}{%
+         family={{Nousek}},
+         familyi={N\bibinitperiod},
+         given={John\bibnamedelima A.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=RGRJ}{%
+         family={{Ricker}},
+         familyi={R\bibinitperiod},
+         suffix={Jr.},
+         suffixi={J\bibinitperiod},
+         given={George\bibnamedelima R.},
+         giveni={G\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=TJE}{%
+         family={{Truemper}},
+         familyi={T\bibinitperiod},
+         given={Joachim\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=THD}{%
+         family={{Tananbaum}},
+         familyi={T\bibinitperiod},
+         given={Harvey\bibnamedelima D.},
+         giveni={H\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GGP+1}
+    \strng{fullhash}{GGPBMWFPGNJARJGR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{X-Ray and Gamma-Ray Telescopes and Instruments for
+  Astronomy.}
+    \verb{doi}
+    \verb 10.1117/12.461599
+    \endverb
+    \field{pages}{28\bibrangedash 44}
+    \field{series}{Society of Photo-Optical Instrumentation Engineers (SPIE)
+  Conference Series}
+    \field{title}{{Advanced CCD imaging spectrometer (ACIS) instrument on the
+  Chandra X-ray Observatory}}
+    \field{volume}{4851}
+    \field{month}{03}
+    \field{year}{2003}
+  \endentry
+
+  \entry{10.1117/12.671760}{inproceedings}{}{}
+    \name{author}{21}{}{%
+      {{hash=FA}{%
+         family={Fruscione},
+         familyi={F\bibinitperiod},
+         given={Antonella},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=MJC}{%
+         family={McDowell},
+         familyi={M\bibinitperiod},
+         given={Jonathan\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=AGE}{%
+         family={Allen},
+         familyi={A\bibinitperiod},
+         given={Glenn\bibnamedelima E.},
+         giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=BNS}{%
+         family={Brickhouse},
+         familyi={B\bibinitperiod},
+         given={Nancy\bibnamedelima S.},
+         giveni={N\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=BDJ}{%
+         family={Burke},
+         familyi={B\bibinitperiod},
+         given={Douglas\bibnamedelima J.},
+         giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=DJE}{%
+         family={Davis},
+         familyi={D\bibinitperiod},
+         given={John\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=DN}{%
+         family={Durham},
+         familyi={D\bibinitperiod},
+         given={Nick},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=EM}{%
+         family={Elvis},
+         familyi={E\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=GEC}{%
+         family={Galle},
+         familyi={G\bibinitperiod},
+         given={Elizabeth\bibnamedelima C.},
+         giveni={E\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=HDE}{%
+         family={Harris},
+         familyi={H\bibinitperiod},
+         given={Daniel\bibnamedelima E.},
+         giveni={D\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=HDP}{%
+         family={Huenemoerder},
+         familyi={H\bibinitperiod},
+         given={David\bibnamedelima P.},
+         giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=HJC}{%
+         family={Houck},
+         familyi={H\bibinitperiod},
+         given={John\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=IB}{%
+         family={Ishibashi},
+         familyi={I\bibinitperiod},
+         given={Bish},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=KM}{%
+         family={Karovska},
+         familyi={K\bibinitperiod},
+         given={Margarita},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=NF}{%
+         family={Nicastro},
+         familyi={N\bibinitperiod},
+         given={Fabrizio},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=NMS}{%
+         family={Noble},
+         familyi={N\bibinitperiod},
+         given={Michael\bibnamedelima S.},
+         giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=NMA}{%
+         family={Nowak},
+         familyi={N\bibinitperiod},
+         given={Michael\bibnamedelima A.},
+         giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=PFA}{%
+         family={Primini},
+         familyi={P\bibinitperiod},
+         given={Frank\bibnamedelima A.},
+         giveni={F\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Siemiginowska},
+         familyi={S\bibinitperiod},
+         given={Aneta},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SRK}{%
+         family={Smith},
+         familyi={S\bibinitperiod},
+         given={Randall\bibnamedelima K.},
+         giveni={R\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=WM}{%
+         family={Wise},
+         familyi={W\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=SDR}{%
+         family={Silva},
+         familyi={S\bibinitperiod},
+         given={David\bibnamedelima R.},
+         giveni={D\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=DRE}{%
+         family={Doxsey},
+         familyi={D\bibinitperiod},
+         given={Rodger\bibnamedelima E.},
+         giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \list{organization}{2}{%
+      {International Society for Optics}%
+      {Photonics}%
+    }
+    \list{publisher}{1}{%
+      {SPIE}%
+    }
+    \keyw{data analysis, software, X-ray astronomy, modeling and fitting}
+    \strng{namehash}{FA+1}
+    \strng{fullhash}{FAMJCAGEBNSBDJDJEDNEMGECHDEHDPHJCIBKMNFNMSNMAPFASASRKWM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Observatory Operations: Strategies, Processes, and
+  Systems}
+    \verb{doi}
+    \verb 10.1117/12.671760
+    \endverb
+    \field{pages}{62701V}
+    \field{title}{{CIAO: Chandra's data analysis system}}
+    \verb{url}
+    \verb https://doi.org/10.1117/12.671760
+    \endverb
+    \field{volume}{6270}
+    \field{year}{2006}
+  \endentry
+
+  \entry{Points_2024}{article}{}{}
+    \name{author}{10}{}{%
+      {{hash=PSD}{%
+         family={Points},
+         familyi={P\bibinitperiod},
+         given={Sean\bibnamedelima D.},
+         giveni={S\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=LKS}{%
+         family={Long},
+         familyi={L\bibinitperiod},
+         given={Knox\bibnamedelima S.},
+         giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=BWP}{%
+         family={Blair},
+         familyi={B\bibinitperiod},
+         given={William\bibnamedelima P.},
+         giveni={W\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=WR}{%
+         family={Williams},
+         familyi={W\bibinitperiod},
+         given={Rosa},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=CYH}{%
+         family={Chu},
+         familyi={C\bibinitperiod},
+         given={You-Hua},
+         giveni={Y\bibinithyphendelim H\bibinitperiod},
+      }}%
+      {{hash=WPF}{%
+         family={Winkler},
+         familyi={W\bibinitperiod},
+         given={P.\bibnamedelima Frank},
+         giveni={P\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=WRL}{%
+         family={White},
+         familyi={W\bibinitperiod},
+         given={Richard\bibnamedelima L.},
+         giveni={R\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Rest},
+         familyi={R\bibinitperiod},
+         given={Armin},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LCJ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Chuan-Jui},
+         giveni={C\bibinithyphendelim J\bibinitperiod},
+      }}%
+      {{hash=VF}{%
+         family={Valdes},
+         familyi={V\bibinitperiod},
+         given={Francisco},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {The American Astronomical Society}%
+    }
+    \strng{namehash}{PSD+1}
+    \strng{fullhash}{PSDLKSBWPWRCYHWPFWRLRALCJVF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    We have used the Dark Energy Camera (DECam) on the CTIO Blanco 4 m
+  telescope to perform a new emission-line survey of the Large Magellanic Cloud
+  (LMC) using narrowband Hα and [S ii] filters in addition to a continuum band
+  to create pure emission-line images. We refer to this new survey as DeMCELS,
+  to distinguish it from the earlier Magellanic Cloud Emission-line Survey
+  (MCELS). DeMCELS covers ∼54 deg2, encompassing most of the bright optical
+  disk of the LMC. With DECam's pixel size of only 0.″27, our DeMCELS survey
+  provides a seeing-limited improvement of 3–5 times over MCELS and is
+  comparable in depth, with surface brightness limits of and in Hα and [S ii],
+  respectively. DeMCELS provides detailed morphological information on nebulae
+  of all scales, from the largest supershells to individual H ii regions and
+  supernova remnants, to bubbles of emission surrounding individual stars, and
+  even to faint structures in the diffuse ionized gas of the LMC. Many complex
+  regions of emission show significant variations in the ratio of [S ii] to
+  Hα—a sign of a mixture of shocks from stellar winds and/or supernovae with
+  photoionization by embedded hot, young stars. We present the details of the
+  observing strategy and data processing for this survey, and show selected
+  results in comparison with previous data. A companion project for the Small
+  Magellanic Cloud is in progress and will be reported separately. We are
+  making these new data available to the community at large via NOIRLab’s
+  Data Lab site.%
+    }
+    \verb{doi}
+    \verb 10.3847/1538-4357/ad6766
+    \endverb
+    \field{number}{1}
+    \field{pages}{70}
+    \field{title}{The Dark Energy Camera Magellanic Clouds Emission-line
+  Survey}
+    \verb{url}
+    \verb https://doi.org/10.3847/1538-4357/ad6766
+    \endverb
+    \field{volume}{974}
+    \field{journaltitle}{The Astrophysical Journal}
+    \field{year}{2024}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{2021A&A...653A..16C}{article}{}{}
+    \name{author}{5}{}{%
+      {{hash=CC}{%
+         family={{Collischon}},
+         familyi={C\bibinitperiod},
+         given={Caroline},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={{Sasaki}},
+         familyi={S\bibinitperiod},
+         given={Manami},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MK}{%
+         family={{Mecke}},
+         familyi={M\bibinitperiod},
+         given={Klaus},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=PSD}{%
+         family={{Points}},
+         familyi={P\bibinitperiod},
+         given={Sean\bibnamedelima D.},
+         giveni={S\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=KMA}{%
+         family={{Klatt}},
+         familyi={K\bibinitperiod},
+         given={Michael\bibnamedelima A.},
+         giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \keyw{ISM: structure, Magellanic Clouds, methods: data analysis, methods:
+  statistical, Astrophysics - Astrophysics of Galaxies}
+    \strng{namehash}{CC+1}
+    \strng{fullhash}{CCSMMKPSDKMA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1051/0004-6361/202040153
+    \endverb
+    \field{eid}{A16}
+    \verb{eprint}
+    \verb 2108.11641
+    \endverb
+    \field{pages}{A16}
+    \field{title}{{Tracking down the origin of superbubbles and supergiant
+  shells in the Magellanic Clouds with Minkowski tensor analysis}}
+    \field{volume}{653}
+    \field{journaltitle}{\aap}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{astro-ph.GA}
+    \field{month}{09}
+    \field{year}{2021}
+  \endentry
+\enddatalist
+\endinput

@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{booktabs}
+\usepackage[a4paper]{geometry}
+\usepackage[sorting=none, backend=bibtex]{biblatex}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{lipsum}
+\usepackage{fontspec}
+\usepackage{titlesec}
+\usepackage{lettrine}
+\usepackage{threeparttable}
+\usepackage{titling}
+% Use this version of hyperref for digital version.
+\usepackage[colorlinks = true, 
+            urlcolor = blue,
+            linkcolor = blue,
+           citecolor = blue,
+           anchorcolor = blue]{hyperref}
+
+% Use this version of hyperref for print version.
+%\usepackage[colorlinks = false]{hyperref}
+\usepackage[hang,flushmargin]{footmisc}
+\usepackage{tablefootnote}
+\usepackage{tabularx}
+
+\addbibresource{references.bib}
+
+% For Edward Tufte.
+\setmainfont{ETBembo}[
+    NFSSFamily = ETBembo,
+    Path = Fonts/ETBembo/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    ItalicFont = *-Italic,
+    BoldFont = *-Bold,
+    SmallCapsFont = *_Times-SmallCaps
+]
+
+\titleformat*{\section}{\LARGE\setmainfont{Gill Sans Bold.otf}}
+
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\renewcommand*\contentsname{Summary}
+
+\newenvironment{Figure}
+  {\par\medskip\noindent\minipage{\linewidth}}
+  {\endminipage\par\medskip}
+
+\captionsetup{format=hang, labelfont=bf}
+
+\title{\fontsize{40pt}{10pt}\textsc{Mapping the Progression of the Supernova Remnant in 30 Dor C}}
+\author{\fontsize{15pt}{10pt}\textbf{Adam Quayle}\\ Supervisor: Dr. Patrick J. Kavanagh \\ \textit{Department of Physics, Maynooth University}}
+\date{}
+\begin{document}
+
+\renewcommand{\thempfootnote}{\arabic{footnote}}
+\renewcommand{\figureautorefname}{Fig.}
+
+% Title Page
+\onecolumn
+\begin{titlingpage}
+    \maketitle
+\begin{figure}[btp]
+    \centering
+    \includegraphics[width=0.3\linewidth]{MU_Emblem.png}
+\end{figure}
+\end{titlingpage}
+\pagebreak
+% Declaration and Acknoledgements
+\pagenumbering{roman}
+\section*{Declaration}
+\section*{Acknowledgements}
+\pagebreak
+
+
+
+\vspace*{\fill}
+\begin{abstract}
+    \lipsum[1]
+\end{abstract}
+\vspace*{\fill}
+\pagebreak
+
+\tableofcontents
+
+\twocolumn
+\pagenumbering{arabic}
+\addcontentsline{toc}{section}{Stellar-Wind Bubbles}
+\section*{Stellar-Wind Bubbles}
+\lettrine[]{\textbf{O}}{}ut of every star flows a powerful \textit{stellar wind}, a stream of energetic particles consisting of the products of nuclear fusion in the stellar core. The most luminous stars of type O and B produce the strongest winds, which interact strongly with the interstellar medium (ISM). Stellar winds sweep up material as they travel outwards, creating a isotropic and differentiated wind-blown bubble (WBB) around the star. \textit{Weaver et al.} \cite{weaver1977interstellar} classifies WBBs as having three distinct eras in their evolution, and four spatial regions once evolved.
+
+Initially, a wind-blown bubble will expand rapidly enough that radiative losses are negligible and the outward flow of material away from the star can be described adiabatically. This phase is relatively brief, and soon material which has been swept up by the stellar wind (region (c) in \figureautorefname~\ref{fig:bubble-anatomy}) collapses into a thin shell around the bubble due to radiative cooling. Finally, once the bubble has expanded for ${\sim}10^{6} \; \text{yr}$, the bubble settles into its developed state, displayed in \figureautorefname~\ref{fig:bubble-anatomy}.
+
+In region (a), the stellar wind has carved out a region of the ISM, such that it may flow hypersonically. At the boundary $R_{1}$, it experiences an adiabatic stagnation shock upon contacting the ISM. The kinetic energy of the stellar wind is thermalised, heating the gas in region (b) to ${\sim}10^{6} \; \text{K}$ \cite{2008IAUS..250..341C}. The gas comprising the ambient interstellar medium is shocked by the expanding front of hot gas, forming region (c). At the boundary $R_{2}$, there is a temperature discontinuity of around two orders of magnitude \cite{weaver1977interstellar}. This creates a region of thermal conduction at $R_{2}$. Much of the internal energy transferred from (b) to (c) drives evaporation of the material in shell into region (b). In fact, this is the primary source of mass for the region of shocked stellar wind, not the stellar wind itself. The shell's mass is large enough that the relative loss of mass in region (c) due to this process is negligible.
+
+Stellar radiation is often sufficient to ionise the entirety of (c), producing a large \textsc{h ii} region. For less luminous B-type stars, there may be some remaining \textsc{h i} gas in the outer reaches of region (c) \cite{weaver1977interstellar}. The dense \textsc{h ii} gas emits a strong \textsc{h}$\alpha$ line at 656.3 nm, making the shell easily observable in the visible.
+
+Smaller stars do also produce a stellar wind, and so will often blow a bubble around them. These bubbles are far smaller than the WBBs produced by O- and B-type stars, and don't emit enough ionising radiation to produce a large \textsc{h ii} shell either. For this reason, they are often instead called \textit{astrospheres}, or in the specific case of the Sun, the \textit{heliosphere}. 
+
+O- and B-type stars tend to cluster together into structures called \textit{OB associations}. Each star contributes to the overall stellar wind of the association, resulting in OB associations producing extreme stellar winds. These winds push out a much larger bubble than a single star, for this reason this type of WBB is promoted to the status of \textit{superbubble} (SB).
+
+\vspace{2mm}
+\begin{Figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{BubbleAnatomy.png}
+    \captionof{figure}[Boundaries and regions of an evolved wind-blown bubble]{Boundaries and regions of an evolved wind-blown bubble\protect\footnotemark.}
+    \label{fig:bubble-anatomy}
+\end{Figure} 
+\footnotetext{This figure is adapted from \textit{Weaver et al} \cite{weaver1977interstellar}.}
+
+\vspace{7.5mm}
+\addcontentsline{toc}{section}{30 Doradus C}
+\section*{30 Doradus C}
+\noindent
+30 Doradus C (30 Dor C, or less often N 157C) is a SB in the Large Magellanic Cloud, approximately $(49 \pm 3) \; \text{kpc}$ from Earth \cite{lebouteiller2008chemical} and ${\sim}15'$ south-east of the centre of the Tarantula Nebula (NGC 2070). The primary driver of 30 Dor C's expansion is an OB association known as Lucke-Hodge 90 (LH 90, NGC 2044), which contains many sub-clusters \cite{1970AJ.....75..171L}\cite{Yamaguchi_2009}. 
+
+Superbubbles will naturally emit X-rays as part of their blackbody spectrum, such X-rays are referred to as being \textit{thermal}. While 30 Dor C is no different, also emitting thermal X-rays, a portion of the SB's spectral energy distribution indicates that a large number of X-rays are being produced by non-thermal means. This is a unique feature of 30 Dor C among the SB population \cite{2019A&A...621A.138K}. The source of these non-thermal X-rays is synchrotron emission from electrons\protect\footnotemark accelerated up to up to hundreds of TeV by one or more supernovae (SNe) which have occurred within 30 Dor C \cite{2004ApJ...602..257B}. \footnotetext{In this context "electrons" refers to both electrons and positrons.}
+
+Due to the large magnetic Reynold's number of the plasma within the SB, Alfvén's theorem can be invoked to approximate the magnetic field in the SB as being advected with the flow of plasma. This means that the magnetic field is strengthened in regions where the material composing the superbubble is compressed, \textit{i.e.} the shell of the SB. In the context of 30 Dor C, this region of enhanced magnetic field strength increases the power emitted by electrons via synchrotron emission, causing 30 Dor C's strong emission of hard X-rays. 
+
+\vspace{7.5mm}
+\addcontentsline{toc}{section}{Data and Reduction}
+\section*{Data and Reduction}
+\noindent
+X-ray data was obtained from the \textit{Chandra X-ray Observatory} (previously named \textit{AXAF}\protect\footnotemark) \cite{1996SPIE.2805....2W}.\footnotetext{\textit{Advanced X-ray Astrophysics Facility}; renamed in honour of Subrahmanyan Chandrasekhar.} These data were accessed from five different observing sessions using the Advanced CCD
+Imaging Spectrometer (ACIS) \cite{2003SPIE.4851...28G} aboard \textit{Chandra}. See \tableautorefname~\ref{tab:x-data source table} for more details on the observations used. 
+
+\vspace{2.5mm}
+
+\noindent
+\begin{minipage}[t]{\columnwidth}
+    \small{
+    \begin{threeparttable}
+        \setlength\tabcolsep{2.25mm}
+        \begin{tabularx}{\linewidth}{cccc}
+        \toprule
+        Obs. ID & Instrument & Obs. Date & P.I.\tnote{*} \\ \midrule \midrule
+        17904 & ACIS-S & 2017-05-03 & P. J. Kavanagh \\
+        19925 & ACIS-S & 2017-05-12 & P. J. Kavanagh \\
+        20339 & ACIS-I & 2018-12-23 & L. A. Lopez    \\
+        21949 & ACIS-I & 2018-12-21 & L. A. Lopez    \\
+        22006 & ACIS-I & 2018-12-19 & L. A. Lopez    \\ \bottomrule
+        \end{tabularx}
+        \begin{tablenotes}\footnotesize
+        \item[*]\textit{Principle Investigator.}
+        \end{tablenotes}
+        \captionof{table}{Information regarding X-ray data sources from the \textit{Chandra} Data Archive\protect\footnotemark.}
+        \label{tab:x-data source table}
+    \end{threeparttable}
+    }
+\end{minipage}
+\footnotetext{See \href{https://cda.cfa.harvard.edu/chaser}{https://cda.cfa.harvard.edu/chaser/}.}
+
+\vspace{2.5mm}
+\noindent
+The CIAO v4.18\protect\footnotemark \cite{10.1117/12.671760} software package was used to reproject the observations in \tableautorefname~\ref{tab:x-data source table} onto the same world coordinate system (WCS) and merge them into a single image.\footnotetext{See \href{https://cxc.harvard.edu/ciao/}{https://cxc.harvard.edu/ciao/}.}
+
+It is standard in X-ray astronomy for data to be packaged as an event file; a FITS file in which each detection of an X-ray is listed in a table with information about each individual event. This information includes energy, time and position. Most analysis tools, however, only accept FITS files which contain histograms as their main data-type. CIAO was again used to convert the reprojected data into an image FITS file. The image was then cropped around 30 Dor C, and binned by energy so that soft thermal X-rays and hard synchrotron X-rays could be differentiated. CIAO's versatile \texttt{dmcopy} command allowed the event file to be converted, cropped and binned simultaneously.
+
+Further reduction of X-ray data was conducted via Python. For the sake of noise reduction, the data was smoothed using a Gaussian kernel with $\sigma = 3 \; \text{px}$. This will be true for all X-ray data unless specified.
+
+Data in the visible was gathered from the Dark Energy Camera Magellanic Clouds Emission Line Survey (DeMCELS) \cite{Points_2024}. DeMCELS is a narrowband survey in [SII] and H$\alpha$ undertaken by the Victor M. Blanco $4 \;\text{m}$ telescope in Chile. 
+
+\vspace{2.5mm}
+\noindent
+\begin{minipage}[t]{\textwidth}
+    \small{
+    \begin{threeparttable}
+        \setlength\tabcolsep{4.1mm}
+        \begin{tabularx}{\linewidth/2}{cccc}
+        \toprule
+        Instrument & Obs. Date & Filter & Ref \\ \midrule \midrule
+        DECam & 2024-06-12 & N662 & a \\
+        DECam & 2024-06-15 & N673 & b \\
+        DECam & 2024-06-15 & DECam r & c  \\ \bottomrule
+        \end{tabularx}
+        \begin{tablenotes}\footnotesize
+        \item[a] LMC\_c45\_T09.N662.t800.dr01.fits
+        \item[b] LMC\_c47\_T08.N673.t400.dr01.fits
+        \item[c] LMC\_c47\_T08.r.t030.dr01.fits
+        \end{tablenotes}
+        \captionof{table}{Information regarding visible data sources from the NOIRLab Archive\protect\footnotemark.}
+        \label{tab:v-data source table}
+    \end{threeparttable}
+    }
+\end{minipage}
+\footnotetext{See \href{https://astroarchive.noirlab.edu/portal/results/collection/DeMCELS/}{https://datalab.noirlab.edu/data/demcels/}.}
+
+\vspace{2.5mm}
+\noindent
+The [SII] and H$\alpha$ images were continuum subtracted in Python via the R-band image listed in \tableautorefname~\ref{tab:v-data source table}. The resulting images, as well as the reduced X-ray image were overlaid to produce \figureautorefname~\ref{fig:RGB image}.
+
+\begin{figure}[h!]
+    \centering
+    \fbox{\includegraphics[width=0.75\linewidth]{RGB_Image.png}}
+    \caption{Image of 30 Dor C with H$\alpha$ in green, [SII] in red and $2-8 \; \text{keV}$ X-ray in blue.}
+    \label{fig:RGB image}
+\end{figure}
+
+\addcontentsline{toc}{section}{Centre and Radius of the SNR}
+\section*{Centre and Radius of the SNR}
+\noindent
+In order to trace the expansion of the SNR over time, the centre and current radius of the remnant are crucial parameters to constrain. \textit{Collischon et al.} \cite{2021A&A...653A..16C} developed a tool based on Minkowski functionals and Minkowski tensors to detect bubble-like structures in optical emission-line images. This method was attempted by \textit{Collischon et al.} but failed for 30 Dor C, likely due to the tool becoming confused by neighbouring filaments and large-scale extended emission \cite{2021A&A...653A..16C}. Even if the tool was successful in discerning the centre of 30 Dor C, there is no reason for the centre of the SB and SNR to be identical. This research applied the tool to the SNR's synchrotron emission, but this too failed due to the disjointed nature of the remnant. The tool could not recognise that the image of the SNR was an arc of a circle, and so could not detect any bubble.
+
+A new method, able to find the centre of a incomplete circle was required. This lead to the development of a novel technique which utilises a property of chords across the circumference of a circle.
+
+\vspace{5mm}
+\noindent
+\begin{tabularx}{\linewidth}{c|X}
+	II &
+	\setmainfont[Color=d4d2d2]{Gentium}
+    \textit{Ἐὰν κύκλου ἐπὶ τῆς περιφερείας ληφθῇ δύο τυχόντα σημεῖα, ἡ ἐπὶ τὰ σημεῖα ἐπιζευγνυμένη εὐθεῖα ἐντὸς πεσεῖται τοῦ κύκλου.} 
+    \setmainfont{ETBembo}[
+    NFSSFamily = ETBembo,
+    Path = Fonts/ETBembo/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    ItalicFont = *-Italic,
+    BoldFont = *-Bold,
+    SmallCapsFont = *_Times-SmallCaps
+    ]   
+  
+    \vspace{-1.25cm}
+    If on the circumference of a circle two points be taken at random, the straight line joining the points will fall within the circle. \\
+    III &
+	\setmainfont[Color=d4d2d2]{Gentium}
+    \textit{Ἐὰν ἐν κύκλῳ εὐθεῖά τις διὰ τοῦ κέντρου εὐθεῖάν τινα μὴ διὰ τοῦ κέντρου δίχα τέμνῃ, καὶ πρὸς ὀρθὰς αὐτὴν τέμνει: καὶ ἐὰν πρὸς ὀρθὰς αὐτὴν τέμνῃ, καὶ δίχα αὐτὴν τέμνει.}
+    \setmainfont{ETBembo}[
+    NFSSFamily = ETBembo,
+    Path = Fonts/ETBembo/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    ItalicFont = *-Italic,
+    BoldFont = *-Bold,
+    SmallCapsFont = *_Times-SmallCaps
+    ] 
+    
+    \vspace{-1.75cm}
+    If in a circle a straight line through the centre bisect a straight line not through the centre, it also cuts it at right angles; and if it cut it at right angles, it also bisects it.
+    
+\end{tabularx} 
+
+\vspace{1mm}
+\noindent
+\textit{"Elements", Prop. II \& III} by Euclid, c. 300 BCE.
+
+\pagebreak
+\onecolumn
+\printbibliography
+\pagebreak
+\small{
+\noindent
+This research has made use of data obtained from the \textit{Chandra} Data Archive provided by the Chandra X-ray Center (CXC). \\
+
+\noindent
+This research was enabled in part by data presented by Points et al. (2024) as part of DeMCELS based on observations at NSF Cerro Tololo Inter-American Observatory, NSF NOIRLab (NOIRLab Prop. ID 2018A-0909; PI: T. Puzia; NOIRLab Prop. ID 2018B-0908; PI: T. Puzia; and NOIRLab PropID 2021B-0060; PI: S. Points), which is managed by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with the U.S. National Science Foundation. \\
+
+\noindent
+This project used data obtained with the Dark Energy Camera (DECam), which was constructed by the Dark Energy Survey (DES) collaboration. Funding for the DES Projects has been provided by the U.S. Department of Energy, the U.S. National Science Foundation, the Ministry of Science and Education of Spain, the Science and Technology Facilities Council of the United Kingdom, the Higher Education Funding Council for England, the National Center for Supercomputing Applications at the University of Illinois at Urbana-Champaign, the Kavli Institute of Cosmological Physics at the University of Chicago, Center for Cosmology and Astro-Particle Physics at the Ohio State University, the Mitchell Institute for Fundamental Physics and Astronomy at Texas A\&M University, Financiadora de Estudos e Projetos, Fundação Carlos Chagas Filho de Amparo, Financiadora de Estudos e Projetos, Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do Rio de Janeiro, Conselho Nacional de Desenvolvimento Científico e Tecnológico and the Ministério da Ciência, Tecnologia e Inovação, the Deutsche Forschungsgemeinschaft and the Collaborating Institutions in the Dark Energy Survey. The Collaborating Institutions are Argonne National Laboratory, the University of California at Santa Cruz, the University of Cambridge, Centro de Investigaciones Enérgeticas, Medioambientales y Tecnológicas–Madrid, the University of Chicago, University College London, the DES-Brazil Consortium, the University of Edinburgh, the Eidgenössische Technische Hochschule (ETH) Zürich, Fermi National Accelerator Laboratory, the University of Illinois at Urbana-Champaign, the Institut de Ciències de l'Espai (IEEC/CSIC), the Institut de Física d'Altes Energies, Lawrence Berkeley National Laboratory, the Ludwig-Maximilians Universität München and the associated Excellence Cluster Universe, the University of Michigan, the National Optical Astronomy Observatory, the University of Nottingham, the Ohio State University, the University of Pennsylvania, the University of Portsmouth, SLAC National Accelerator Laboratory, Stanford University, the University of Sussex, and Texas A\&M University. \\
+
+\noindent
+The NSF NOIRLab is operated by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with the National Science Foundation. Database access and other data services are provided by the Astro Data Lab, which is part of the Community Science and Data Center (CSDC) Program of NSF NOIRLab.
+}
+\end{document}
