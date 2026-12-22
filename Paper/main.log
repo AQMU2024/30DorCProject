@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.21)  22 DEC 2026 00:20
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.21)  22 DEC 2026 11:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -983,9 +983,20 @@ Overfull \hbox (13.66487pt too wide) in paragraph at lines 200--202
 ion-
  []
 
-[2] [3
+[2]
 
-] [4
+Package amsmath Warning: Foreign command \atopwithdelims;
+(amsmath)                \frac or \genfrac should be used instead
+(amsmath)                 on input line 228.
+
+File: Chord_Shadow.png Graphic file (type bmp)
+<Chord_Shadow.png>
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 238.
+See the caption package documentation for explanation.
+
+[3] [4
 
 ]
 
@@ -1114,17 +1125,17 @@ age=dflt;mapping=tex-text;"
 File: ElementsBIIIPI.png Graphic file (type bmp)
 <ElementsBIIIPI.png>
  [5]
-Underfull \hbox (badness 10000) in paragraph at lines 256--258
+Underfull \hbox (badness 10000) in paragraph at lines 283--285
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 259--261
+Underfull \hbox (badness 10000) in paragraph at lines 286--288
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 262--264
+Underfull \hbox (badness 10000) in paragraph at lines 289--291
 
  []
 
@@ -1140,7 +1151,7 @@ LaTeX Warning: There were undefined references.
 Package tablefootnote Info: Option "check" not given or "=false", therefore no 
 checking done.
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E5337EACB2908EB1E9DB9E9DC0CF4797;1038.
+(rerunfilecheck)             Checksum: 50B5BFDC5C7B35A21A9334BAAAAA71A5;1185.
 
 Package biblatex Warning: Please (re)run BibTeX on the file(s):
 (biblatex)                main
@@ -1151,13 +1162,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 22364 strings out of 467515
- 447473 string characters out of 5418766
- 1238477 words of memory out of 5000000
- 51458 multiletter control sequences out of 15000+600000
- 634229 words of font info for 106 fonts, out of 8000000 for 9000
+ 22390 strings out of 467515
+ 448071 string characters out of 5418766
+ 1238662 words of memory out of 5000000
+ 51483 multiletter control sequences out of 15000+600000
+ 634237 words of font info for 107 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 61i,11n,112p,2175b,4952s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 61i,11n,112p,2175b,4949s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Error -1073741819 (driver return code) generating output;
 file main.pdf may not be valid.

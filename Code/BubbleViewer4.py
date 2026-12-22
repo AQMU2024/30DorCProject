@@ -7,13 +7,13 @@ from regions import CircleSphericalSkyRegion, TextSkyRegion, RegionMeta
 from astropy.coordinates import Angle, SkyCoord, get_icrs_coordinates, offset_by
 import astropy.units as units
 import astropy.utils.data
+from astropy.convolution import Gaussian2DKernel, convolve
 
 import matplotlib.pyplot as plt
 import matplotlib.colors as clrs
 from matplotlib.ticker import (MultipleLocator, AutoMinorLocator)
 
 import os
-from ciao_contrib.smooth import *
 
 ev_file = "../Data/reproj_obs/merged_evt.fits" # Merged/event file
 im_file = "../Data/reproj_obs/merged_im.fits" # Image file for WCS
@@ -56,7 +56,8 @@ raw_im = ax.imshow(im_fits[0].data[0][0], origin='lower', cmap='hot',
 sm_fig = plt.figure(dpi=500)
 sm_ax = sm_fig.add_subplot(projection=coordsys, slices=('x','y',0,0))
 
-smooth_arr = gsmooth(im_fits[0].data[0][0], sigma=1)
+gauss_kernel = Gaussian2DKernel(3)
+smooth_arr = convolve(im_fits[0],gauss_kernel)
 sm_im = sm_ax.imshow(smooth_arr, origin='lower', cmap='hot',
                      norm=clrs.LogNorm(vmin=1))
 

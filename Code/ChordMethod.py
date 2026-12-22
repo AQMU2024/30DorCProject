@@ -1,3 +1,4 @@
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 import matplotlib.colors as clrs
 import matplotlib.pylab as pl
@@ -22,7 +23,9 @@ import warnings
 # Supress warnings 
 # (this program produces division by zero warnings but automatically takes care of them)
 warnings.filterwarnings("ignore")
-plots = False
+mpl.rcParams['hatch.linewidth'] = 0.6  # Change hatch linewidth.
+
+plots = True
 flux_plots = False
 
 
@@ -41,7 +44,7 @@ data = hdu.data[0][0]
 shape = data.shape # Find the shape of the data table.
 
 # Smooth the data with a gaussian kernel.
-gauss_kernel = Gaussian2DKernel(5)
+gauss_kernel = Gaussian2DKernel(2)
 smoothed_data = convolve(data,gauss_kernel)
 
 clean = True
@@ -391,20 +394,20 @@ def findBubbleEdge(peak_indices, values):
     return np.array([edge0_idx+1, edge1_idx-1]), noise_med
     
     
-N_trials = 0 # Number of heatmaps to sum to find a centre estimate.
-M_trials = 0 # Number of centre estimates to find.
+N_trials = 1 # Number of heatmaps to sum to find a centre estimate.
+M_trials = 1 # Number of centre estimates to find.
 for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
         
-        n_points = 75 #Number of points to draw chords between
+        n_points = 30 #Number of points to draw chords between
         
         x_arr = [] # Array to store x-coordinates of points.
         y_arr = [] # Array to store y-coordiantes of points.
         
         # Generate random points along the edge of the image
         for c in range(n_points):
-            side = np.random.randint(0,3) # Use (0,3) for no points on bottom edge.
+            side = np.random.randint(0,4) # Use (0,3) for no points on bottom edge.
             
             offset = 5
             # If a certain side is picked, pick a random coordinate along that side.
@@ -418,9 +421,16 @@ for b in range(M_trials):
                 case 2:
                     x = offset
                     y = np.random.randint(offset, shape[0] - offset)
+                    if y <= 200 - 2.5*50: # See ChordShadow.py
+                        x = np.nan
+                        y = np.nan
                 case 3:
                     y = offset
                     x = np.random.randint(offset, shape[1] - offset)
+                    if x <= 257 - 90: # See ChordShadow.py
+                        x = np.nan
+                        y = np.nan
+
                 
             x_arr.append(x)
             y_arr.append(y)
@@ -430,6 +440,7 @@ for b in range(M_trials):
         print(f"Points Generated ({t_points - t_start:.2f} seconds)")
         
         point_arr = np.array([x_arr, y_arr]).T # Point array as pixels
+        point_arr = point_arr[~np.isnan(point_arr[:,0])] # Remove points in the chord shadow.
         # Point array as Skycoords.
         sc_arr = [pixel_to_skycoord(x_pix, y_pix, wcs=wcs) for (x_pix, y_pix) in point_arr]
         
@@ -530,12 +541,20 @@ for b in range(M_trials):
             ax.set_ylabel('Dec (J2000)')
             ax.set_xlabel('RA (J2000)')
             ax.set_title("Random Chords on 30 Dor C SNR")
-            im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
+            im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='Greys_r')
             ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
             cbar = fig.colorbar(mappable=im, label="Counts")
             
             edge_points = np.array(edge_points)
-            ax.scatter(edge_points[:,0], edge_points[:,1], s=5, facecolor='None', edgecolor='w')
+            
+            shadow_width = 8
+            # Draw the chord shadow (See ChordShadow.py for values).
+            x_fill = np.linspace(0,257 - 90,100)
+            y_fill = np.linspace(0,shadow_width,100)
+            ax.fill_between(x_fill, 0, shadow_width, hatch='///////', facecolor='none', edgecolor='none',
+                            hatchcolor='r')
+            ax.fill_between(y_fill, 0, 200 - 2.5*50, hatch='///////', facecolor='none', edgecolor='none',
+                            hatchcolor='r')
             
         
             line_index = 0
@@ -673,11 +692,13 @@ Y = range(smoothed_data.shape[0])
 
 # Plot contours around the SNR.
 bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=10,
-            linewidths=0.3, levels=250)
+            linewidths=0.3, levels=750)
+#im = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
+#ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
 bax.set_aspect('equal')
 
 # SN 1987A has very dense contours, so denote what this is to prevent confusion.
-bax.text(s="SN 1987A", x=284, y=30, color='r', size=7, fontfamily='serif')
+bax.text(s="SN 1987A", x=285, y=30, color='r', size=7, fontfamily='serif')
     
 print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.") 
     
