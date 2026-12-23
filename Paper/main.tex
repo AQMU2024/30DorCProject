@@ -227,10 +227,11 @@ Some consideration must be given to the method by which chords are generated in 
 \begin{equation}
 	L = {{p}\choose{2}} = \frac{p(p-1)}{2}
 \end{equation} 
-Some lines will not pass through the SNR and, due to the disjointed nature of the remnant, some lines will not pass through twice. Computationally, it will be efficient to identify the pairs of points which will produce such lines and not connect them. For this reason, $\ell$ will actually serve as an upper limit for the actual number of lines generated $L^{\prime}$.
+Some lines will not pass through the SNR and, due to the disjointed nature of the remnant, some lines will not pass through twice. Computationally, it will be efficient to identify the pairs of points which will produce such lines and not connect them. For this reason, $L$ will actually serve as an upper limit for the actual number of lines generated $L^{\prime}$.
 \begin{equation}
 	L^{\prime} \leq \frac{p(p-1)}{2}
 \end{equation}
+The earliest stage at which unhelpful lines may be filtered out is during the generation of the end-points along the edge of the image. As illustrated in \figureautorefname~\ref{fig:chordshadow}, the absence of X-ray emission in the south-east of the SNR produces a region in which it's impossible for points to generate lines which cross the SNR twice. Such lines cannot become chords and so points should not be generated in this region.
 
 \begin{Figure}
 	\centering
@@ -239,6 +240,8 @@ Some lines will not pass through the SNR and, due to the disjointed nature of th
 	\label{fig:chordshadow}
 \end{Figure}
 
+\noindent
+Lines can now be drawn between all end-points. Practically, this is done using Regions\footnotemark, a coordinated package of Astropy \cite{astropy:2013}\cite{astropy:2018}\cite{astropy:2022} which allows for the creation and analysis of pixels covered by a defined region.\footnotetext{See \href{https://docs.astropy.org/projects/regions/en/stable/}{https://docs.astropy.org/projects/regions/en/stable/}.} Specifically, the type of region being used for these lines is a \texttt{SkyLineRegion}.
 \pagebreak
 \onecolumn
 \printbibliography

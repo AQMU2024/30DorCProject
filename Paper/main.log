@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.21)  22 DEC 2026 11:02
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.21)  23 DEC 2026 12:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -993,10 +993,22 @@ File: Chord_Shadow.png Graphic file (type bmp)
 <Chord_Shadow.png>
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 238.
+(caption)                particular \caption on input line 239.
 See the caption package documentation for explanation.
 
-[3] [4
+
+Overfull \hbox (0.90758pt too wide) in paragraph at lines 243--246
+\TU/ETBembo/m/n/10.95 tically, this is done using Regions[][][][][], a coordina
+ted pack-
+ []
+
+[3]
+Overfull \hbox (2.6415pt too wide) in paragraph at lines 248--248
+[]\TU/ETBembo/m/n/10.95 Astropy Collaboration et al. “The Astropy Project: Sust
+aining and Growing a Community-oriented Open-
+ []
+
+[4
 
 ]
 
@@ -1125,17 +1137,17 @@ age=dflt;mapping=tex-text;"
 File: ElementsBIIIPI.png Graphic file (type bmp)
 <ElementsBIIIPI.png>
  [5]
-Underfull \hbox (badness 10000) in paragraph at lines 283--285
-
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 286--288
 
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 289--291
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--294
 
  []
 
@@ -1162,13 +1174,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 22390 strings out of 467515
- 448071 string characters out of 5418766
- 1238662 words of memory out of 5000000
- 51483 multiletter control sequences out of 15000+600000
+ 22412 strings out of 467515
+ 448914 string characters out of 5418766
+ 1270938 words of memory out of 5000000
+ 51505 multiletter control sequences out of 15000+600000
  634237 words of font info for 107 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 61i,11n,112p,2175b,4949s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 61i,11n,112p,2175b,4954s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Error -1073741819 (driver return code) generating output;
 file main.pdf may not be valid.

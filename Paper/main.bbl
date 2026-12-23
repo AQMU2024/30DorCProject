@@ -852,5 +852,2013 @@
     \endverb
     \field{year}{888}
   \endentry
+
+  \entry{astropy:2013}{article}{}{}
+    \name{author}{45}{}{%
+      {{hash=A}{%
+         family={{Astropy Collaboration}},
+         familyi={A\bibinitperiod},
+      }}%
+      {{hash=RTP}{%
+         family={{Robitaille}},
+         familyi={R\bibinitperiod},
+         given={T.\bibnamedelima P.},
+         giveni={T\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=TEJ}{%
+         family={{Tollerud}},
+         familyi={T\bibinitperiod},
+         given={E.\bibnamedelima J.},
+         giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=GP}{%
+         family={{Greenfield}},
+         familyi={G\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={{Droettboom}},
+         familyi={D\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BE}{%
+         family={{Bray}},
+         familyi={B\bibinitperiod},
+         given={E.},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=AT}{%
+         family={{Aldcroft}},
+         familyi={A\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={{Davis}},
+         familyi={D\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=GA}{%
+         family={{Ginsburg}},
+         familyi={G\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=PAM}{%
+         family={{Price-Whelan}},
+         familyi={P\bibinitperiod},
+         given={A.\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=KWE}{%
+         family={{Kerzendorf}},
+         familyi={K\bibinitperiod},
+         given={W.\bibnamedelima E.},
+         giveni={W\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=CA}{%
+         family={{Conley}},
+         familyi={C\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CN}{%
+         family={{Crighton}},
+         familyi={C\bibinitperiod},
+         given={N.},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=BK}{%
+         family={{Barbary}},
+         familyi={B\bibinitperiod},
+         given={K.},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=MD}{%
+         family={{Muna}},
+         familyi={M\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=FH}{%
+         family={{Ferguson}},
+         familyi={F\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=GF}{%
+         family={{Grollier}},
+         familyi={G\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=PMM}{%
+         family={{Parikh}},
+         familyi={P\bibinitperiod},
+         given={M.\bibnamedelima M.},
+         giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=NPH}{%
+         family={{Nair}},
+         familyi={N\bibinitperiod},
+         given={P.\bibnamedelima H.},
+         giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=UHM}{%
+         family={{Unther}},
+         familyi={U\bibinitperiod},
+         given={H.\bibnamedelima M.},
+         giveni={H\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=DC}{%
+         family={{Deil}},
+         familyi={D\bibinitperiod},
+         given={C.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={{Woillez}},
+         familyi={W\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CS}{%
+         family={{Conseil}},
+         familyi={C\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=KR}{%
+         family={{Kramer}},
+         familyi={K\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TJEH}{%
+         family={{Turner}},
+         familyi={T\bibinitperiod},
+         given={J.\bibnamedelima E.\bibnamedelima H.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim
+  H\bibinitperiod},
+      }}%
+      {{hash=SL}{%
+         family={{Singer}},
+         familyi={S\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=FR}{%
+         family={{Fox}},
+         familyi={F\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=WBA}{%
+         family={{Weaver}},
+         familyi={W\bibinitperiod},
+         given={B.\bibnamedelima A.},
+         giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=ZV}{%
+         family={{Zabalza}},
+         familyi={Z\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=EZI}{%
+         family={{Edwards}},
+         familyi={E\bibinitperiod},
+         given={Z.\bibnamedelima I.},
+         giveni={Z\bibinitperiod\bibinitdelim I\bibinitperiod},
+      }}%
+      {{hash=AK}{%
+         family={{Azalee Bostroem}},
+         familyi={A\bibinitperiod},
+         given={K.},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=BDJ}{%
+         family={{Burke}},
+         familyi={B\bibinitperiod},
+         given={D.\bibnamedelima J.},
+         giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=CAR}{%
+         family={{Casey}},
+         familyi={C\bibinitperiod},
+         given={A.\bibnamedelima R.},
+         giveni={A\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=CSM}{%
+         family={{Crawford}},
+         familyi={C\bibinitperiod},
+         given={S.\bibnamedelima M.},
+         giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=DN}{%
+         family={{Dencheva}},
+         familyi={D\bibinitperiod},
+         given={N.},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=EJ}{%
+         family={{Ely}},
+         familyi={E\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=JT}{%
+         family={{Jenness}},
+         familyi={J\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=LK}{%
+         family={{Labrie}},
+         familyi={L\bibinitperiod},
+         given={K.},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=LPL}{%
+         family={{Lim}},
+         familyi={L\bibinitperiod},
+         given={P.\bibnamedelima L.},
+         giveni={P\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=PF}{%
+         family={{Pierfederici}},
+         familyi={P\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=PA}{%
+         family={{Pontzen}},
+         familyi={P\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=PA}{%
+         family={{Ptak}},
+         familyi={P\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=RB}{%
+         family={{Refsdal}},
+         familyi={R\bibinitperiod},
+         given={B.},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={{Servillat}},
+         familyi={S\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SO}{%
+         family={{Streicher}},
+         familyi={S\bibinitperiod},
+         given={O.},
+         giveni={O\bibinitperiod},
+      }}%
+    }
+    \keyw{methods: data analysis, methods: miscellaneous, virtual observatory
+  tools}
+    \strng{namehash}{A+1}
+  \strng{fullhash}{ARTPTEJGPDMBEATDMGAPAMKWECACNBKMDFHGFPMMNPHUHMDCWJCSKRTJEHSLFRWBAZVEZIAKBDJCARCSMDNEJJTLKLPLPFPAPARBSMSO1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1051/0004-6361/201322068
+    \endverb
+    \field{eid}{A33}
+    \field{pages}{A33}
+    \field{title}{{Astropy: A community Python package for astronomy}}
+    \field{volume}{558}
+    \field{journaltitle}{AAp}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{astro-ph.IM}
+    \field{year}{2013}
+  \endentry
+
+  \entry{astropy:2018}{article}{}{}
+    \name{author}{140}{}{%
+      {{hash=A}{%
+         family={{Astropy Collaboration}},
+         familyi={A\bibinitperiod},
+      }}%
+      {{hash=PAM}{%
+         family={{Price-Whelan}},
+         familyi={P\bibinitperiod},
+         given={A.\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=SBM}{%
+         family={{Sip{\H{o}}cz}},
+         familyi={S\bibinitperiod},
+         given={B.\bibnamedelima M.},
+         giveni={B\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=GHM}{%
+         family={{G{\"u}nther}},
+         familyi={G\bibinitperiod},
+         given={H.\bibnamedelima M.},
+         giveni={H\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=LPL}{%
+         family={{Lim}},
+         familyi={L\bibinitperiod},
+         given={P.\bibnamedelima L.},
+         giveni={P\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=CSM}{%
+         family={{Crawford}},
+         familyi={C\bibinitperiod},
+         given={S.\bibnamedelima M.},
+         giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=CS}{%
+         family={{Conseil}},
+         familyi={C\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SDL}{%
+         family={{Shupe}},
+         familyi={S\bibinitperiod},
+         given={D.\bibnamedelima L.},
+         giveni={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=CMW}{%
+         family={{Craig}},
+         familyi={C\bibinitperiod},
+         given={M.\bibnamedelima W.},
+         giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=DN}{%
+         family={{Dencheva}},
+         familyi={D\bibinitperiod},
+         given={N.},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=GA}{%
+         family={{Ginsburg}},
+         familyi={G\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=VJT}{%
+         family={{Vand erPlas}},
+         familyi={V\bibinitperiod},
+         given={J.\bibnamedelima T.},
+         giveni={J\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=BLD}{%
+         family={{Bradley}},
+         familyi={B\bibinitperiod},
+         given={L.\bibnamedelima D.},
+         giveni={L\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=PD}{%
+         family={{P{\'e}rez-Su{\'a}rez}},
+         familyi={P\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=dM}{%
+         family={{de Val-Borro}},
+         familyi={d\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=ATL}{%
+         family={{Aldcroft}},
+         familyi={A\bibinitperiod},
+         given={T.\bibnamedelima L.},
+         giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=CKL}{%
+         family={{Cruz}},
+         familyi={C\bibinitperiod},
+         given={K.\bibnamedelima L.},
+         giveni={K\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=RTP}{%
+         family={{Robitaille}},
+         familyi={R\bibinitperiod},
+         given={T.\bibnamedelima P.},
+         giveni={T\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=TEJ}{%
+         family={{Tollerud}},
+         familyi={T\bibinitperiod},
+         given={E.\bibnamedelima J.},
+         giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=AC}{%
+         family={{Ardelean}},
+         familyi={A\bibinitperiod},
+         given={C.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=BT}{%
+         family={{Babej}},
+         familyi={B\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=BYP}{%
+         family={{Bach}},
+         familyi={B\bibinitperiod},
+         given={Y.\bibnamedelima P.},
+         giveni={Y\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={{Bachetti}},
+         familyi={B\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BAV}{%
+         family={{Bakanov}},
+         familyi={B\bibinitperiod},
+         given={A.\bibnamedelima V.},
+         giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=BSP}{%
+         family={{Bamford}},
+         familyi={B\bibinitperiod},
+         given={S.\bibnamedelima P.},
+         giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=BG}{%
+         family={{Barentsen}},
+         familyi={B\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=BP}{%
+         family={{Barmby}},
+         familyi={B\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={{Baumbach}},
+         familyi={B\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=BKL}{%
+         family={{Berry}},
+         familyi={B\bibinitperiod},
+         given={K.\bibnamedelima L.},
+         giveni={K\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=BF}{%
+         family={{Biscani}},
+         familyi={B\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={{Boquien}},
+         familyi={B\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BKA}{%
+         family={{Bostroem}},
+         familyi={B\bibinitperiod},
+         given={K.\bibnamedelima A.},
+         giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=BLG}{%
+         family={{Bouma}},
+         familyi={B\bibinitperiod},
+         given={L.\bibnamedelima G.},
+         giveni={L\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+      {{hash=BGB}{%
+         family={{Brammer}},
+         familyi={B\bibinitperiod},
+         given={G.\bibnamedelima B.},
+         giveni={G\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=BEM}{%
+         family={{Bray}},
+         familyi={B\bibinitperiod},
+         given={E.\bibnamedelima M.},
+         giveni={E\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=BH}{%
+         family={{Breytenbach}},
+         familyi={B\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BH}{%
+         family={{Buddelmeijer}},
+         familyi={B\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BDJ}{%
+         family={{Burke}},
+         familyi={B\bibinitperiod},
+         given={D.\bibnamedelima J.},
+         giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=CG}{%
+         family={{Calderone}},
+         familyi={C\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=CJL}{%
+         family={{Cano Rodr{\'\i}guez}},
+         familyi={C\bibinitperiod},
+         given={J.\bibnamedelima L.},
+         giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={{Cara}},
+         familyi={C\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CJVM}{%
+         family={{Cardoso}},
+         familyi={C\bibinitperiod},
+         given={J.\bibnamedelima V.\bibnamedelima M.},
+         giveni={J\bibinitperiod\bibinitdelim V\bibinitperiod\bibinitdelim
+  M\bibinitperiod},
+      }}%
+      {{hash=CS}{%
+         family={{Cheedella}},
+         familyi={C\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=CY}{%
+         family={{Copin}},
+         familyi={C\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={{Corrales}},
+         familyi={C\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=CD}{%
+         family={{Crichton}},
+         familyi={C\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=DD}{%
+         family={{D'Avella}},
+         familyi={D\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=DC}{%
+         family={{Deil}},
+         familyi={D\bibinitperiod},
+         given={C.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=DE}{%
+         family={{Depagne}},
+         familyi={D\bibinitperiod},
+         given={{\'E}.},
+         giveni={{\'E}\bibinitperiod},
+      }}%
+      {{hash=DJP}{%
+         family={{Dietrich}},
+         familyi={D\bibinitperiod},
+         given={J.\bibnamedelima P.},
+         giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=DA}{%
+         family={{Donath}},
+         familyi={D\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={{Droettboom}},
+         familyi={D\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=EN}{%
+         family={{Earl}},
+         familyi={E\bibinitperiod},
+         given={N.},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=ET}{%
+         family={{Erben}},
+         familyi={E\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=FS}{%
+         family={{Fabbro}},
+         familyi={F\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=FLA}{%
+         family={{Ferreira}},
+         familyi={F\bibinitperiod},
+         given={L.\bibnamedelima A.},
+         giveni={L\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=FT}{%
+         family={{Finethy}},
+         familyi={F\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=FRT}{%
+         family={{Fox}},
+         familyi={F\bibinitperiod},
+         given={R.\bibnamedelima T.},
+         giveni={R\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=GLH}{%
+         family={{Garrison}},
+         familyi={G\bibinitperiod},
+         given={L.\bibnamedelima H.},
+         giveni={L\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=GSLJ}{%
+         family={{Gibbons}},
+         familyi={G\bibinitperiod},
+         given={S.\bibnamedelima L.\bibnamedelima J.},
+         giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim
+  J\bibinitperiod},
+      }}%
+      {{hash=GDA}{%
+         family={{Goldstein}},
+         familyi={G\bibinitperiod},
+         given={D.\bibnamedelima A.},
+         giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={{Gommers}},
+         familyi={G\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=GJP}{%
+         family={{Greco}},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima P.},
+         giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=GP}{%
+         family={{Greenfield}},
+         familyi={G\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=GAM}{%
+         family={{Groener}},
+         familyi={G\bibinitperiod},
+         given={A.\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=GF}{%
+         family={{Grollier}},
+         familyi={G\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=HA}{%
+         family={{Hagen}},
+         familyi={H\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HP}{%
+         family={{Hirst}},
+         familyi={H\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=HD}{%
+         family={{Homeier}},
+         familyi={H\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=HAJ}{%
+         family={{Horton}},
+         familyi={H\bibinitperiod},
+         given={A.\bibnamedelima J.},
+         giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=HG}{%
+         family={{Hosseinzadeh}},
+         familyi={H\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=HL}{%
+         family={{Hu}},
+         familyi={H\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=HJS}{%
+         family={{Hunkeler}},
+         familyi={H\bibinitperiod},
+         given={J.\bibnamedelima S.},
+         giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=IZ}{%
+         family={{Ivezi{\'c}}},
+         familyi={I\bibinitperiod},
+         given={{\v{Z}}.},
+         giveni={{\v{Z}}\bibinitperiod},
+      }}%
+      {{hash=JA}{%
+         family={{Jain}},
+         familyi={J\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=JT}{%
+         family={{Jenness}},
+         familyi={J\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=KG}{%
+         family={{Kanarek}},
+         familyi={K\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=KS}{%
+         family={{Kendrew}},
+         familyi={K\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=KNS}{%
+         family={{Kern}},
+         familyi={K\bibinitperiod},
+         given={N.\bibnamedelima S.},
+         giveni={N\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=KWE}{%
+         family={{Kerzendorf}},
+         familyi={K\bibinitperiod},
+         given={W.\bibnamedelima E.},
+         giveni={W\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=KA}{%
+         family={{Khvalko}},
+         familyi={K\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=KJ}{%
+         family={{King}},
+         familyi={K\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=KD}{%
+         family={{Kirkby}},
+         familyi={K\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=KAM}{%
+         family={{Kulkarni}},
+         familyi={K\bibinitperiod},
+         given={A.\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=KA}{%
+         family={{Kumar}},
+         familyi={K\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LA}{%
+         family={{Lee}},
+         familyi={L\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LD}{%
+         family={{Lenz}},
+         familyi={L\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=LSP}{%
+         family={{Littlefair}},
+         familyi={L\bibinitperiod},
+         given={S.\bibnamedelima P.},
+         giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=MZ}{%
+         family={{Ma}},
+         familyi={M\bibinitperiod},
+         given={Z.},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=MDM}{%
+         family={{Macleod}},
+         familyi={M\bibinitperiod},
+         given={D.\bibnamedelima M.},
+         giveni={D\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={{Mastropietro}},
+         familyi={M\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MC}{%
+         family={{McCully}},
+         familyi={M\bibinitperiod},
+         given={C.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MS}{%
+         family={{Montagnac}},
+         familyi={M\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=MBM}{%
+         family={{Morris}},
+         familyi={M\bibinitperiod},
+         given={B.\bibnamedelima M.},
+         giveni={B\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={{Mueller}},
+         familyi={M\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MSJ}{%
+         family={{Mumford}},
+         familyi={M\bibinitperiod},
+         given={S.\bibnamedelima J.},
+         giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=MD}{%
+         family={{Muna}},
+         familyi={M\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=MNA}{%
+         family={{Murphy}},
+         familyi={M\bibinitperiod},
+         given={N.\bibnamedelima A.},
+         giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=NS}{%
+         family={{Nelson}},
+         familyi={N\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=NGH}{%
+         family={{Nguyen}},
+         familyi={N\bibinitperiod},
+         given={G.\bibnamedelima H.},
+         giveni={G\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=NJP}{%
+         family={{Ninan}},
+         familyi={N\bibinitperiod},
+         given={J.\bibnamedelima P.},
+         giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=NM}{%
+         family={{N{\"o}the}},
+         familyi={N\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=OS}{%
+         family={{Ogaz}},
+         familyi={O\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=OS}{%
+         family={{Oh}},
+         familyi={O\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PJK}{%
+         family={{Parejko}},
+         familyi={P\bibinitperiod},
+         given={J.\bibnamedelima K.},
+         giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=PN}{%
+         family={{Parley}},
+         familyi={P\bibinitperiod},
+         given={N.},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=PS}{%
+         family={{Pascual}},
+         familyi={P\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PR}{%
+         family={{Patil}},
+         familyi={P\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=PAA}{%
+         family={{Patil}},
+         familyi={P\bibinitperiod},
+         given={A.\bibnamedelima A.},
+         giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=PAL}{%
+         family={{Plunkett}},
+         familyi={P\bibinitperiod},
+         given={A.\bibnamedelima L.},
+         giveni={A\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=PJX}{%
+         family={{Prochaska}},
+         familyi={P\bibinitperiod},
+         given={J.\bibnamedelima X.},
+         giveni={J\bibinitperiod\bibinitdelim X\bibinitperiod},
+      }}%
+      {{hash=RT}{%
+         family={{Rastogi}},
+         familyi={R\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=RV}{%
+         family={{Reddy Janga}},
+         familyi={R\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Sabater}},
+         familyi={S\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={{Sakurikar}},
+         familyi={S\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={{Seifert}},
+         familyi={S\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SLE}{%
+         family={{Sherbert}},
+         familyi={S\bibinitperiod},
+         given={L.\bibnamedelima E.},
+         giveni={L\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=SH}{%
+         family={{Sherwood-Taylor}},
+         familyi={S\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=SAY}{%
+         family={{Shih}},
+         familyi={S\bibinitperiod},
+         given={A.\bibnamedelima Y.},
+         giveni={A\bibinitperiod\bibinitdelim Y\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Sick}},
+         familyi={S\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SMT}{%
+         family={{Silbiger}},
+         familyi={S\bibinitperiod},
+         given={M.\bibnamedelima T.},
+         giveni={M\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={{Singanamalla}},
+         familyi={S\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SLP}{%
+         family={{Singer}},
+         familyi={S\bibinitperiod},
+         given={L.\bibnamedelima P.},
+         giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=SPH}{%
+         family={{Sladen}},
+         familyi={S\bibinitperiod},
+         given={P.\bibnamedelima H.},
+         giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=SKA}{%
+         family={{Sooley}},
+         familyi={S\bibinitperiod},
+         given={K.\bibnamedelima A.},
+         giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={{Sornarajah}},
+         familyi={S\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SO}{%
+         family={{Streicher}},
+         familyi={S\bibinitperiod},
+         given={O.},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=TP}{%
+         family={{Teuben}},
+         familyi={T\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=TSW}{%
+         family={{Thomas}},
+         familyi={T\bibinitperiod},
+         given={S.\bibnamedelima W.},
+         giveni={S\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=TGR}{%
+         family={{Tremblay}},
+         familyi={T\bibinitperiod},
+         given={G.\bibnamedelima R.},
+         giveni={G\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=TJEH}{%
+         family={{Turner}},
+         familyi={T\bibinitperiod},
+         given={J.\bibnamedelima E.\bibnamedelima H.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim
+  H\bibinitperiod},
+      }}%
+      {{hash=TV}{%
+         family={{Terr{\'o}n}},
+         familyi={T\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=vMH}{%
+         family={{van Kerkwijk}},
+         familyi={v\bibinitperiod},
+         given={M.\bibnamedelima H.},
+         giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=dA}{%
+         family={{de la Vega}},
+         familyi={d\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=WLL}{%
+         family={{Watkins}},
+         familyi={W\bibinitperiod},
+         given={L.\bibnamedelima L.},
+         giveni={L\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=WBA}{%
+         family={{Weaver}},
+         familyi={W\bibinitperiod},
+         given={B.\bibnamedelima A.},
+         giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=WJB}{%
+         family={{Whitmore}},
+         familyi={W\bibinitperiod},
+         given={J.\bibnamedelima B.},
+         giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={{Woillez}},
+         familyi={W\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=ZV}{%
+         family={{Zabalza}},
+         familyi={Z\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=A}{%
+         family={{Astropy Contributors}},
+         familyi={A\bibinitperiod},
+      }}%
+    }
+    \keyw{methods: data analysis, methods: miscellaneous, methods: statistical,
+  reference systems, Astrophysics - Instrumentation and Methods for
+  Astrophysics}
+    \strng{namehash}{A+1}
+  \strng{fullhash}{APAMSBMGHMLPLCSMCSSDLCMWDNGAVJTBLDPDdMATLCKLRTPTEJACBTBYPBMBAVBSPBGBPBABKLBFBMBKABLGBGBBEMBHBHBDJCGCJLCMCJVMCSCYCLCDDDDCDEDJPDADMENETFSFLAFTFRTGLHGSLJGDAGRGJPGPGAMGFHAHPHDHAJHGHLHJSIZJAJTKGKSKNSKWEKAKJKDKAMKALALDLSPMZMDMMMMCMSMBMMMMSJMDMNANSNGHNJPNMOSOSPJKPNPSPRPAAPALPJXRTRVSJSPSMSLESHSAYSJSMTSSSLPSPHSKASSSOTPTSWTGRTJEHTVvMHdAWLLWBAWJBWJZVA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.3847/1538-3881/aabc4f
+    \endverb
+    \field{eid}{123}
+    \verb{eprint}
+    \verb 1801.02634
+    \endverb
+    \field{number}{3}
+    \field{pages}{123}
+    \field{title}{{The Astropy Project: Building an Open-science Project and
+  Status of the v2.0 Core Package}}
+    \field{volume}{156}
+    \field{journaltitle}{ApJ}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{astro-ph.IM}
+    \field{year}{2018}
+  \endentry
+
+  \entry{astropy:2022}{article}{}{}
+    \name{author}{137}{}{%
+      {{hash=A}{%
+         family={{Astropy Collaboration}},
+         familyi={A\bibinitperiod},
+      }}%
+      {{hash=PAM}{%
+         family={{Price-Whelan}},
+         familyi={P\bibinitperiod},
+         given={Adrian\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=LPL}{%
+         family={{Lim}},
+         familyi={L\bibinitperiod},
+         given={Pey\bibnamedelima Lian},
+         giveni={P\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=EN}{%
+         family={{Earl}},
+         familyi={E\bibinitperiod},
+         given={Nicholas},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={{Starkman}},
+         familyi={S\bibinitperiod},
+         given={Nathaniel},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=BL}{%
+         family={{Bradley}},
+         familyi={B\bibinitperiod},
+         given={Larry},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SDL}{%
+         family={{Shupe}},
+         familyi={S\bibinitperiod},
+         given={David\bibnamedelima L.},
+         giveni={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=PAA}{%
+         family={{Patil}},
+         familyi={P\bibinitperiod},
+         given={Aarya\bibnamedelima A.},
+         giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={{Corrales}},
+         familyi={C\bibinitperiod},
+         given={Lia},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=BCE}{%
+         family={{Brasseur}},
+         familyi={B\bibinitperiod},
+         given={C.\bibnamedelima E.},
+         giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=NM}{%
+         family={{N{\"{o}}the}},
+         familyi={N\bibinitperiod},
+         given={Maximilian},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=DA}{%
+         family={{Donath}},
+         familyi={D\bibinitperiod},
+         given={Axel},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=TE}{%
+         family={{Tollerud}},
+         familyi={T\bibinitperiod},
+         given={Erik},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=MBM}{%
+         family={{Morris}},
+         familyi={M\bibinitperiod},
+         given={Brett\bibnamedelima M.},
+         giveni={B\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=GA}{%
+         family={{Ginsburg}},
+         familyi={G\bibinitperiod},
+         given={Adam},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=VE}{%
+         family={{Vaher}},
+         familyi={V\bibinitperiod},
+         given={Eero},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=WBA}{%
+         family={{Weaver}},
+         familyi={W\bibinitperiod},
+         given={Benjamin\bibnamedelima A.},
+         giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={{Tocknell}},
+         familyi={T\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=JW}{%
+         family={{Jamieson}},
+         familyi={J\bibinitperiod},
+         given={William},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=vMH}{%
+         family={{van Kerkwijk}},
+         familyi={v\bibinitperiod},
+         given={Marten\bibnamedelima H.},
+         giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=RTP}{%
+         family={{Robitaille}},
+         familyi={R\bibinitperiod},
+         given={Thomas\bibnamedelima P.},
+         giveni={T\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=MB}{%
+         family={{Merry}},
+         familyi={M\bibinitperiod},
+         given={Bruce},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={{Bachetti}},
+         familyi={B\bibinitperiod},
+         given={Matteo},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=GHM}{%
+         family={{G{\"{u}}nther}},
+         familyi={G\bibinitperiod},
+         given={H.\bibnamedelima Moritz},
+         giveni={H\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=ATL}{%
+         family={{Aldcroft}},
+         familyi={A\bibinitperiod},
+         given={Thomas\bibnamedelima L.},
+         giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=AJA}{%
+         family={{Alvarado-Montes}},
+         familyi={A\bibinitperiod},
+         given={Jaime\bibnamedelima A.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=AAM}{%
+         family={{Archibald}},
+         familyi={A\bibinitperiod},
+         given={Anne\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={{B{\'{o}}di}},
+         familyi={B\bibinitperiod},
+         given={Attila},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={{Bapat}},
+         familyi={B\bibinitperiod},
+         given={Shreyas},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=BG}{%
+         family={{Barentsen}},
+         familyi={B\bibinitperiod},
+         given={Geert},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=BJ}{%
+         family={{Baz{\'{a}}n}},
+         familyi={B\bibinitperiod},
+         given={Juanjo},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={{Biswas}},
+         familyi={B\bibinitperiod},
+         given={Manish},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={{Boquien}},
+         familyi={B\bibinitperiod},
+         given={M{\'{e}}d{\'{e}}ric},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BDJ}{%
+         family={{Burke}},
+         familyi={B\bibinitperiod},
+         given={D.\bibnamedelima J.},
+         giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=CD}{%
+         family={{Cara}},
+         familyi={C\bibinitperiod},
+         given={Daria},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={{Cara}},
+         familyi={C\bibinitperiod},
+         given={Mihai},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CKE}{%
+         family={{Conroy}},
+         familyi={C\bibinitperiod},
+         given={Kyle\bibnamedelima E.},
+         giveni={K\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=CS}{%
+         family={{Conseil}},
+         familyi={C\bibinitperiod},
+         given={Simon},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=CMW}{%
+         family={{Craig}},
+         familyi={C\bibinitperiod},
+         given={Matthew\bibnamedelima W.},
+         giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=CRM}{%
+         family={{Cross}},
+         familyi={C\bibinitperiod},
+         given={Robert\bibnamedelima M.},
+         giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=CKL}{%
+         family={{Cruz}},
+         familyi={C\bibinitperiod},
+         given={Kelle\bibnamedelima L.},
+         giveni={K\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=DF}{%
+         family={{D'Eugenio}},
+         familyi={D\bibinitperiod},
+         given={Francesco},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=DN}{%
+         family={{Dencheva}},
+         familyi={D\bibinitperiod},
+         given={Nadia},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=DHAR}{%
+         family={{Devillepoix}},
+         familyi={D\bibinitperiod},
+         given={Hadrien A.\bibnamedelima R.},
+         giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  R\bibinitperiod},
+      }}%
+      {{hash=DJP}{%
+         family={{Dietrich}},
+         familyi={D\bibinitperiod},
+         given={J{\"{o}}rg\bibnamedelima P.},
+         giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=EAD}{%
+         family={{Eigenbrot}},
+         familyi={E\bibinitperiod},
+         given={Arthur\bibnamedelima Davis},
+         giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=ET}{%
+         family={{Erben}},
+         familyi={E\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=FL}{%
+         family={{Ferreira}},
+         familyi={F\bibinitperiod},
+         given={Leonardo},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=FD}{%
+         family={{Foreman-Mackey}},
+         familyi={F\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=FR}{%
+         family={{Fox}},
+         familyi={F\bibinitperiod},
+         given={Ryan},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=FN}{%
+         family={{Freij}},
+         familyi={F\bibinitperiod},
+         given={Nabil},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={{Garg}},
+         familyi={G\bibinitperiod},
+         given={Suyog},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={{Geda}},
+         familyi={G\bibinitperiod},
+         given={Robel},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=GL}{%
+         family={{Glattly}},
+         familyi={G\bibinitperiod},
+         given={Lauren},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=GY}{%
+         family={{Gondhalekar}},
+         familyi={G\bibinitperiod},
+         given={Yash},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=GKD}{%
+         family={{Gordon}},
+         familyi={G\bibinitperiod},
+         given={Karl\bibnamedelima D.},
+         giveni={K\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=GD}{%
+         family={{Grant}},
+         familyi={G\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=GP}{%
+         family={{Greenfield}},
+         familyi={G\bibinitperiod},
+         given={Perry},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=GAM}{%
+         family={{Groener}},
+         familyi={G\bibinitperiod},
+         given={Austen\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={{Guest}},
+         familyi={G\bibinitperiod},
+         given={Steve},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={{Gurovich}},
+         familyi={G\bibinitperiod},
+         given={Sebastian},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HR}{%
+         family={{Handberg}},
+         familyi={H\bibinitperiod},
+         given={Rasmus},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=HA}{%
+         family={{Hart}},
+         familyi={H\bibinitperiod},
+         given={Akeem},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HZ}{%
+         family={{Hatfield-Dodds}},
+         familyi={H\bibinitperiod},
+         given={Zac},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=HD}{%
+         family={{Homeier}},
+         familyi={H\bibinitperiod},
+         given={Derek},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=HG}{%
+         family={{Hosseinzadeh}},
+         familyi={H\bibinitperiod},
+         given={Griffin},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=JT}{%
+         family={{Jenness}},
+         familyi={J\bibinitperiod},
+         given={Tim},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=JCK}{%
+         family={{Jones}},
+         familyi={J\bibinitperiod},
+         given={Craig\bibnamedelima K.},
+         giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=JP}{%
+         family={{Joseph}},
+         familyi={J\bibinitperiod},
+         given={Prajwel},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=KJB}{%
+         family={{Kalmbach}},
+         familyi={K\bibinitperiod},
+         given={J.\bibnamedelima Bryce},
+         giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=KE}{%
+         family={{Karamehmetoglu}},
+         familyi={K\bibinitperiod},
+         given={Emir},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=KM}{%
+         family={{Ka{l}uszy{\'{n}}ski}},
+         familyi={K\bibinitperiod},
+         given={Miko{l}aj},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=KMSP}{%
+         family={{Kelley}},
+         familyi={K\bibinitperiod},
+         given={Michael S.\bibnamedelima P.},
+         giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim
+  P\bibinitperiod},
+      }}%
+      {{hash=KN}{%
+         family={{Kern}},
+         familyi={K\bibinitperiod},
+         given={Nicholas},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=KWE}{%
+         family={{Kerzendorf}},
+         familyi={K\bibinitperiod},
+         given={Wolfgang\bibnamedelima E.},
+         giveni={W\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=KEW}{%
+         family={{Koch}},
+         familyi={K\bibinitperiod},
+         given={Eric\bibnamedelima W.},
+         giveni={E\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=KS}{%
+         family={{Kulumani}},
+         familyi={K\bibinitperiod},
+         given={Shankar},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=LA}{%
+         family={{Lee}},
+         familyi={L\bibinitperiod},
+         given={Antony},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={{Ly}},
+         familyi={L\bibinitperiod},
+         given={Chun},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MZ}{%
+         family={{Ma}},
+         familyi={M\bibinitperiod},
+         given={Zhiyuan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=MC}{%
+         family={{MacBride}},
+         familyi={M\bibinitperiod},
+         given={Conor},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MJM}{%
+         family={{Maljaars}},
+         familyi={M\bibinitperiod},
+         given={Jakob\bibnamedelima M.},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=MD}{%
+         family={{Muna}},
+         familyi={M\bibinitperiod},
+         given={Demitri},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=MNA}{%
+         family={{Murphy}},
+         familyi={M\bibinitperiod},
+         given={N.\bibnamedelima A.},
+         giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=NH}{%
+         family={{Norman}},
+         familyi={N\bibinitperiod},
+         given={Henrik},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=OR}{%
+         family={{O'Steen}},
+         familyi={O\bibinitperiod},
+         given={Richard},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=OKA}{%
+         family={{Oman}},
+         familyi={O\bibinitperiod},
+         given={Kyle\bibnamedelima A.},
+         giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=PC}{%
+         family={{Pacifici}},
+         familyi={P\bibinitperiod},
+         given={Camilla},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=PS}{%
+         family={{Pascual}},
+         familyi={P\bibinitperiod},
+         given={Sergio},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={{Pascual-Granado}},
+         familyi={P\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=PRR}{%
+         family={{Patil}},
+         familyi={P\bibinitperiod},
+         given={Rohit\bibnamedelima R.},
+         giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=PGI}{%
+         family={{Perren}},
+         familyi={P\bibinitperiod},
+         given={Gabriel\bibnamedelima I.},
+         giveni={G\bibinitperiod\bibinitdelim I\bibinitperiod},
+      }}%
+      {{hash=PTE}{%
+         family={{Pickering}},
+         familyi={P\bibinitperiod},
+         given={Timothy\bibnamedelima E.},
+         giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=RT}{%
+         family={{Rastogi}},
+         familyi={R\bibinitperiod},
+         given={Tanuj},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=RBR}{%
+         family={{Roulston}},
+         familyi={R\bibinitperiod},
+         given={Benjamin\bibnamedelima R.},
+         giveni={B\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=RDF}{%
+         family={{Ryan}},
+         familyi={R\bibinitperiod},
+         given={Daniel\bibnamedelima F.},
+         giveni={D\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=RES}{%
+         family={{Rykoff}},
+         familyi={R\bibinitperiod},
+         given={Eli\bibnamedelima S.},
+         giveni={E\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Sabater}},
+         familyi={S\bibinitperiod},
+         given={Jose},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={{Sakurikar}},
+         familyi={S\bibinitperiod},
+         given={Parikshit},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Salgado}},
+         familyi={S\bibinitperiod},
+         given={Jes{\'{u}}s},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={{Sanghi}},
+         familyi={S\bibinitperiod},
+         given={Aniket},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={{Saunders}},
+         familyi={S\bibinitperiod},
+         given={Nicholas},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=SV}{%
+         family={{Savchenko}},
+         familyi={S\bibinitperiod},
+         given={Volodymyr},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=SL}{%
+         family={{Schwardt}},
+         familyi={S\bibinitperiod},
+         given={Ludwig},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={{Seifert-Eckert}},
+         familyi={S\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SAY}{%
+         family={{Shih}},
+         familyi={S\bibinitperiod},
+         given={Albert\bibnamedelima Y.},
+         giveni={A\bibinitperiod\bibinitdelim Y\bibinitperiod},
+      }}%
+      {{hash=JAS}{%
+         family={{Jain}},
+         familyi={J\bibinitperiod},
+         given={Anany\bibnamedelima Shrey},
+         giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=SG}{%
+         family={{Shukla}},
+         familyi={S\bibinitperiod},
+         given={Gyanendra},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Sick}},
+         familyi={S\bibinitperiod},
+         given={Jonathan},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SC}{%
+         family={{Simpson}},
+         familyi={S\bibinitperiod},
+         given={Chris},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={{Singanamalla}},
+         familyi={S\bibinitperiod},
+         given={Sudheesh},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SLP}{%
+         family={{Singer}},
+         familyi={S\bibinitperiod},
+         given={Leo\bibnamedelima P.},
+         giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Singhal}},
+         familyi={S\bibinitperiod},
+         given={Jaladh},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={{Sinha}},
+         familyi={S\bibinitperiod},
+         given={Manodeep},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SBM}{%
+         family={{Sip{\H{o}}cz}},
+         familyi={S\bibinitperiod},
+         given={Brigitta\bibnamedelima M.},
+         giveni={B\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=SLR}{%
+         family={{Spitler}},
+         familyi={S\bibinitperiod},
+         given={Lee\bibnamedelima R.},
+         giveni={L\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=SD}{%
+         family={{Stansby}},
+         familyi={S\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=SO}{%
+         family={{Streicher}},
+         familyi={S\bibinitperiod},
+         given={Ole},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={{Sumak}},
+         familyi={S\bibinitperiod},
+         given={Jani},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SJD}{%
+         family={{Swinbank}},
+         familyi={S\bibinitperiod},
+         given={John\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=TDS}{%
+         family={{Taranu}},
+         familyi={T\bibinitperiod},
+         given={Dan\bibnamedelima S.},
+         giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=TN}{%
+         family={{Tewary}},
+         familyi={T\bibinitperiod},
+         given={Nikita},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=TGR}{%
+         family={{Tremblay}},
+         familyi={T\bibinitperiod},
+         given={Grant\bibnamedelima R.},
+         giveni={G\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=VMd}{%
+         family={{Val-Borro}},
+         familyi={V\bibinitperiod},
+         given={Miguel\bibnamedelima de},
+         giveni={M\bibinitperiod\bibinitdelim d\bibinitperiod},
+      }}%
+      {{hash=VSJ}{%
+         family={{Van Kooten}},
+         familyi={V\bibinitperiod},
+         given={Samuel\bibnamedelima J.},
+         giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=VZ}{%
+         family={{Vasovi{\'{c}}}},
+         familyi={V\bibinitperiod},
+         given={Zlatan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=VS}{%
+         family={{Verma}},
+         familyi={V\bibinitperiod},
+         given={Shresth},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=dJV}{%
+         family={{de Miranda Cardoso}},
+         familyi={d\bibinitperiod},
+         given={Jos{\'{e}}\bibnamedelima Vin{\'{i}}cius},
+         giveni={J\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=WPKG}{%
+         family={{Williams}},
+         familyi={W\bibinitperiod},
+         given={Peter K.\bibnamedelima G.},
+         giveni={P\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim
+  G\bibinitperiod},
+      }}%
+      {{hash=WTJ}{%
+         family={{Wilson}},
+         familyi={W\bibinitperiod},
+         given={Tom\bibnamedelima J.},
+         giveni={T\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=WB}{%
+         family={{Winkel}},
+         familyi={W\bibinitperiod},
+         given={Benjamin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=WWM}{%
+         family={{Wood-Vasey}},
+         familyi={W\bibinitperiod},
+         given={W.\bibnamedelima M.},
+         giveni={W\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=XR}{%
+         family={{Xue}},
+         familyi={X\bibinitperiod},
+         given={Rui},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=YP}{%
+         family={{Yoachim}},
+         familyi={Y\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZC}{%
+         family={{Zhang}},
+         familyi={Z\bibinitperiod},
+         given={Chen},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=ZA}{%
+         family={{Zonca}},
+         familyi={Z\bibinitperiod},
+         given={Andrea},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=A}{%
+         family={{Astropy Project Contributors}},
+         familyi={A\bibinitperiod},
+      }}%
+    }
+    \keyw{Astronomy software, Open source software, Astronomy data analysis,
+  1855, 1866, 1858, Astrophysics - Instrumentation and Methods for
+  Astrophysics}
+    \strng{namehash}{A+1}
+  \strng{fullhash}{APAMLPLENSNBLSDLPAACLBCENMDATEMBMGAVEWBATJJWvMHRTPMBBMGHMATLAJAAAMBABSBGBJBMBMBDJCDCMCKECSCMWCRMCKLDFDNDHARDJPEADETFLFDFRFNGSGRGLGYGKDGDGPGAMGSGSHRHAHZHDHGJTJCKJPKJBKEKMKMSPKNKWEKEWKSLALCMZMCMJMMDMNANHOROKAPCPSPJPRRPGIPTERTRBRRDFRESSJSPSJSASNSVSLSMSAYJASSGSJSCSSSLPSJSMSBMSLRSDSOSJSJDTDSTNTGRVMdVSJVZVSdJVWPKGWTJWBWWMXRYPZCZAA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.3847/1538-4357/ac7c74
+    \endverb
+    \field{eid}{167}
+    \verb{eprint}
+    \verb 2206.14220
+    \endverb
+    \field{number}{2}
+    \field{pages}{167}
+    \field{title}{{The Astropy Project: Sustaining and Growing a
+  Community-oriented Open-source Project and the Latest Major Release (v5.0) of
+  the Core Package}}
+    \field{volume}{935}
+    \field{journaltitle}{ApJ}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{astro-ph.IM}
+    \field{year}{2022}
+  \endentry
 \enddatalist
 \endinput
