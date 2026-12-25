@@ -240,8 +240,17 @@ The earliest stage at which unhelpful lines may be filtered out is during the ge
 	\label{fig:chordshadow}
 \end{Figure}
 
+Points which lie on the same edge should also not be joined with a line segment, as such segments cannot pass through the SNR due to the framing of the image.
+
 \noindent
 Lines can now be drawn between all end-points. Practically, this is done using Regions\footnotemark, a coordinated package of Astropy \cite{astropy:2013}\cite{astropy:2018}\cite{astropy:2022} which allows for the creation and analysis of pixels covered by a defined region.\footnotetext{See \href{https://docs.astropy.org/projects/regions/en/stable/}{https://docs.astropy.org/projects/regions/en/stable/}.} Specifically, the type of region being used for these lines is a \texttt{SkyLineRegion}.
+
+\subsection{Circumference Detection}
+In general, line segments can extent between any two points. A chord is a special type of line segment which must begin and end on the same curve, a circle in this case. It is necessary to turn the line segments which have been generated into chords across the image of the SNR. The points at which the generated lines cross the SNR must be found, these will form the end-points for a given chord. 
+
+Each line is partitioned into $N$ evenly-spaced and indexed points, and the pixel value below each point is recorded. The pixel value can then be plotted against the point index.
+
+
 \pagebreak
 \onecolumn
 \printbibliography
