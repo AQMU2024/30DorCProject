@@ -246,10 +246,14 @@ Points which lie on the same edge should also not be joined with a line segment,
 Lines can now be drawn between all end-points. Practically, this is done using Regions\footnotemark, a coordinated package of Astropy \cite{astropy:2013}\cite{astropy:2018}\cite{astropy:2022} which allows for the creation and analysis of pixels covered by a defined region.\footnotetext{See \href{https://docs.astropy.org/projects/regions/en/stable/}{https://docs.astropy.org/projects/regions/en/stable/}.} Specifically, the type of region being used for these lines is a \texttt{SkyLineRegion}.
 
 \subsection{Circumference Detection}
-In general, line segments can extent between any two points. A chord is a special type of line segment which must begin and end on the same curve, a circle in this case. It is necessary to turn the line segments which have been generated into chords across the image of the SNR. The points at which the generated lines cross the SNR must be found, these will form the end-points for a given chord. 
+In general, line segments can extend between any two points. A chord is a special type of line segment which must begin and end on the same curve, a circle in this case. It is necessary to turn the line segments into chords across the image of the SNR. The points at which lines cross the SNR must be found, these will form the end-points for a given chord. Fix this \comment{Fix this phrasing.}
 
-Each line is partitioned into $N$ evenly-spaced and indexed points, and the pixel value below each point is recorded. The pixel value can then be plotted against the point index.
-
+Each line is partitioned into $N$ evenly-spaced points, each given an index. The pixel value below each point can then be plotted against the point's index. If a line passes through the image of the SNR twice, two prominences should be observed in this plot. A peak-finding algorithm can then be used to find which point indices these peaks exist at. In actuality, it is the bleeding-edge of the SNR which should define the "circumference". So, after a peak is found, steps are taken down the prominence until the pixel value drops below the noise floor. The edge of the SNR is then at the point index one before this step. It is then simple to find which pixel index is exactly halfway between the two points on the circumference. An example of the output of this process can be seen in \figureautorefname~\ref{fig:circumferencedetection}.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1\linewidth]{Circumference_Detection}
+	\caption{The counts per pixel across a chord with uncertainty denoted in grey. The predicted edge of the remnant is marked by black triangles. The bisection point is marked by an inverted triangle.}
+\end{figure}
 
 \pagebreak
 \onecolumn
