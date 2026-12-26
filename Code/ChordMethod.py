@@ -26,7 +26,7 @@ warnings.filterwarnings("ignore")
 mpl.rcParams['hatch.linewidth'] = 0.6  # Change hatch linewidth.
 
 plots = True
-flux_plots = False
+flux_plots = True
 
 
 # Import and open the fits file.
@@ -44,7 +44,7 @@ data = hdu.data[0][0]
 shape = data.shape # Find the shape of the data table.
 
 # Smooth the data with a gaussian kernel.
-gauss_kernel = Gaussian2DKernel(2)
+gauss_kernel = Gaussian2DKernel(3)
 smoothed_data = convolve(data,gauss_kernel)
 
 clean = True
@@ -400,7 +400,7 @@ for b in range(M_trials):
     for a in range(N_trials):
         t_start = time.time() # Get the start time
         
-        n_points = 30 #Number of points to draw chords between
+        n_points = 2 #Number of points to draw chords between
         
         x_arr = [] # Array to store x-coordinates of points.
         y_arr = [] # Array to store y-coordiantes of points.
@@ -479,7 +479,7 @@ for b in range(M_trials):
         edge_points = []
         for line in lines: # For every chord...
             # evaluate a number of pixels along that chord and get its quality.
-            points, values, quality = lineToPoints(smoothed_data, line, 100, min_thresh=1.5)
+            points, values, quality = lineToPoints(smoothed_data, line, 200, min_thresh=1.5)
             line_points.append(points) # Save the line as a set of points.
 
             if quality != 0: # Delete low-quality chords.
@@ -490,7 +490,8 @@ for b in range(M_trials):
                 if len(peak_indices) != 2: # If there is more than one peak...
                     lines = np.delete(lines, line_index) # delete that chord.
                 else: # Find the bisection point of the chord.
-                
+                    
+                    print("saving line")
                     # Find the position of the bleeding edge of the bubble.
                     edge_indices, noise_med = findBubbleEdge(peak_indices, values)
                     # Save edge location in an array.
@@ -506,22 +507,23 @@ for b in range(M_trials):
                     # Plot the pixel values along the chord and display both
                     # the peaks of the bubble's shell and the bisection between them.
                     if flux_plots == True:
-                        fig, ax = plt.subplots()
+                        fig, ax = plt.subplots(dpi=800)
                         ax.plot(n_pix, values, c='r', linewidth=0.5)
                         ax.fill_between(n_pix, values-np.sqrt(values), values+np.sqrt(values), facecolor='k',
                                         alpha=0.1)
-                        ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
-                                     + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
-                        ax.set_xlabel("Pixel Number")
+                        #ax.set_title(f"Line {line_index}: ({line.start.ra.value:.2f}, {line.start.dec.value:.2f}) deg"
+                        #             + fr" $\to$ ({line.end.ra.value:.2f}, {line.end.dec.value:.2f}) deg")
+                        ax.set_xlabel("Point Index")
                         ax.set_ylabel("Counts per pixel")
                         
                         ax.scatter(edge_indices, [values[p] for p in edge_indices], 
                                    marker='^', c='k', zorder=10, linewidth=1,
-                                   label='Location of Bubble Shell')
+                                   label='Location of SNR Shell')
                     
                         ax.scatter(bsct_index, values[bsct_index], 
                                    marker='v', facecolor='none', edgecolor='k', zorder=10,
                                    linewidth=1, label='Location of Bisector')
+                        
                         ax.legend()
                     
                     line_index += 1 # Move on to the next chord.
@@ -538,14 +540,14 @@ for b in range(M_trials):
             fig = plt.figure(dpi=800)
             ax = fig.add_subplot(projection=wcs)
             ax.set_facecolor('k')
-            ax.set_ylabel('Dec (J2000)')
-            ax.set_xlabel('RA (J2000)')
-            ax.set_title("Random Chords on 30 Dor C SNR")
-            im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='Greys_r')
-            ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
-            cbar = fig.colorbar(mappable=im, label="Counts")
-            
-            edge_points = np.array(edge_points)
+            ax_ra = ax.coords['ra']
+            ax_dec = ax.coords['dec']
+            ax_dec.set_axislabel('Dec (J2000)', size=8)
+            ax_ra.set_axislabel('RA (J2000)', size=8)
+            #ax.set_title("Random Chords on 30 Dor C SNR")
+            im = ax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
+            ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.6)
+            #cbar = fig.colorbar(mappable=im, label="Counts")
             
             shadow_width = 8
             # Draw the chord shadow (See ChordShadow.py for values).
@@ -555,11 +557,18 @@ for b in range(M_trials):
                             hatchcolor='r')
             ax.fill_between(y_fill, 0, 200 - 2.5*50, hatch='///////', facecolor='none', edgecolor='none',
                             hatchcolor='r')
+            ax.tick_params(color='w', direction='in', axis='both', labelsize=7, width=0.5)
+            
+            print(edge_points)
+            
+            ax.scatter(np.array(edge_points)[:,0], np.array(edge_points)[:,1], s=10,
+                        color='lime', linewidth=0.6, zorder=10, marker='x')
             
         
             line_index = 0
             for line in line_pixels:
-                line.plot(ax=ax, linewidth=0.5, color='w', alpha=0.25)
+                print(line)
+                line.plot(ax=ax, linewidth=0.5, color='w', alpha=0.5)
             
         #ax.scatter(np.array(bsct_pixels).T[0], np.array(bsct_pixels).T[1], c='lime',
         #           zorder=10, s=10, marker='x', linewidth=0.5)
@@ -573,73 +582,73 @@ for b in range(M_trials):
         # Calculate the slope of the bisector of each chord.
         bsct_slopes = -1/slopes
         
-        # Plot the bisectors onto the image of the X-ray data.
-        if plots == True:
-            for i in range(len(lines)):
-                ax.axline(bsct_pixels[i], slope=bsct_slopes[i], c='lime', linewidth=0.5,
-                          zorder=0, alpha=0.5)
+        # # Plot the bisectors onto the image of the X-ray data.
+        # if plots == True:
+        #     for i in range(len(lines)):
+        #         ax.axline(bsct_pixels[i], slope=bsct_slopes[i], c='lime', linewidth=0.5,
+        #                   zorder=0, alpha=0.5)
         
-        # A list describing each bisector in the form (point, slope).
-        pm_lines = tuple(zip(bsct_pixels, bsct_slopes))
-        # An index describing each bisector, (i,j) is equivalent to (j,i) and is thus forbidden.
-        pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
-        isct_points = []
-        for (i,j) in pair_indices: # Find the intersection points of every chord.
-            isct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
-            # Plot these intersection points onto the X-ray data.
-            if plots == True:
-                ax.scatter(isct_point[0], isct_point[1], color='fuchsia', marker='x', s=10,
-                           linewidth=0.8, zorder=10, alpha=0.5)
-            isct_points.append(isct_point)
-        isct_points = np.array(isct_points) # Array of the intersection points.
+        # # A list describing each bisector in the form (point, slope).
+        # pm_lines = tuple(zip(bsct_pixels, bsct_slopes))
+        # # An index describing each bisector, (i,j) is equivalent to (j,i) and is thus forbidden.
+        # pair_indices = [(i,j) for i in range(len(pm_lines)) for j in range(i+1, len(pm_lines))]
+        # isct_points = []
+        # for (i,j) in pair_indices: # Find the intersection points of every chord.
+        #     isct_point = intercept(bsct_pixels[i], bsct_slopes[i], bsct_pixels[j], bsct_slopes[j])
+        #     # Plot these intersection points onto the X-ray data.
+        #     if plots == True:
+        #         ax.scatter(isct_point[0], isct_point[1], color='fuchsia', marker='x', s=10,
+        #                    linewidth=0.8, zorder=10, alpha=0.5)
+        #     isct_points.append(isct_point)
+        # isct_points = np.array(isct_points) # Array of the intersection points.
         # Plot a heatmap of the intersection density.
-        if plots == True:
-            print("Plotting...")
-            hfig = plt.figure(dpi=800)
-            hax = hfig.add_subplot(projection=wcs)
+        # if plots == True:
+        #     print("Plotting...")
+        #     hfig = plt.figure(dpi=800)
+        #     hax = hfig.add_subplot(projection=wcs)
             
-            im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
-                            cmap='Greys_r')
+        #     im = hax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8),
+        #                     cmap='Greys_r')
     
-            hist = hax.hist2d(isct_points.T[0], isct_points.T[1], cmap=fading_plasma, bins=bins,
-                       range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
+        #     hist = hax.hist2d(isct_points.T[0], isct_points.T[1], cmap=fading_plasma, bins=bins,
+        #                range=((0, data.shape[0]),(0, data.shape[1])), norm=clrs.LogNorm())
             
-            cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
-            hax.set_facecolor('k')
-            hax.set_title('Bisector Intersection Heatmap')
-            hax.set_ylabel('Dec (J2000)')
-            hax.set_xlabel('RA (J2000)')
-        else:
-            # If we don't want to plot the histogram, we still at least need the hsitogram array.
-            hist = np.histogram2d(isct_points.T[0], isct_points.T[1], bins=bins, range=((0, data.shape[0]),(0, data.shape[1])))
+        #     cbar = hfig.colorbar(hist[3], ax=hax, label="Number of Intersections")
+        #     hax.set_facecolor('k')
+        #     hax.set_title('Bisector Intersection Heatmap')
+        #     hax.set_ylabel('Dec (J2000)')
+        #     hax.set_xlabel('RA (J2000)')
+        # else:
+        #     # If we don't want to plot the histogram, we still at least need the hsitogram array.
+        #     hist = np.histogram2d(isct_points.T[0], isct_points.T[1], bins=bins, range=((0, data.shape[0]),(0, data.shape[1])))
             
-        t_end = time.time()
+#         t_end = time.time()
         
-        max_pixel = np.array([int(np.argmax(hist[0])%(hist[0].shape[1])), 
-                     int((np.argmax(hist[0]))/hist[0].shape[0])])
+#         max_pixel = np.array([int(np.argmax(hist[0])%(hist[0].shape[1])), 
+#                      int((np.argmax(hist[0]))/hist[0].shape[0])])
         
-        sfactx = data.shape[0]/bins
-        sfacty = data.shape[1]/bins
+#         sfactx = data.shape[0]/bins
+#         sfacty = data.shape[1]/bins
         
-        if plots == True:
-            # Plot the predicted centre of the SNR onto the X-ray data.
-            hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
-                        alpha=1, facecolor='none', edgecolor='r')
+#         if plots == True:
+#             # Plot the predicted centre of the SNR onto the X-ray data.
+#             hax.scatter((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, marker='o', linewidth=1,
+#                         alpha=1, facecolor='none', edgecolor='r')
         
-        # Print the run time of the trial and the centre it predicts.
-        print(f"Run Time: {t_end - t_start:.2f} seconds.")
-        centre_sc = pixel_to_skycoord((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, wcs=wcs)
-        print("Predicted Centre of SNR: " +
-              f"{centre_sc.to_string('hmsdms',fields=3, precision=3)}")
+#         # Print the run time of the trial and the centre it predicts.
+#         print(f"Run Time: {t_end - t_start:.2f} seconds.")
+#         centre_sc = pixel_to_skycoord((max_pixel[1]+0.5)*sfactx, (max_pixel[0]+0.5)*sfacty, wcs=wcs)
+#         print("Predicted Centre of SNR: " +
+#               f"{centre_sc.to_string('hmsdms',fields=3, precision=3)}")
         
-        # Save the predicted centre of the SNR into a csv file.
-        np.savetxt(f'../Data/Intersections/{int(time.time())}_{n_points}.csv', hist[0], delimiter=',', newline='\n')
+#         # Save the predicted centre of the SNR into a csv file.
+#         np.savetxt(f'../Data/Intersections/{int(time.time())}_{n_points}.csv', hist[0], delimiter=',', newline='\n')
 
-    # Add many heatmaps together and find the predicted centre.
-    mergeTrials("../Data/Intersections") 
+#     # Add many heatmaps together and find the predicted centre.
+#         mergeTrials("../Data/Intersections") 
     
-# Find the average predicted centre and calculate uncertainty statistics.
-gaussianFit("../Data/Intersections/Merged/merged_intersections.csv")
+# # Find the average predicted centre and calculate uncertainty statistics.
+# gaussianFit("../Data/Intersections/Merged/merged_intersections.csv")
 
 radii = np.array([])
 with open("../Data/Radii/radii.csv", 'r') as rFile:
@@ -650,55 +659,55 @@ radii_mu = np.mean(radii)
 radii_std = np.std(radii)
         
 # Plot the circle which we predict is the projection of the SNR.
-bfig = plt.figure(dpi=800)
-bax = bfig.add_subplot(projection=wcs)
+# bfig = plt.figure(dpi=800)
+# bax = bfig.add_subplot(projection=wcs)
 
-ax_ra = bax.coords['ra']
-ax_dec = bax.coords['dec']
+# ax_ra = bax.coords['ra']
+# ax_dec = bax.coords['dec']
 
 # Create a circular region with the radius and centre which we predict.
-bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radii_mu, unit='deg'))
+# bubble_circle = CircleSphericalSkyRegion(avg_sc, Angle(angle=radii_mu, unit='deg'))
 
 # Plot this circle in skycoords.
-bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
-).plot(ax=bax, color='k', lw=0.5)
+# bubble_circle.to_pixel(wcs=wcs, boundary_distortions=True, n_vertices=1000,
+# ).plot(ax=bax, color='k', lw=0.5)
 
 # Plot all of the edges which were detected, this is act as a quick visual check.
-bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=0.5,
-            alpha=1, color='k')
+# bax.scatter(avg_px[1], avg_px[0], marker='x', linewidth=0.5,
+#             alpha=1, color='k')
 
-bax.yaxis.set_label_coords(-0.1,0.1)
-ax_dec.set_axislabel('Dec (J2000)', size=8, minpad=-1)
-ax_ra.set_axislabel('RA (J2000)', size=8)
-bax.tick_params(color='k', direction='in', axis='both', labelsize=7, width=0.5)
+# bax.yaxis.set_label_coords(-0.1,0.1)
+# ax_dec.set_axislabel('Dec (J2000)', size=8, minpad=-1)
+# ax_ra.set_axislabel('RA (J2000)', size=8)
+# bax.tick_params(color='k', direction='in', axis='both', labelsize=7, width=0.5)
 
-pad = 10
+# pad = 10
 
-# Annotate what the angular radius of the SNR is.
-bax.arrow(avg_px[1]-pad, avg_px[0]-pad, -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[1])+1.5*pad, 
-          -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])+1.5*pad, color='k', linewidth = 0.5,
-          head_width=2, head_length=4, length_includes_head=True, label=f"{radii_mu*60:.2f}'")
+# # Annotate what the angular radius of the SNR is.
+# bax.arrow(avg_px[1]-pad, avg_px[0]-pad, -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[1])+1.5*pad, 
+#           -radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])+1.5*pad, color='k', linewidth = 0.5,
+#           head_width=2, head_length=4, length_includes_head=True, label=f"{radii_mu*60:.2f}'")
 
-bax.text(s=f"{radii_mu*60:.2f}'", x=avg_px[1]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 + pad,
-             y=avg_px[0]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 - pad, size=7, color='k',
-             fontfamily="serif")
+# bax.text(s=f"{radii_mu*60:.2f}'", x=avg_px[1]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 + pad,
+#              y=avg_px[0]-radii_mu/(np.sqrt(2)*proj_plane_pixel_scales(wcs)[0])/2 - pad, size=7, color='k',
+#              fontfamily="serif")
 
-# Denote the centre of the SNR.
-bax.scatter(np.array(edge_points)[:,0], np.array(edge_points)[:,1], s=2.5,
-            facecolor='None', edgecolor='fuchsia', alpha=0.25)
+# # Denote the centre of the SNR.
+# bax.scatter(np.array(edge_points)[:,0], np.array(edge_points)[:,1], s=2.5,
+#             facecolor='None', edgecolor='fuchsia', alpha=0.25)
 
-X = range(smoothed_data.shape[1])
-Y = range(smoothed_data.shape[0])
+# X = range(smoothed_data.shape[1])
+# Y = range(smoothed_data.shape[0])
 
-# Plot contours around the SNR.
-bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=10,
-            linewidths=0.3, levels=750)
-#im = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
-#ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
-bax.set_aspect('equal')
+# # Plot contours around the SNR.
+# bax.contour(X, Y, smoothed_data, colors='r', vmin=1, vmax=10,
+#             linewidths=0.3, levels=750)
+# #im = bax.imshow(smoothed_data, origin='lower', norm=clrs.LogNorm(vmin=1, vmax=8), cmap='hot')
+# #ax.scatter(start_end.T[0], start_end.T[1], s=10, c='cyan', marker='x', linewidth=0.2)
+# bax.set_aspect('equal')
 
-# SN 1987A has very dense contours, so denote what this is to prevent confusion.
-bax.text(s="SN 1987A", x=285, y=30, color='r', size=7, fontfamily='serif')
+# # SN 1987A has very dense contours, so denote what this is to prevent confusion.
+# bax.text(s="SN 1987A", x=285, y=30, color='r', size=7, fontfamily='serif')
     
-print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.") 
+# print(f"Angle Subtended: ({radii_mu*60:.3f} ± {radii_std*60:.3f})'.") 
     
